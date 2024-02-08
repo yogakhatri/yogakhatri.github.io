@@ -1,0 +1,8 @@
+body {
+  max-width: 1378px;
+}
+
+header {
+  display: flex;
+  align-items: center;
+}
