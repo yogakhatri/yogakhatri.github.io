@@ -1,8 +1,79 @@
 body {
   max-width: 1378px;
+  margin: 0;
+  background-color: aliceblue;
 }
 
 header {
+  height: 75px;
   display: flex;
   align-items: center;
+  width: 100%;
+  justify-content: space-around;
+  border-width: 0 0 1px 0;
+  border-style: solid;
+  background-color: white;
+  padding-top: 1px;
+}
+
+.logo {
+  border: 1px solid black;
+  padding: 0 3px 0 3px;
+}
+
+.header-text {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.menu-button-line {
+  width: 30px;
+  height: 4px;
+  background-color: black;
+  margin: 5px 0;
+}
+
+.about-me-name-section {
+  display: flex;
+  justify-content: center;
+}
+
+.about-me-name-desc {
+  font-size: 20px;
+  font-weight: bold;
+  margin: 10px 0;
+}
+
+.about-me-name-div {
+  width: max-content;
+}
+
+.about-me-name {
+  font-size: 40px;
+  font-weight: bold;
+  text-align: left;
+  margin: 25px 0;
+}
+
+.about-me-section {
+  font-size: 16px;
+  padding: 0px 20px 25px 20px;
+  border-width: 0 0 1px 0;
+  border-style: solid;
+}
+
+.about-me-desc {
+  margin: 0;
+}
+
+.projects-section {
+  padding: 0px 20px 25px 20px;
+  border-width: 0 0 1px 0;
+  border-style: solid;
+}
+
+.project-image {
+  width: 100%;
+  object-fit: cover;
+  height: 160px;
 }
