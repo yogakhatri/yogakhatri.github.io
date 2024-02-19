@@ -1,7 +1,20 @@
+html {
+  box-sizing: border-box;
+  max-width: 500px;
+  margin: auto;
+  background-color: azure;
+}
+*,
+*:before,
+*:after {
+  box-sizing: inherit;
+}
+
 body {
   max-width: 1378px;
   margin: 0;
   background-color: aliceblue;
+  font-family: "Roboto Mono", "Liberation Mono", monospace;
 }
 
 header {
@@ -76,4 +89,66 @@ header {
   width: 100%;
   object-fit: cover;
   height: 160px;
+}
+
+.contact-section {
+  padding: 0px 5px 25px 5px;
+  border-width: 0 0 1px 0;
+  border-style: solid;
+  padding: 30px;
+}
+
+.contact-heading {
+  text-align: center;
+}
+
+form {
+  background-color: white;
+  border-radius: 5px;
+  padding: 15px;
+}
+
+.label-input-div {
+  margin: 20px 0;
+}
+
+.input-field {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  background-color: aliceblue;
+  border-radius: 5px;
+  margin-top: 10px;
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 10px;
+  font-size: 32px;
+  background-color: #7843e9;
+  border-radius: 10px;
+  color: white;
+  border: none;
+}
+
+.social-section {
+  background-color: black;
+  /* margin: 0; */
+  color: white;
+  padding: 50px 5px 25px 5px;
+  padding-left: 30px;
+}
+
+.social-media-links-div {
+}
+
+.social-media-icon {
+  height: 1.5rem;
+  width: 1.5rem;
+}
+
+.footer-section {
+  text-align: center;
+  font-size: 14px;
+  margin: 10px 0;
 }
