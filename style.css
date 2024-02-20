@@ -85,6 +85,10 @@ header {
   border-style: solid;
 }
 
+.project-details {
+  border-bottom: black 1px solid;
+}
+
 .project-image {
   width: 100%;
   object-fit: cover;

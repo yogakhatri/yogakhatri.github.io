@@ -45,8 +45,9 @@
 
     <section class="projects-section">
       <h2>PROJECTS</h2>
-      <div class="project-details">
-        <div>
+      <div class="project-list">
+        <div class="project-details">
+          <h3>Govt Sr Sec School, Sura Charnan</h3>
           <img
             class="project-image"
             src="./images/school.jpg"
@@ -58,7 +59,9 @@
             details and latest images of events.
           </p>
         </div>
+
         <div>
+          <h3>Expense Management System</h3>
           <img
             class="project-image"
             src="./images/expense.jpg"
@@ -76,7 +79,7 @@
 
     <section class="contact-section">
       <h2 class="contact-heading">CONTACT</h2>
-      <form action="" method="get">
+      <form action="/index.js" method="post" onsubmit="return validateForm()">
         <div class="label-input-div">
           <label for="name">Name</label>
           <input
@@ -98,6 +101,7 @@
             placeholder="Please enter your email"
           />
         </div>
+
         <div class="label-input-div">
           <label for="message">Message</label>
           <textarea
