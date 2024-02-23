@@ -79,7 +79,7 @@
 
     <section class="contact-section">
       <h2 class="contact-heading">CONTACT</h2>
-      <form action="/index.js" method="post" onsubmit="return validateForm()">
+      <form action="https://formsubmit.co/thebotnet@duck.com" method="POST">
         <div class="label-input-div">
           <label for="name">Name</label>
           <input
@@ -88,6 +88,7 @@
             id="name"
             class="input-field"
             placeholder="Please enter your name"
+            required
           />
         </div>
 
@@ -99,6 +100,7 @@
             id="email"
             class="input-field"
             placeholder="Please enter your email"
+            required
           />
         </div>
 
@@ -111,6 +113,7 @@
             id="message"
             cols="30"
             rows="5"
+            required
           ></textarea>
         </div>
         <input class="submit-btn" type="submit" value="Submit" />
