@@ -13,12 +13,25 @@
       <h1 class="logo">Y</h1>
       <p class="header-text">YOGESH KHATRI</p>
       <!-- code below for menu button -->
-      <div class="menu-button" id="menu-button-lines">
+      <button
+        class="menu-button"
+        id="menu-button-lines"
+        onclick="showAndHideMenu()"
+      >
         <div class="menu-button-line"></div>
         <div class="menu-button-line"></div>
         <div class="menu-button-line"></div>
-      </div>
+      </button>
     </header>
+
+    <!-- Navigation menu -->
+    <div class="topnav">
+      <div id="myLinks">
+        <a href="#aboutme">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
 
     <section class="about-me-name-section section-default">
       <div class="about-me-name-div">
@@ -29,7 +42,7 @@
       </div>
     </section>
 
-    <section class="about-me-section section-default">
+    <section id="aboutme" class="about-me-section section-default">
       <h2>ABOUT ME</h2>
       <p class="about-me-desc">Hey there,</p>
       <p class="about-me-desc">
@@ -47,7 +60,7 @@
       <p class="about-me-desc">Let's make magic happen!</p>
     </section>
 
-    <section class="projects-section section-default">
+    <section id="projects" class="projects-section section-default">
       <h2>PROJECTS</h2>
       <div class="project-list">
         <div class="project-details">
@@ -82,11 +95,11 @@
       </div>
     </section>
 
-    <section class="contact-section section-default">
+    <section id="contact" class="contact-section section-default">
       <h2 class="contact-heading">CONTACT</h2>
       <form action="https://formsubmit.co/thebotnet@duck.com" method="POST">
         <div class="label-input-div">
-          <label for="name">Name</label>
+          <label class="input-label" for="name">Name</label>
           <input
             type="text"
             name="name"
@@ -98,7 +111,7 @@
         </div>
 
         <div class="label-input-div">
-          <label for="email">Email</label>
+          <label class="input-label" for="email">Email</label>
           <input
             type="email"
             name="email"
@@ -110,7 +123,7 @@
         </div>
 
         <div class="label-input-div">
-          <label for="message">Message</label>
+          <label class="input-label" for="message">Message</label>
           <textarea
             class="input-field"
             placeholder="Write you message"

@@ -15,6 +15,7 @@ body {
   background-color: aliceblue;
   font-family: "Source Sans Pro", sans-serif;
   line-height: 1.5;
+  color: darkslategray;
 }
 
 header {
@@ -25,13 +26,17 @@ header {
   justify-content: space-around;
   border-width: 0 0 1px 0;
   border-style: solid;
-  background-color: white;
+  background-color: #6633ff;
+  color: white;
   padding-top: 1px;
+  border: none;
 }
 
 .logo {
-  border: 1px solid black;
-  padding: 0 3px 0 3px;
+  border: 1px solid white;
+  padding: 0 5px;
+  height: 48px;
+  border-radius: 10px;
 }
 
 .header-text {
@@ -39,15 +44,45 @@ header {
   font-weight: bold;
 }
 
+.menu-button {
+  border: none;
+  background-color: transparent;
+}
+
 .menu-button-line {
   width: 30px;
   height: 4px;
-  background-color: black;
+  background-color: white;
   margin: 5px 0;
 }
 
+.topnav {
+  background-color: #6633ff;
+  overflow: hidden;
+  position: relative;
+}
+
+.topnav #myLinks {
+  display: none;
+}
+
+.topnav a {
+  color: white;
+  padding: 14px 16px;
+  text-decoration: none;
+  font-size: 17px;
+  display: block;
+  text-align: center;
+}
+
+.topnav a:hover {
+  /* background-color: #0fe3e8; */
+  background-color: gainsboro;
+  color: black;
+}
+
 .section-default {
-  padding: 35px 13px;
+  padding: 35px 18px;
 }
 
 .about-me-name-section {
@@ -78,7 +113,7 @@ header {
   font-size: 16px;
   border-width: 0 0 1px 0;
   border-style: solid;
-  background-color: white;
+  background-color: gainsboro;
 }
 
 .about-me-desc {
@@ -119,6 +154,12 @@ form {
 
 .label-input-div {
   margin: 20px 0;
+}
+
+.input-label {
+  font: 14px;
+  font-weight: 600;
+  color: gray;
 }
 
 .input-field {

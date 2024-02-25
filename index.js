@@ -1,13 +1,8 @@
-var menuButton = document.getElementById("menu-button-lines");
-
-menuButton.addEventListener("click", handleMenuButton);
-
-function handleMenuButton() {
-  console.log("button clicked");
-  var header = document.getElementById("header");
-
-  var childEle= document.createElement()
-  
-  header.style.height = "200px";
-  header.appendChild()
+function showAndHideMenu() {
+  var x = document.getElementById("myLinks");
+  if (x.style.display === "block") {
+    x.style.display = "none";
+  } else {
+    x.style.display = "block";
+  }
 }
