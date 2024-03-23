@@ -1,69 +1,96 @@
+/* for border box in entire html and body */
 html {
   box-sizing: border-box;
-  max-width: 500px;
+  max-width: 1378px;
   margin: auto;
-  background-color: azure;
+  background-color: azureblack;
 }
 *,
-*:before,
-*:after {
-  box-sizing: inherit;
+*::before,
+*::after {
+  margin: 0;
+  box-sizing: border-box;
 }
 
 body {
   margin: 0;
-  background-color: aliceblue;
   font-family: "Source Sans Pro", sans-serif;
   line-height: 1.5;
+  color: darkslategray !important;
+  background-color: whitesmoke !important;
+}
+
+.section-default {
+  padding: 1.5rem 0.5rem;
+}
+
+.section-heading {
+  text-align: center;
+}
+
+/* top header and inner html style*/
+.top-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1rem;
+  background-color: navajowhite;
+  height: 2.5rem;
+}
+
+.top-header-social-media-icons-div {
+  font-size: 1.5rem;
+}
+
+.top-header-social-media-icon {
+  padding: 0 10px;
   color: darkslategray;
 }
 
-header {
-  height: 75px;
-  display: flex;
-  align-items: center;
+.fa-phone {
+  font-size: 1.2rem;
+}
+
+.contact-number-p {
+  display: contents;
+}
+
+/* header and menu style */
+
+.header-section {
   width: 100%;
-  justify-content: space-around;
-  border-width: 0 0 1px 0;
-  border-style: solid;
-  background-color: #6633ff;
+  height: 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: olivedrab;
   color: white;
-  padding-top: 1px;
-  border: none;
+  padding: 0 0.5rem;
 }
 
 .logo {
-  border: 1px solid white;
-  padding: 0 5px;
   height: 48px;
-  border-radius: 10px;
+  border-radius: calc(0.375rem - 1px);
 }
 
 .header-text {
-  font-size: 20px;
+  font-size: 1.5rem;
   font-weight: bold;
+  margin: 0;
 }
 
 .menu-button {
+  background: transparent;
   border: none;
-  background-color: transparent;
-}
-
-.menu-button-line {
-  width: 30px;
-  height: 4px;
-  background-color: white;
-  margin: 5px 0;
+  color: white;
+  font-size: 1.5rem;
 }
 
 .topnav {
-  background-color: #6633ff;
+  background-color: olivedrab;
   overflow: hidden;
-  position: relative;
-}
-
-.topnav #myLinks {
-  display: none;
+  display: flex;
+  justify-content: flex-end;
 }
 
 .topnav a {
@@ -76,111 +103,159 @@ header {
 }
 
 .topnav a:hover {
-  /* background-color: #0fe3e8; */
   background-color: gainsboro;
   color: black;
 }
 
-.section-default {
-  padding: 35px 18px;
-}
-
-.about-me-name-section {
-  display: flex;
-  justify-content: center;
-  border-width: 0 0 1px 0;
-  border-style: solid;
-}
-
-.about-me-name-desc {
-  font-size: 18px;
-  font-weight: bold;
-  margin: 10px 0;
-}
-
-.about-me-name-div {
-  width: max-content;
-}
-
-.about-me-name {
-  font-size: 35px;
-  font-weight: bold;
-  text-align: left;
-  margin: 20px 0;
-}
-
-.about-me-section {
-  font-size: 16px;
-  border-width: 0 0 1px 0;
-  border-style: solid;
-  background-color: gainsboro;
-}
-
-.about-me-desc {
+.quote {
+  background-color: aliceblue;
+  text-align: center;
+  padding: 10px 0;
   margin: 0;
 }
 
-.projects-section {
-  border-width: 0 0 1px 0;
-  border-style: solid;
+.popular-trip-heading {
+  padding-bottom: 1rem;
 }
 
-.project-details {
-  border-bottom: black 1px solid;
+.popular-trips-section {
+  background-color: lightblue;
 }
 
-.project-image {
+.carousel-caption {
+  bottom: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  padding: 1rem 0 !important;
+  background-color: rgba(0, 0, 0, 0.6);
+}
+.carousel-inner {
+  border-radius: calc(0.375rem - 1px);
+}
+
+.our-services-section {
+  background-color: thistle;
+}
+
+.services-container {
+  background-color: white;
+  border-radius: calc(0.375rem - 1px);
+}
+
+.our-services-heading {
+  padding-bottom: 1rem;
+}
+
+.service-name {
+  color: #00152a;
+  font-family: "Playfair Display", serif;
+}
+
+.icon-image {
+  height: 2.2rem;
+  margin: 1rem;
+}
+
+.service-div-1 {
+  border-bottom: 1px dotted #00152a;
+  border-right: 1px dotted #00152a;
+}
+
+.service-div-2 {
+  border-bottom: 1px dotted #00152a;
+}
+
+.service-div-3 {
+  border-right: 1px dotted #00152a;
+}
+
+.package-details-section {
+  background-color: lavender;
+}
+
+.our-packages-heading {
+  padding-bottom: 1rem;
+}
+
+.text-on-image-of-card {
+  position: relative;
+  background-color: rgba(0, 0, 0, 0.5);
+  color: white;
   width: 100%;
-  object-fit: cover;
-  height: 160px;
+  bottom: 50px;
+  text-align: center;
+  padding-top: 10px;
 }
 
-.contact-section {
-  border-width: 0 0 1px 0;
-  border-style: solid;
-  padding: 30px;
-  background-color: gainsboro;
+.card-body {
+  position: relative;
+  top: -2rem;
+  padding-bottom: 0 !important;
 }
 
-.contact-heading {
+.amenities-icons-container {
+  padding: 0 1rem 1rem 1rem;
+}
+
+.amenity-div {
+  display: flex;
+  justify-content: center;
+  border: 1px dotted black;
+  padding: 1rem 0;
+}
+
+.amenity-div-1 {
+  border-radius: calc(0.375rem - 1px) 0 0 calc(0.375rem - 1px);
+  border-right: none;
+}
+.amenity-div-2 {
+  border-right: none;
+}
+
+.amenity-div-4 {
+  border-radius: 0 calc(0.375rem - 1px) calc(0.375rem - 1px) 0;
+  border-left: none;
+}
+.package-amenities-svg {
+  height: 2rem;
+}
+
+.read-more-and-customize-now-container {
+  display: flex;
+  justify-content: space-between;
+}
+
+.customize-now-link {
+  color: #0d6efd;
+  text-decoration: underline;
+}
+
+.testimonials-section {
+  background-color: lightsteelblue;
+}
+
+.testimonials-heading {
+  padding-bottom: 1rem;
+  margin: 0;
+}
+
+.testimonials-img {
+  width: 50% !important;
+  border-radius: 50% !important;
+  margin: auto;
+  padding: 1rem 0;
+}
+
+.card-text {
+  text-align: center;
+  width: 80%;
+  margin: auto;
+}
+
+.card-title {
+  margin-top: 1rem;
   text-align: center;
 }
-
-form {
-  background-color: white;
-  border-radius: 5px;
-  padding: 15px;
-}
-
-.label-input-div {
-  margin: 20px 0;
-}
-
-.input-label {
-  font: 14px;
-  font-weight: 600;
-  color: gray;
-}
-
-.input-field {
-  width: 100%;
-  padding: 15px;
-  border: none;
-  background-color: aliceblue;
-  border-radius: 5px;
-  margin-top: 10px;
-}
-
-.submit-btn {
-  width: 100%;
-  padding: 10px;
-  font-size: 32px;
-  background-color: #6633ff;
-  border-radius: 10px;
-  color: white;
-  border: none;
-}
-
 .social-section {
   background-color: black;
   /* margin: 0; */
@@ -189,15 +264,99 @@ form {
 }
 
 .social-media-links-div {
+  padding-bottom: 2rem;
+  font-size: 1.8rem;
+  text-align: center;
 }
 
-.social-media-icon {
-  height: 1.5rem;
-  width: 1.5rem;
+.about-us-social-media-icon {
+  color: white;
+  padding-right: 1rem;
+}
+
+.about-us-p {
+  text-align: center;
 }
 
 .footer-section {
   text-align: center;
   font-size: 14px;
-  margin: 10px 0;
+  padding: 7px;
+  margin-bottom: 3.5rem;
+}
+
+.fixed-button-div {
+  display: flex;
+  position: fixed;
+  bottom: 0;
+  width: 99%;
+  display: flex;
+}
+
+.contact-us-btn-fixed {
+  padding: 1rem;
+  background-color: olivedrab;
+  border: none;
+  width: 50%;
+  border-right: 1px solid black;
+}
+
+.message-btn-fixed {
+  padding: 1rem;
+  background-color: olivedrab;
+  border: none;
+  width: 50%;
+}
+
+/* Media Queries */
+@media (max-width: 480px) {
+  .topnav {
+    display: none; /* Hide the nav links by default for smaller screens */
+  }
+
+  .topnav-for-desktop {
+    display: none;
+  }
+
+  .fixed-button-at-right-div {
+    display: none;
+  }
+}
+
+@media (min-width: 480px) {
+  .menu-button {
+    display: none;
+  }
+
+  .topnav {
+    display: none;
+  }
+
+  .fixed-button-div {
+    display: none;
+  }
+
+  .topnav-for-desktop {
+    display: block;
+    text-align: center;
+  }
+
+  .topnav-for-desktop a {
+    color: white;
+    font-size: 17px;
+    text-decoration: none;
+    padding: 14px 16px;
+  }
+
+  .fixed-button-at-right-div {
+    position: fixed;
+    right: -3rem;
+    top: 50%;
+    rotate: 90deg;
+    display: flex;
+  }
+
+  .footer-section {
+    margin-bottom: 0;
+  }
 }
