@@ -64,7 +64,6 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background-color: olivedrab;
   color: white;
   padding: 0 0.5rem;
 }
@@ -78,24 +77,25 @@ body {
   font-size: 1.5rem;
   font-weight: bold;
   margin: 0;
+  color: darkolivegreen;
 }
 
 .menu-button {
   background: transparent;
   border: none;
-  color: white;
+  color: darkolivegreen;
   font-size: 1.5rem;
 }
 
 .topnav {
-  background-color: olivedrab;
+  background-color: white;
   overflow: hidden;
   display: flex;
   justify-content: flex-end;
 }
 
 .topnav a {
-  color: white;
+  color: darkolivegreen;
   padding: 14px 16px;
   text-decoration: none;
   font-size: 17px;
@@ -109,7 +109,7 @@ body {
 }
 
 .quote {
-  background-color: aliceblue;
+  background-color: lightpink;
   text-align: center;
   padding: 10px 0;
   margin: 0;
@@ -354,7 +354,7 @@ form {
 }
 
 .contact-us-btn-fixed {
-  padding: 1rem;
+  padding: 10px;
   background-color: olivedrab;
   border: none;
   width: 50%;
@@ -362,7 +362,7 @@ form {
 }
 
 .message-btn-fixed {
-  padding: 1rem;
+  padding: 10px;
   background-color: olivedrab;
   border: none;
   width: 50%;
