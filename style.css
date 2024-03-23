@@ -240,8 +240,19 @@ body {
   margin: 0;
 }
 
-.testimonials-img {
+.testimonials-wrapper-div {
+  display: flex;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  overflow-y: hidden;
+}
+
+.testimonial-card-div {
   width: 50% !important;
+}
+
+.testimonials-img {
+  width: 60% !important;
   border-radius: 50% !important;
   margin: auto;
   padding: 1rem 0;
@@ -249,7 +260,7 @@ body {
 
 .card-text {
   text-align: center;
-  width: 80%;
+  width: 100%;
   margin: auto;
 }
 
@@ -257,6 +268,53 @@ body {
   margin-top: 1rem;
   text-align: center;
 }
+
+.contact-section {
+  border-width: 0 0 1px 0;
+  border-style: solid;
+  padding: 30px;
+  background-color: gainsboro;
+}
+
+.contact-heading {
+  text-align: center;
+}
+
+form {
+  background-color: white;
+  border-radius: 5px;
+  padding: 15px;
+}
+
+.label-input-div {
+  margin: 20px 0;
+}
+
+.input-label {
+  font: 14px;
+  font-weight: 600;
+  color: gray;
+}
+
+.input-field {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  background-color: aliceblue;
+  border-radius: 5px;
+  margin-top: 10px;
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 5px;
+  font-size: 2rem;
+  background-color: olivedrab;
+  border-radius: 10px;
+  color: white;
+  border: none;
+}
+
 .social-section {
   background-color: black;
   /* margin: 0; */

@@ -40,17 +40,17 @@
         <i class="fa fa-thin fa-bars"></i>
       </button>
       <div class="topnav-for-desktop">
-        <a href="#aboutme">About</a>
-        <a href="#discounts">Discounts</a>
-        <a href="#contact">Contact</a>
+        <a href="#ourPackages">Our Packages</a>
+        <a href="#testimonials">Testimonials</a>
+        <a href="#contact">Contact Us</a>
       </div>
     </section>
 
     <!-- menu for mobile view -->
     <div class="topnav" id="myLinks">
-      <a href="#aboutme">About</a>
-      <a href="#discounts">Discounts</a>
-      <a href="#contact">Contact</a>
+      <a href="#ourPackages">Our Packages</a>
+      <a href="#testimonials">Testimonials</a>
+      <a href="#contact">Contact Us</a>
     </div>
     <h5 class="quote">
       "अन्वेषयत"। "स्वप्नं दृष्ट्वा"। "अनुभवत"<br />
@@ -182,7 +182,7 @@
     </section>
 
     <!-- our packages section -->
-    <section class="package-details-section section-default">
+    <section class="package-details-section section-default" id="ourPackages">
       <h2 class="our-packages-heading section-heading">Our Packages</h2>
       <div class="row row-cols-1 row-cols-md-2 g-4">
         <div class="col">
@@ -458,10 +458,10 @@
     </section>
     
     <!-- testimonials of our clients -->
-    <section class="testimonials-section section-default">
+    <section class="testimonials-section section-default" id="testimonials">
       <h2 class="testimonials-heading section-heading">Testimonials</h2>
-      <div class="row row-cols-1 row-cols-md-3 g-4">
-        <div class="col">
+      <div class="row row-cols-1 row-cols-md-3 g-4 testimonials-wrapper-div">
+        <div class="col testimonial-card-div">
           <div class="card">
             <img src="./images/face-image.jpg" class="card-img-top testimonials-img" alt="...">
             <div class="card-body">
@@ -471,7 +471,7 @@
             </div>
           </div>
         </div>
-        <div class="col">
+        <div class="col testimonial-card-div">
           <div class="card">
             <img src="./images/face-image.jpg" class="card-img-top testimonials-img" alt="...">
             <div class="card-body">
@@ -480,7 +480,7 @@
             </div>
           </div>
         </div>
-        <div class="col">
+        <div class="col testimonial-card-div">
           <div class="card">
             <img src="./images/face-image.jpg" class="card-img-top testimonials-img" alt="...">
             <div class="card-body">
@@ -492,6 +492,50 @@
         </div>
   
       </div>
+    </section>
+
+    <!-- contact us section -->
+    <section id="contact" class="contact-section section-default">
+      <h2 class="contact-heading">CONTACT</h2>
+      <form action="https://formsubmit.co/thebotnet@duck.com" method="POST">
+        <div class="label-input-div">
+          <label class="input-label" for="name">Name</label>
+          <input
+            type="text"
+            name="name"
+            id="name"
+            class="input-field"
+            placeholder="Please enter your name"
+            required
+          />
+        </div>
+
+        <div class="label-input-div">
+          <label class="input-label" for="email">Email</label>
+          <input
+            type="email"
+            name="email"
+            id="email"
+            class="input-field"
+            placeholder="Please enter your email"
+            required
+          />
+        </div>
+
+        <div class="label-input-div">
+          <label class="input-label" for="message">Message</label>
+          <textarea
+            class="input-field"
+            placeholder="Write you message"
+            name="message"
+            id="message"
+            cols="30"
+            rows="5"
+            required
+          ></textarea>
+        </div>
+        <input class="submit-btn" type="submit" value="Submit" />
+      </form>
     </section>
 
     <!-- about us section -->
