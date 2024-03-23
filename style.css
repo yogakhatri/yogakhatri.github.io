@@ -45,7 +45,7 @@ body {
 .top-header-social-media-icon {
   padding: 0 5px;
   color: darkslategray;
-  text-decoration: underline;
+  text-decoration: none;
 }
 
 .fa-phone {
@@ -273,6 +273,7 @@ body {
 .about-us-social-media-icon {
   color: white;
   padding-right: 1rem;
+  text-decoration: none;
 }
 
 .about-us-p {
