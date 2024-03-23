@@ -33,7 +33,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 .25rem;
+  padding: 0 0.25rem;
   background-color: navajowhite;
   height: 2.5rem;
 }
@@ -45,6 +45,7 @@ body {
 .top-header-social-media-icon {
   padding: 0 5px;
   color: darkslategray;
+  text-decoration: underline;
 }
 
 .fa-phone {
