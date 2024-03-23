@@ -33,7 +33,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 0.50rem;
+  padding: 0 0.5rem;
   background-color: thistle;
   height: 2.5rem;
 }
@@ -148,7 +148,7 @@ body {
 }
 
 .service-name {
-  color: #00152a;
+  color: #2f4f4f;
   font-family: "Playfair Display", serif;
 }
 
@@ -158,16 +158,16 @@ body {
 }
 
 .service-div-1 {
-  border-bottom: 1px dotted #00152a;
-  border-right: 1px dotted #00152a;
+  border-bottom: 1px dotted #2f4f4f;
+  border-right: 1px dotted #2f4f4f;
 }
 
 .service-div-2 {
-  border-bottom: 1px dotted #00152a;
+  border-bottom: 1px dotted #2f4f4f;
 }
 
 .service-div-3 {
-  border-right: 1px dotted #00152a;
+  border-right: 1px dotted #2f4f4f;
 }
 
 .package-details-section {
