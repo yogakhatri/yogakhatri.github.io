@@ -28,7 +28,7 @@ body {
   text-align: center;
 }
 
-/* top header and inner html style*/
+/* top header and inner html*/
 .top-header {
   display: flex;
   align-items: center;
@@ -49,14 +49,15 @@ body {
 }
 
 .fa-phone {
-  font-size: 1.2rem;
+  font-size: 19px !important;
 }
 
 .contact-number-p {
   display: contents;
+  font-weight: 600;
 }
 
-/* header and menu style */
+/* header and menu */
 
 .header-section {
   width: 100%;
@@ -108,12 +109,16 @@ body {
   color: black;
 }
 
+/* quote div */
+
 .quote {
   background-color: lavender;
   text-align: center;
   padding: 10px 0;
   margin: 0;
 }
+
+/* popular trips */
 
 .popular-trip-heading {
   padding-bottom: 1rem;
@@ -138,6 +143,8 @@ body {
 .popular-trip-name-h5 {
   margin: 0;
 }
+
+/* our services */
 
 .our-services-section {
   background-color: lavender;
@@ -174,6 +181,8 @@ body {
 .service-div-3 {
   border-right: 1px dotted #2f4f4f;
 }
+
+/* our packages */
 
 .package-details-section {
   background-color: lightcyan;
@@ -236,6 +245,8 @@ body {
   text-decoration: underline;
 }
 
+/* testimonial section */
+
 .testimonials-section {
   background-color: papayawhip;
 }
@@ -256,11 +267,9 @@ body {
   width: 70% !important;
 }
 
-.testimonials-img {
-  width: 60% !important;
-  border-radius: 50% !important;
+.fa-user {
+  font-size: 7rem !important;
   margin: auto;
-  padding: 1rem 0;
 }
 
 .card-text {
@@ -273,6 +282,8 @@ body {
   margin-top: 1rem;
   text-align: center;
 }
+
+/* contact section */
 
 .contact-section {
   border-width: 0 0 1px 0;
@@ -322,6 +333,8 @@ form {
   border: none;
 }
 
+/* social section */
+
 .social-section {
   background-color: black;
   /* margin: 0; */
@@ -345,12 +358,16 @@ form {
   text-align: center;
 }
 
+/* footer section */
+
 .footer-section {
   text-align: center;
   font-size: 14px;
   padding: 7px;
   margin-bottom: 3.5rem;
 }
+
+/* fixed button */
 
 .fixed-button-div {
   display: flex;
