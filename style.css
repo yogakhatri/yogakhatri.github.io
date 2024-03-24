@@ -42,6 +42,11 @@ body {
   font-size: 1.5rem;
 }
 
+.contact-div {
+  display: flex;
+  align-items: center;
+}
+
 .top-header-social-media-icon {
   padding: 0 5px;
   color: darkslategray;
@@ -50,6 +55,7 @@ body {
 
 .fa-phone {
   font-size: 19px !important;
+  padding-right: 4px;
 }
 
 .contact-number-p {
@@ -202,6 +208,10 @@ body {
   padding-top: 10px;
 }
 
+.nd-text {
+  font-weight: 500;
+}
+
 .card-body {
   position: relative;
   top: -2rem;
@@ -337,9 +347,8 @@ form {
 
 .social-section {
   background-color: black;
-  /* margin: 0; */
   color: white;
-  padding-left: 30px;
+  padding: 30px;
 }
 
 .social-media-links-div {
@@ -364,7 +373,7 @@ form {
   text-align: center;
   font-size: 14px;
   padding: 7px;
-  margin-bottom: 3.5rem;
+  margin-bottom: 2.5rem;
 }
 
 /* fixed button */
@@ -382,7 +391,9 @@ form {
   background-color: olivedrab;
   border: none;
   width: 50%;
-  border-right: 1px solid black;
+  border-right: 1px solid white;
+  color: white;
+  font-weight: 500;
 }
 
 .message-btn-fixed {
@@ -390,6 +401,8 @@ form {
   background-color: olivedrab;
   border: none;
   width: 50%;
+  color: white;
+  font-weight: 500;
 }
 
 /* Media Queries */
