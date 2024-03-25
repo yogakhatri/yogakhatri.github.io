@@ -167,7 +167,8 @@ body {
 
 .service-name {
   color: #2f4f4f;
-  font-family: "Playfair Display", serif;
+  font-family: sans-serif;
+  font-weight: 600;
 }
 
 .icon-image {
@@ -406,7 +407,7 @@ form {
 }
 
 /* Media Queries */
-@media (max-width: 480px) {
+@media (max-width: 640px) {
   .topnav {
     display: none; /* Hide the nav links by default for smaller screens */
   }
@@ -420,7 +421,7 @@ form {
   }
 }
 
-@media (min-width: 480px) {
+@media (min-width: 640px) {
   .menu-button {
     display: none;
   }
@@ -439,7 +440,7 @@ form {
   }
 
   .topnav-for-desktop a {
-    color: white;
+    color: darkslategray;
     font-size: 17px;
     text-decoration: none;
     padding: 14px 16px;

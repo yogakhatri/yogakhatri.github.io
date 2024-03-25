@@ -22,3 +22,43 @@ function openWhatsApp() {
     encodeURIComponent(message);
   window.location.href = whatsappURL;
 }
+
+function changeReadMoreToReadLess_1() {
+  const read_more_1 = document.getElementById("read-more-1");
+  const innerText = read_more_1.innerText;
+  if (innerText === "Read More") {
+    read_more_1.innerText = "Read Less";
+  } else {
+    read_more_1.innerText = "Read More";
+  }
+}
+
+function changeReadMoreToReadLess_2() {
+  const read_more_2 = document.getElementById("read-more-2");
+  const innerText = read_more_2.innerText;
+  if (innerText === "Read More") {
+    read_more_2.innerText = "Read Less";
+  } else {
+    read_more_2.innerText = "Read More";
+  }
+}
+
+function changeReadMoreToReadLess_3() {
+  const read_more_3 = document.getElementById("read-more-3");
+  const innerText = read_more_3.innerText;
+  if (innerText === "Read More") {
+    read_more_3.innerText = "Read Less";
+  } else {
+    read_more_3.innerText = "Read More";
+  }
+}
+
+function changeReadMoreToReadLess_4() {
+  const read_more_4 = document.getElementById("read-more-4");
+  const innerText = read_more_4.innerText;
+  if (innerText === "Read More") {
+    read_more_4.innerText = "Read Less";
+  } else {
+    read_more_4.innerText = "Read More";
+  }
+}
