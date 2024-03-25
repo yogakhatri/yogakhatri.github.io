@@ -1,108 +1,73 @@
-/* for border box in entire html and body */
 html {
   box-sizing: border-box;
-  max-width: 1378px;
+  max-width: 500px;
   margin: auto;
-  background-color: azureblack;
+  background-color: azure;
 }
 *,
-*::before,
-*::after {
-  margin: 0;
-  box-sizing: border-box;
+*:before,
+*:after {
+  box-sizing: inherit;
 }
 
 body {
   margin: 0;
+  background-color: aliceblue;
   font-family: "Source Sans Pro", sans-serif;
   line-height: 1.5;
-  color: darkslategray !important;
-  background-color: whitesmoke !important;
-}
-
-.section-default {
-  padding: 1.5rem 0.5rem;
-}
-
-.section-heading {
-  text-align: center;
-}
-
-/* top header and inner html*/
-.top-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 0.5rem;
-  background-color: navajowhite;
-  height: 2.5rem;
-}
-
-.top-header-social-media-icons-div {
-  font-size: 1.5rem;
-}
-
-.contact-div {
-  display: flex;
-  align-items: center;
-}
-
-.top-header-social-media-icon {
-  padding: 0 5px;
   color: darkslategray;
-  text-decoration: none;
 }
 
-.fa-phone {
-  font-size: 19px !important;
-  padding-right: 4px;
-}
-
-.contact-number-p {
-  display: contents;
-  font-weight: 600;
-}
-
-/* header and menu */
-
-.header-section {
-  width: 100%;
-  height: 60px;
+header {
+  height: 75px;
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  width: 100%;
+  justify-content: space-around;
+  border-width: 0 0 1px 0;
+  border-style: solid;
+  background-color: #6633ff;
   color: white;
-  padding: 0 0.5rem;
+  padding-top: 1px;
+  border: none;
 }
 
 .logo {
+  border: 1px solid white;
+  padding: 0 5px;
   height: 48px;
-  border-radius: calc(0.375rem - 1px);
+  border-radius: 10px;
 }
 
 .header-text {
-  font-size: 1.5rem;
+  font-size: 20px;
   font-weight: bold;
-  margin: 0;
-  color: darkolivegreen;
 }
 
 .menu-button {
-  background: transparent;
   border: none;
-  color: darkolivegreen;
-  font-size: 1.5rem;
+  background-color: transparent;
+}
+
+.menu-button-line {
+  width: 30px;
+  height: 4px;
+  background-color: white;
+  margin: 5px 0;
 }
 
 .topnav {
-  background-color: white;
+  background-color: #6633ff;
   overflow: hidden;
-  display: flex;
-  justify-content: flex-end;
+  position: relative;
+}
+
+.topnav #myLinks {
+  display: none;
 }
 
 .topnav a {
-  color: darkolivegreen;
+  color: white;
   padding: 14px 16px;
   text-decoration: none;
   font-size: 17px;
@@ -111,193 +76,64 @@ body {
 }
 
 .topnav a:hover {
+  /* background-color: #0fe3e8; */
   background-color: gainsboro;
   color: black;
 }
 
-/* quote div */
-
-.quote {
-  background-color: lavender;
-  text-align: center;
-  padding: 10px 0;
-  margin: 0;
+.section-default {
+  padding: 35px 18px;
 }
 
-/* popular trips */
-
-.popular-trip-heading {
-  padding-bottom: 1rem;
-}
-
-.popular-trips-section {
-  background-color: aliceblue;
-}
-
-.carousel-caption {
-  bottom: 0 !important;
-  left: 0 !important;
-  right: 0 !important;
-  padding: 0.5rem 0 !important;
-  background-color: rgba(0, 0, 0, 0.6);
-  margin: 0;
-}
-.carousel-inner {
-  border-radius: calc(0.375rem - 1px);
-}
-
-.popular-trip-name-h5 {
-  margin: 0;
-}
-
-/* our services */
-
-.our-services-section {
-  background-color: lavender;
-}
-
-.services-container {
-  background-color: white;
-  border-radius: calc(0.375rem - 1px);
-}
-
-.our-services-heading {
-  padding-bottom: 1rem;
-}
-
-.service-name {
-  color: #2f4f4f;
-  font-family: sans-serif;
-  font-weight: 600;
-}
-
-.icon-image {
-  height: 2.2rem;
-  margin: 1rem;
-}
-
-.service-div-1 {
-  border-bottom: 1px dotted #2f4f4f;
-  border-right: 1px dotted #2f4f4f;
-}
-
-.service-div-2 {
-  border-bottom: 1px dotted #2f4f4f;
-}
-
-.service-div-3 {
-  border-right: 1px dotted #2f4f4f;
-}
-
-/* our packages */
-
-.package-details-section {
-  background-color: lightcyan;
-}
-
-.our-packages-heading {
-  padding-bottom: 1rem;
-}
-
-.text-on-image-of-card {
-  position: relative;
-  background-color: rgba(0, 0, 0, 0.5);
-  color: white;
-  width: 100%;
-  bottom: 44px;
-  text-align: center;
-  padding-top: 10px;
-}
-
-.nd-text {
-  font-weight: 500;
-}
-
-.card-body {
-  position: relative;
-  top: -2rem;
-  padding-bottom: 0 !important;
-}
-
-.amenities-icons-container {
-  padding: 0 1rem 1rem 1rem;
-}
-
-.amenity-div {
+.about-me-name-section {
   display: flex;
   justify-content: center;
-  border: 1px dotted black;
-  padding: 1rem 0;
+  border-width: 0 0 1px 0;
+  border-style: solid;
 }
 
-.amenity-div-1 {
-  border-radius: calc(0.375rem - 1px) 0 0 calc(0.375rem - 1px);
-  border-right: none;
-}
-.amenity-div-2 {
-  border-right: none;
+.about-me-name-desc {
+  font-size: 18px;
+  font-weight: bold;
+  margin: 10px 0;
 }
 
-.amenity-div-4 {
-  border-radius: 0 calc(0.375rem - 1px) calc(0.375rem - 1px) 0;
-  border-left: none;
-}
-.package-amenities-svg {
-  height: 2rem;
+.about-me-name-div {
+  width: max-content;
 }
 
-.read-more-and-customize-now-container {
-  display: flex;
-  justify-content: space-between;
-  padding-top: 0.5rem;
+.about-me-name {
+  font-size: 35px;
+  font-weight: bold;
+  text-align: left;
+  margin: 20px 0;
 }
 
-.customize-now-link {
-  color: white;
-  background-color: olivedrab;
-  padding: 2px;
-  text-decoration: none;
+.about-me-section {
+  font-size: 16px;
+  border-width: 0 0 1px 0;
+  border-style: solid;
+  background-color: gainsboro;
 }
 
-/* testimonial section */
-
-.testimonials-section {
-  background-color: papayawhip;
-}
-
-.testimonials-heading {
-  padding-bottom: 1rem;
+.about-me-desc {
   margin: 0;
 }
 
-.testimonials-wrapper-div {
-  display: flex;
-  flex-direction: row !important;
-  flex-wrap: nowrap !important;
-  overflow-y: hidden;
+.projects-section {
+  border-width: 0 0 1px 0;
+  border-style: solid;
 }
 
-.testimonial-card-div {
-  width: 70% !important;
+.project-details {
+  border-bottom: black 1px solid;
 }
 
-.fa-user {
-  font-size: 7rem !important;
-  margin: auto;
-}
-
-.card-text {
-  text-align: center;
+.project-image {
   width: 100%;
-  margin: auto;
+  object-fit: cover;
+  height: 160px;
 }
-
-.card-title {
-  margin-top: 1rem;
-  text-align: center;
-}
-
-/* contact section */
 
 .contact-section {
   border-width: 0 0 1px 0;
@@ -314,8 +150,6 @@ form {
   background-color: white;
   border-radius: 5px;
   padding: 15px;
-  max-width: 550px;
-  margin: auto;
 }
 
 .label-input-div {
@@ -339,136 +173,31 @@ form {
 
 .submit-btn {
   width: 100%;
-  padding: 5px;
-  font-size: 2rem;
-  background-color: olivedrab;
+  padding: 10px;
+  font-size: 32px;
+  background-color: #6633ff;
   border-radius: 10px;
   color: white;
   border: none;
 }
 
-/* social section */
-
 .social-section {
   background-color: black;
+  /* margin: 0; */
   color: white;
-  padding: 30px;
+  padding-left: 30px;
 }
 
 .social-media-links-div {
-  padding-bottom: 2rem;
-  font-size: 1.8rem;
-  text-align: center;
 }
 
-.about-us-social-media-icon {
-  color: white;
-  padding-right: 1rem;
-  text-decoration: none;
+.social-media-icon {
+  height: 1.5rem;
+  width: 1.5rem;
 }
-
-.about-us-p {
-  text-align: center;
-}
-
-/* footer section */
 
 .footer-section {
   text-align: center;
   font-size: 14px;
-  padding: 7px;
-  margin-bottom: 2.5rem;
-}
-
-/* fixed button */
-
-.fixed-button-div {
-  display: flex;
-  position: fixed;
-  bottom: 0;
-  width: 99%;
-  display: flex;
-}
-
-.contact-us-btn-fixed {
-  padding: 10px;
-  background-color: olivedrab;
-  border: none;
-  width: 50%;
-  border-right: 1px solid white;
-  color: white;
-  font-weight: 500;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.message-btn-fixed {
-  padding: 10px;
-  background-color: olivedrab;
-  border: none;
-  width: 50%;
-  color: white;
-  font-weight: 500;
-  display: flex;
-  align-items: baseline;
-  justify-content: center;
-}
-
-.fa-whatsapp {
-  padding-right: 5px;
-  font-size: 1.2rem !important;
-}
-
-/* Media Queries */
-@media (max-width: 640px) {
-  .topnav {
-    display: none; /* Hide the nav links by default for smaller screens */
-  }
-
-  .topnav-for-desktop {
-    display: none;
-  }
-
-  .fixed-button-at-right-div {
-    display: none;
-  }
-}
-
-@media (min-width: 640px) {
-  .menu-button {
-    display: none;
-  }
-
-  .topnav {
-    display: none;
-  }
-
-  .fixed-button-div {
-    display: none;
-  }
-
-  .topnav-for-desktop {
-    display: block;
-    text-align: center;
-  }
-
-  .topnav-for-desktop a {
-    color: darkslategray;
-    font-size: 17px;
-    text-decoration: none;
-    padding: 14px 16px;
-  }
-
-  .fixed-button-at-right-div {
-    position: fixed;
-    right: -3rem;
-    top: 50%;
-    rotate: 90deg;
-    display: flex;
-  }
-
-  .footer-section {
-    margin-bottom: 0;
-  }
+  margin: 10px 0;
 }

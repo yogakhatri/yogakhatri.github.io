@@ -1,412 +1,182 @@
 <!DOCTYPE html>
 <html lang="en">
-
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="stylesheet" href="./style.css" />
-  <link rel="icon" href="./images/logo_2.png">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet" />
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
-  <title>Travel More</title>
-</head>
-
-<body>
-  <!-- Top bar showing social media and phone number -->
-  <section class="top-header">
-    <div class="top-header-social-media-icons-div">
-      <a href="#" class="fa fa-facebook top-header-social-media-icon"></a>
-      <a href="#" class="fa fa-instagram top-header-social-media-icon"></a>
-    </div>
-    <div class="contact-div">
-      <p class="contact-number-p"><i class="fa fa-solid fa-phone"> </i> +91-9988776622</p>
-    </div>
-  </section>
-
-  <!-- header showing logo, heading and menu -->
-  <section class="header-section">
-    <img class="logo" src="./images/logo_2.png" alt="travel-more logo" />
-    <p class="header-text">Travel More</p>
-    <button class="menu-button" id="menu-button" onclick="showAndHideMenu()">
-      <i class="fa fa-thin fa-bars"></i>
-    </button>
-    <div class="topnav-for-desktop">
-      <a href="#ourPackages">Our Packages</a>
-      <a href="#testimonials">Testimonials</a>
-      <a href="#contact">Contact Us (From Mail)</a>
-    </div>
-  </section>
-
-  <!-- menu for mobile view -->
-  <div class="topnav" id="myLinks">
-    <a href="#ourPackages">Our Packages</a>
-    <a href="#testimonials">Testimonials</a>
-    <a href="#contact">Contact Us (From Mail)</a>
-  </div>
-  <h5 class="quote">
-    "अन्वेषयत"। "स्वप्नं दृष्ट्वा"। "अनुभवत"<br />
-    Explore. Dream. Discover.
-  </h5>
-
-  <!-- popular trips slideshow using bootstrap -->
-  <section class="popular-trips-section section-default">
-    <h4 class="popular-trip-heading section-heading">POPULAR TRIPS</h4>
-    <div id="carouselExampleCaptions" class="carousel slide" data-bs-ride="carousel">
-      <div class="carousel-inner">
-        <!-- Manali Slide -->
-        <div class="carousel-item">
-          <img src="./images/hidimba-temple-manali.jpg" class="d-block w-100" alt="manali" />
-          <div class="carousel-caption">
-            <h5 class="popular-trip-name-h5">Manali</h5>
-          </div>
-        </div>
-        <!-- Shimla slide -->
-        <div class="carousel-item active">
-          <img src="./images/shimla.jpeg" class="d-block w-100" alt="Shimla" />
-          <div class="carousel-caption">
-            <h5 class="popular-trip-name-h5">Shimla</h5>
-          </div>
-        </div>
-        <!-- Complete himachal slide -->
-        <div class="carousel-item">
-          <img src="./images/dharamshala.jpg" class="d-block w-100" alt="Complete Himachal" />
-          <div class="carousel-caption">
-            <h5 class="popular-trip-name-h5">Full Himachal</h5>
-          </div>
-        </div>
-        <!-- leh and ladakh slide -->
-        <div class="carousel-item">
-          <img src="./images/vehicle-with-view.jpg" class="d-block w-100" alt="leh and ladakh" />
-          <div class="carousel-caption">
-            <h5 class="popular-trip-name-h5">Leh & Ladakh</h5>
-          </div>
-        </div>
-        <!-- full customization slide -->
-        <div class="carousel-item">
-          <img src="./images/vehicle-traveller.jpg" class="d-block w-100" alt="full customization on all trips" />
-          <div class="carousel-caption">
-            <h5 class="popular-trip-name-h5">Full Customization On All Trips</h5>
-          </div>
-        </div>
-      </div>
-      <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleCaptions"
-        data-bs-slide="prev">
-        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-        <span class="visually-hidden">Previous</span>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel=”stylesheet”
+    href=”https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css”>
+    <title>Yogesh Khatri</title>
+  </head>
+  <body>
+    <header id="header">
+      <h1 class="logo">Y</h1>
+      <p class="header-text">YOGESH KHATRI</p>
+      <!-- code below for menu button -->
+      <button
+        class="menu-button"
+        id="menu-button-lines"
+        onclick="showAndHideMenu()"
+      >
+        <div class="menu-button-line"></div>
+        <div class="menu-button-line"></div>
+        <div class="menu-button-line"></div>
       </button>
-      <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleCaptions"
-        data-bs-slide="next">
-        <span class="carousel-control-next-icon" aria-hidden="true"></span>
-        <span class="visually-hidden">Next</span>
-      </button>
-    </div>
-  </section>
+    </header>
 
-  <!-- section showing details of services provided -->
-  <section class="our-services-section section-default">
-    <h4 class="our-services-heading section-heading">OUR SERVICES</h4>
-    <div class="container text-center">
-      <div class="row row-cols-2 services-container">
-        <div class="col service-div-1" data-bs-placement="bottom" data-bs-toggle="tooltip"
-          title="Book with a deposit, pay the rest upon arrival">
-          <img class="icon-image" src="./images/pay-on-arrival.svg" alt="Pay on arrival" />
-          <h5 class="service-name">Pay on Arrival</h5>
-        </div>
-        <div class="col service-div-2" data-bs-placement="bottom" data-bs-toggle="tooltip"
-          title="Get booking vouchers for your next trip">
-          <img class="icon-image" src="./images/voucher.svg" alt="Get Booking Voucher" />
-          <h5 class="service-name">Get Booking Voucher</h5>
-        </div>
-        <div class="col service-div-3" data-bs-placement="bottom" data-bs-toggle="tooltip"
-          title="Call us for full customization">
-          <img class="icon-image" src="./images/puzzle.svg" alt="100% Customization" />
-          <h5 class="service-name">100% Customization</h5>
-        </div>
-        <div class="col service-div-4" data-bs-placement="bottom" data-bs-toggle="tooltip"
-          title="24/7 service for support">
-          <img class="icon-image" src="./images/support.svg" alt="24/7 Customer Support" />
-          <h5 class="service-name">24/7 Customer Support</h5>
-        </div>
+    <!-- Navigation menu -->
+    <div class="topnav">
+      <div id="myLinks">
+        <a href="#aboutme">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
       </div>
     </div>
-  </section>
 
-  <!-- our packages section -->
-  <section class="package-details-section section-default" id="ourPackages">
-    <h4 class="our-packages-heading section-heading">OUR PACKAGES</h4>
-    <div class="row row-cols-1 row-cols-md-2 g-4">
-      <!-- Manali package details -->
-      <div class="col">
-        <div class="card">
-          <img src="./images/hidimba-temple-manali.jpg" class="card-img-top" alt="hidimba temple manali" />
-          <div class="text-on-image-of-card">
-            <h4>Manali</h4>
-          </div>
-          <div class="card-body">
-            <p class="nd-text">7N/6D Tour Package</p>
-            <div class="row amenities-icons-container">
-              <div class="col amenity-div amenity-div-1">
-                <img src="./images/hotel.svg" alt="hotels" class="package-amenities-svg" />
-              </div>
-              <div class="col amenity-div amenity-div-2">
-                <img src="./images/utensils-solid.svg" alt="hotels" class="package-amenities-svg" />
-              </div>
-              <div class="col amenity-div amenity-div-3">
-                <img src="./images/car-solid.svg" alt="hotels" class="package-amenities-svg" />
-              </div>
-              <div class="col amenity-div amenity-div-4">
-                <img src="./images/sight-seeing.svg" alt="hotels" class="package-amenities-svg" />
-              </div>
-            </div>
-            <ul style="margin-bottom: 0;">
-              <li>this is provided in package</li>
-              <li>this is provided in package</li>
-            </ul>
-            <ul id="card-1" class="collapse">
-              <li>this is provided in package</li>
-              <li>this is provided in package</li>
-              <li>this is provided in package</li>
-              <li>this is provided in package</li>
-              <li>this is provided in package</li>
-              <li>this is provided in package</li>
-              <li>this is provided in package</li>
-              <li>this is provided in package</li>
-            </ul>
-            <div class="read-more-and-customize-now-container">
-              <a class="customize-now-link" onclick="openWhatsApp()">Customize now</a>
-              <a data-bs-toggle="collapse" href="#card-1" role="button" aria-expanded="false" aria-controls="card-1"
-                onclick="changeReadMoreToReadLess_1()" id="read-more-1">
-                Read More
-              </a>
-            </div>
-          </div>
-        </div>
+    <section class="about-me-name-section section-default">
+      <div class="about-me-name-div">
+        <p class="about-me-name">HEY, I'M</p>
+        <p class="about-me-name">YOGESH KHATRI</p>
+        <p class="about-me-name-desc">- Full Stack Web Dev</p>
+        <p class="about-me-name-desc">- Software Engineer</p>
       </div>
-      <!-- Shimla package details -->
-      <div class="col">
-        <div class="card">
-          <img src="./images/shimla.jpeg" class="card-img-top" alt="..." />
-          <div class="text-on-image-of-card">
-            <h4>Shimla</h4>
-          </div>
-          <div class="card-body">
-            <p class="nd-text">7N/6D Tour Package</p>
-            <div class="row amenities-icons-container">
-              <div class="col amenity-div amenity-div-1">
-                <img src="./images/hotel.svg" alt="hotels" class="package-amenities-svg" />
-              </div>
-              <div class="col amenity-div amenity-div-2">
-                <img src="./images/utensils-solid.svg" alt="hotels" class="package-amenities-svg" />
-              </div>
-              <div class="col amenity-div amenity-div-3">
-                <img src="./images/car-solid.svg" alt="hotels" class="package-amenities-svg" />
-              </div>
-              <div class="col amenity-div amenity-div-4">
-                <img src="./images/sight-seeing.svg" alt="hotels" class="package-amenities-svg" />
-              </div>
-            </div>
-            <ul style="margin-bottom: 0;">
-              <li>this is provided in package</li>
-              <li>this is provided in package</li>
-            </ul>
-            <ul id="card-2" class="collapse">
-              <li>this is provided in package</li>
-              <li>this is provided in package</li>
-              <li>this is provided in package</li>
-              <li>this is provided in package</li>
-              <li>this is provided in package</li>
-              <li>this is provided in package</li>
-              <li>this is provided in package</li>
-              <li>this is provided in package</li>
-            </ul>
-            <div class="read-more-and-customize-now-container">
-              <a class="customize-now-link" onclick="openWhatsApp()">Customize now</a>
-              <a data-bs-toggle="collapse" href="#card-2" role="button" aria-expanded="false" aria-controls="card-2"
-                id="read-more-2" onclick="changeReadMoreToReadLess_2()">
-                Read More
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-      <!-- Dharamshala package details -->
-      <div class="col">
-        <div class="card">
-          <img src="./images/dharamshala.jpg" class="card-img-top" alt="Complete Himachal" />
-          <div class="text-on-image-of-card">
-            <h4>Complete Himachal</h4>
-          </div>
-          <div class="card-body">
-            <p class="nd-text">7N/6D Tour Package</p>
-            <div class="row amenities-icons-container">
-              <div class="col amenity-div amenity-div-1">
-                <img src="./images/hotel.svg" alt="hotels" class="package-amenities-svg" />
-              </div>
-              <div class="col amenity-div amenity-div-2">
-                <img src="./images/utensils-solid.svg" alt="hotels" class="package-amenities-svg" />
-              </div>
-              <div class="col amenity-div amenity-div-3">
-                <img src="./images/car-solid.svg" alt="hotels" class="package-amenities-svg" />
-              </div>
-              <div class="col amenity-div amenity-div-4">
-                <img src="./images/sight-seeing.svg" alt="hotels" class="package-amenities-svg" />
-              </div>
-            </div>
-            <ul style="margin-bottom: 0;">
-              <li>this is provided in package</li>
-              <li>this is provided in package</li>
-            </ul>
-            <ul id="card-3" class="collapse">
-              <li>this is provided in package</li>
-              <li>this is provided in package</li>
-              <li>this is provided in package</li>
-              <li>this is provided in package</li>
-              <li>this is provided in package</li>
-              <li>this is provided in package</li>
-              <li>this is provided in package</li>
-              <li>this is provided in package</li>
-            </ul>
-            <div class="read-more-and-customize-now-container">
-              <a class="customize-now-link" onclick="openWhatsApp()">Customize now</a>
-              <a data-bs-toggle="collapse" href="#card-3" role="button" aria-expanded="false" aria-controls="card-3"
-                id="read-more-3" onclick="changeReadMoreToReadLess_3()">
-                Read More
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-      <!-- Leh and ladakh package details -->
-      <div class="col">
-        <div class="card">
-          <img src="./images/vehicle-traveller.jpg" class="card-img-top" alt="Leh & Ladakh" />
-          <div class="text-on-image-of-card">
-            <h4>Leh & Ladakh</h4>
-          </div>
-          <div class="card-body">
-            <p class="nd-text">7N/6D Tour Package</p>
-            <div class="row amenities-icons-container">
-              <div class="col amenity-div amenity-div-1">
-                <img src="./images/hotel.svg" alt="hotels" class="package-amenities-svg" />
-              </div>
-              <div class="col amenity-div amenity-div-2">
-                <img src="./images/utensils-solid.svg" alt="hotels" class="package-amenities-svg" />
-              </div>
-              <div class="col amenity-div amenity-div-3">
-                <img src="./images/car-solid.svg" alt="hotels" class="package-amenities-svg" />
-              </div>
-              <div class="col amenity-div amenity-div-4">
-                <img src="./images/sight-seeing.svg" alt="hotels" class="package-amenities-svg" />
-              </div>
-            </div>
-            <ul style="margin-bottom: 0;">
-              <li>this is provided in package</li>
-              <li>this is provided in package</li>
-            </ul>
-            <ul id="card-4" class="collapse">
-              <li>this is provided in package</li>
-              <li>this is provided in package</li>
-              <li>this is provided in package</li>
-              <li>this is provided in package</li>
-              <li>this is provided in package</li>
-              <li>this is provided in package</li>
-              <li>this is provided in package</li>
-              <li>this is provided in package</li>
-            </ul>
-            <div class="read-more-and-customize-now-container">
-              <a class="customize-now-link" onclick="openWhatsApp()">Customize now</a>
-              <a data-bs-toggle="collapse" href="#card-4" role="button" aria-expanded="false" aria-controls="card-4"
-                id="read-more-4" onclick="changeReadMoreToReadLess_4()">
-                Read More
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- testimonials of our clients -->
-  <section class="testimonials-section section-default" id="testimonials">
-    <h4 class="testimonials-heading section-heading">TESTIMONIALS</h4>
-    <div class="row row-cols-1 row-cols-md-3 g-4 testimonials-wrapper-div">
-      <div class="col testimonial-card-div">
-        <div class="card">
-          <i class="fa fa-solid fa-user"></i>
-          <div class="card-body">
-            <h5 class="card-title">Rohan Joshi</h5>
-            <p class="card-text">
-              "Outstanding service from Travel More! Impeccable planning, attentive guides, and unforgettable
-              experiences. Highly recommended for hassle-free and memorable travel."</p>
-          </div>
+    <section id="aboutme" class="about-me-section section-default">
+      <h2>ABOUT ME</h2>
+      <p class="about-me-desc">Hey there,</p>
+      <p class="about-me-desc">
+        Yogesh Khatri here, a tech enthusiast and problem-solving aficionado.
+      </p>
+      <p class="about-me-desc">
+        Armed with a B.Tech in Computer Science, I'm fueled by a relentless
+        passion for all things tech and design.
+      </p>
+      <p class="about-me-desc">
+        My playground? The digital realm, where I craft seamless solutions and
+        bring visions to life. Dive into my portfolio below for a glimpse into
+        my world of innovation.
+      </p>
+      <p class="about-me-desc">Let's make magic happen!</p>
+    </section>
+
+    <section id="projects" class="projects-section section-default">
+      <h2>PROJECTS</h2>
+      <div class="project-list">
+        <div class="project-details">
+          <h3>Govt Sr Sec School, Sura Charnan</h3>
+          <img
+            class="project-image"
+            src="./images/school.jpg"
+            alt="GSSS sura charnan"
+          />
+          <p>
+            Experience the heart of our government school: delve into essential
+            details, stay updated on upcoming events, and immerse yourself in
+            captivating event snapshots, all conveniently located on our
+            website.
+          </p>
+        </div>
+
+        <div>
+          <h3>Expense Organizer</h3>
+          <img
+            class="project-image"
+            src="./images/expense.jpg"
+            alt="Expenses management"
+          />
+          <p>
+            Presenting an intuitive expense management system leveraging your
+            browser's local storage to securely store your expenses. Seamlessly
+            export your expenses in JSON format with ease. Plus, enjoy the added
+            convenience of one-touch data synchronization to Google Drive.
+          </p>
         </div>
       </div>
-      <div class="col testimonial-card-div">
-        <div class="card">
-          <i class="fa fa-solid fa-user"></i>
-          <div class="card-body">
-            <h5 class="card-title">Shyam Sharma </h5>
-            <p class="card-text">"Outstanding service from Travel More! Impeccable planning, attentive guides, and
-              unforgettable experiences. Highly recommended for hassle-free and memorable travel."</p>
-          </div>
+    </section>
+
+    <section id="contact" class="contact-section section-default">
+      <h2 class="contact-heading">CONTACT</h2>
+      <form action="https://formsubmit.co/thebotnet@duck.com" method="POST">
+        <div class="label-input-div">
+          <label class="input-label" for="name">Name</label>
+          <input
+            type="text"
+            name="name"
+            id="name"
+            class="input-field"
+            placeholder="Please enter your name"
+            required
+          />
         </div>
-      </div>
-      <div class="col testimonial-card-div">
-        <div class="card">
-          <i class="fa fa-solid fa-user"></i>
-          <div class="card-body">
-            <h5 class="card-title">Sam Smith</h5>
-            <p class="card-text">
-              "Outstanding service from Travel More! Impeccable planning, attentive guides, and unforgettable
-              experiences. Highly recommended for hassle-free and memorable travel."</p>
-          </div>
+
+        <div class="label-input-div">
+          <label class="input-label" for="email">Email</label>
+          <input
+            type="email"
+            name="email"
+            id="email"
+            class="input-field"
+            placeholder="Please enter your email"
+            required
+          />
         </div>
+
+        <div class="label-input-div">
+          <label class="input-label" for="message">Message</label>
+          <textarea
+            class="input-field"
+            placeholder="Write you message"
+            name="message"
+            id="message"
+            cols="30"
+            rows="5"
+            required
+          ></textarea>
+        </div>
+        <input class="submit-btn" type="submit" value="Submit" />
+      </form>
+    </section>
+
+    <section class="social-section section-default">
+      <h2>SOCIAL</h2>
+      <div class="social-media-links-div">
+        <a
+          target="_blank"
+          rel="noreferrer"
+          href="https://www.linkedin.com/in/yogakhatri"
+        >
+          <img
+            class="social-media-icon"
+            src="https://d33wubrfki0l68.cloudfront.net/7f29579dde49e02480372aa49f7189c5536b0118/34b92/assets/png/linkedin-ico.png"
+            alt="Yogesh Khatri Linkedin Profile"
+          />
+        </a>
+        <a
+          target="_blank"
+          rel="noreferrer"
+          href="https://github.com/yogakhatri"
+        >
+          <img
+            class="social-media-icon"
+            src="https://d33wubrfki0l68.cloudfront.net/5557d5a11584d7201a38ee1a95200f57a4cc0f88/15085/assets/png/github-ico.png"
+            alt="yogakhari Github Profile"
+          />
+        </a>
       </div>
+      <h2>YOGESH KHATRI</h2>
+      <p>
+        A seasoned Full Stack Web Developer specializing in crafting
+        comprehensive solutions for websites and web applications. With a knack
+        for delivering end-to-end solutions, I strive to elevate the success of
+        every project I undertake, ensuring the seamless integration of all
+        components for a truly exceptional end product.
+      </p>
+    </section>
 
-    </div>
-  </section>
-
-  <!-- contact us section -->
-  <section class="social-section section-default">
-    <h4 class="section-heading">SOCIAL MEDIA</h4>
-    <div class="social-media-links-div">
-      <a href="#" class="fa fa-facebook about-us-social-media-icon"></a>
-      <a href="#" class="fa fa-instagram about-us-social-media-icon"></a>
-    </div>
-    <h4 class="section-heading">ABOUT US</h4>
-    <p class="about-us-p">
-      Welcome to Travel More, your go-to destination for unforgettable adventures across India. We offer fully
-      customized trips, round-the-clock support, and government-approved tours, ensuring hassle-free experiences.
-    </p>
-    <p class="about-us-p">
-      Our top priority? Making sure you're happy. From famous landmarks to hidden treasures, we design personalized
-      itineraries that match your dreams and budget. We're not just planners; we're memory creators, dedicated to
-      turning your travels into lifelong tales. Come join us and explore the beauty, culture, and wonders of India in a
-      way that's easy, enjoyable, and unforgettable.
-    </p>
-  </section>
-  
-  <!-- footer section -->
-  <footer class="footer-section">
-    © 2024 Travel More. Developed by Yogesh Khatri.
-  </footer>
-
-  <!-- fixed button at botton in mobile view -->
-  <div class="fixed-button-div">
-    <button onclick="openDialer()" class="contact-us-btn-fixed"><i class="fa fa-solid fa-phone"> </i> Call Us</button>
-    <button onclick="openWhatsApp()" class="message-btn-fixed"><i class="fa fa-brands fa-whatsapp"> </i>
-      Message</button>
-  </div>
-
-  <!-- fixed button at right in desktop view -->
-  <div class="fixed-button-at-right-div">
-    <button onclick="openDialer()" class="contact-us-btn-fixed"><i class="fa fa-solid fa-phone"> </i> Call Us</button>
-    <button onclick="openWhatsApp()" class="message-btn-fixed"><i class="fa fa-brands fa-whatsapp"> </i>
-      Message</button>
-  </div>
-</body>
-<script src="index.js"></script>
+    <footer class="footer-section">
+      © 2024 YOGESH KHATRI. All rights reserved.
+    </footer>
+  </body>
+  <script src="index.js"></script>
 </html>
