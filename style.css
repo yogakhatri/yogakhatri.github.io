@@ -249,11 +249,14 @@ body {
 .read-more-and-customize-now-container {
   display: flex;
   justify-content: space-between;
+  padding-top: 0.5rem;
 }
 
 .customize-now-link {
-  color: #0d6efd;
-  text-decoration: underline;
+  color: white;
+  background-color: olivedrab;
+  padding: 2px;
+  text-decoration: none;
 }
 
 /* testimonial section */
@@ -395,6 +398,9 @@ form {
   border-right: 1px solid white;
   color: white;
   font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .message-btn-fixed {
@@ -404,6 +410,14 @@ form {
   width: 50%;
   color: white;
   font-weight: 500;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+}
+
+.fa-whatsapp {
+  padding-right: 5px;
+  font-size: 1.2rem !important;
 }
 
 /* Media Queries */
