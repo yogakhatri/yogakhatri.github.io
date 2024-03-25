@@ -15,7 +15,7 @@ body {
   background-color: aliceblue;
   font-family: "Source Sans Pro", sans-serif;
   line-height: 1.5;
-  color: darkslategray;
+  color: darkslategray !important;
 }
 
 header {
@@ -32,16 +32,30 @@ header {
   border: none;
 }
 
+h2 {
+  padding-bottom: 1rem;
+  text-align: center;
+}
+
+.center-text {
+  text-align: center;
+}
+
 .logo {
   border: 1px solid white;
   padding: 0 5px;
   height: 48px;
   border-radius: 10px;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  padding: 0 5px 0 5px;
 }
 
 .header-text {
   font-size: 20px;
   font-weight: bold;
+  margin: 0;
 }
 
 .menu-button {
@@ -90,6 +104,7 @@ header {
   justify-content: center;
   border-width: 0 0 1px 0;
   border-style: solid;
+  background-color: gainsboro;
 }
 
 .about-me-name-desc {
@@ -113,26 +128,55 @@ header {
   font-size: 16px;
   border-width: 0 0 1px 0;
   border-style: solid;
-  background-color: gainsboro;
+  /* background-color: gainsboro; */
 }
 
 .about-me-desc {
   margin: 0;
+  text-align: center;
 }
 
 .projects-section {
   border-width: 0 0 1px 0;
   border-style: solid;
+  background-color: gainsboro;
 }
 
 .project-details {
-  border-bottom: black 1px solid;
+  /* border-bottom: black 1px solid; */
+}
+
+.project-description {
+  margin: 0;
 }
 
 .project-image {
   width: 100%;
   object-fit: cover;
-  height: 160px;
+}
+
+.project-name-on-image {
+  margin: 0;
+}
+
+.testimonial-card-image {
+  margin: auto;
+  width: 33%;
+  padding: 0.5rem;
+}
+
+.card-body {
+  text-align: center;
+}
+
+.text-on-image-of-card {
+  position: relative;
+  background-color: rgba(0, 0, 0, 0.5);
+  color: white;
+  width: 100%;
+  bottom: 38px;
+  text-align: center;
+  padding: 5px;
 }
 
 .contact-section {
@@ -189,11 +233,21 @@ form {
 }
 
 .social-media-links-div {
+  text-align: center;
 }
 
 .social-media-icon {
   height: 1.5rem;
   width: 1.5rem;
+}
+
+.linkdin-icon {
+  padding-right: 1rem;
+}
+
+.h4-yogesh-khatri-in-social {
+  padding: 2rem 0 1rem 0;
+  text-align: center;
 }
 
 .footer-section {

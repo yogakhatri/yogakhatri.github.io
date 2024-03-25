@@ -6,6 +6,11 @@
     <link rel="stylesheet" href="style.css" />
     <link rel=”stylesheet”
     href=”https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css”>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
     <title>Yogesh Khatri</title>
   </head>
   <body>
@@ -64,33 +69,48 @@
       <h2>PROJECTS</h2>
       <div class="project-list">
         <div class="project-details">
-          <h3>Govt Sr Sec School, Sura Charnan</h3>
-          <img
-            class="project-image"
-            src="./images/school.jpg"
-            alt="GSSS sura charnan"
-          />
-          <p>
-            Experience the heart of our government school: delve into essential
-            details, stay updated on upcoming events, and immerse yourself in
-            captivating event snapshots, all conveniently located on our
-            website.
+          <div>
+            <a href="http://travelmore.vercel.app" target="_blank">
+              <img
+                class="project-image"
+                src="./images/travel-more.jpg"
+                alt="GSSS sura charnan"
+              />
+            </a>
+            <div class="text-on-image-of-card">
+              <h3 class="project-name-on-image">Travel More</h3>
+            </div>
+          </div>
+          <p class="project-description center-text">
+            Designed and developed a responsive travel agency website,
+            customized to client preferences and refined through iterative
+            modifications. Optimized for seamless user experience across
+            devices, the platform offers visually captivating content, enhancing
+            engagement for global travelers.
           </p>
         </div>
+      </div>
+    </section>
 
-        <div>
-          <h3>Expense Organizer</h3>
-          <img
-            class="project-image"
-            src="./images/expense.jpg"
-            alt="Expenses management"
-          />
-          <p>
-            Presenting an intuitive expense management system leveraging your
-            browser's local storage to securely store your expenses. Seamlessly
-            export your expenses in JSON format with ease. Plus, enjoy the added
-            convenience of one-touch data synchronization to Google Drive.
-          </p>
+    <section class="testimonials-section section-default" id="testimonials">
+      <h2 class="testimonials-heading section-heading">TESTIMONIALS</h2>
+      <div class="row row-cols-1 row-cols-md-3 g-4 testimonials-wrapper-div">
+        <div class="col testimonial-card-div">
+          <div class="card">
+            <img
+              class="testimonial-card-image"
+              src="./images/user-solid.svg"
+              alt="user svg"
+            />
+            <div class="card-body">
+              <h5 class="card-title">Deepak</h5>
+              <p class="card-text">
+                "Outstanding service from Travel More! Impeccable planning,
+                attentive guides, and unforgettable experiences. Highly
+                recommended for hassle-free and memorable travel."
+              </p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -142,6 +162,7 @@
       <h2>SOCIAL</h2>
       <div class="social-media-links-div">
         <a
+          class="linkdin-icon"
           target="_blank"
           rel="noreferrer"
           href="https://www.linkedin.com/in/yogakhatri"
@@ -164,8 +185,8 @@
           />
         </a>
       </div>
-      <h2>YOGESH KHATRI</h2>
-      <p>
+      <h4 class="h4-yogesh-khatri-in-social">YOGESH KHATRI</h4>
+      <p class="center-text">
         A seasoned Full Stack Web Developer specializing in crafting
         comprehensive solutions for websites and web applications. With a knack
         for delivering end-to-end solutions, I strive to elevate the success of
