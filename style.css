@@ -136,6 +136,7 @@ h2 {
   text-align: center;
 }
 
+/* project section styles */
 .projects-section {
   border-width: 0 0 1px 0;
   border-style: solid;
@@ -143,7 +144,9 @@ h2 {
 }
 
 .project-details {
-  /* border-bottom: black 1px solid; */
+  background-color: aliceblue;
+  margin-bottom: 1rem;
+  padding: 1rem;
 }
 
 .project-description {
@@ -155,14 +158,29 @@ h2 {
   object-fit: cover;
 }
 
+.alphabet-project-img {
+  width: auto;
+  height: 271px;
+  display: flex;
+  margin: auto;
+}
+
 .project-name-on-image {
   margin: 0;
+}
+
+.project-link {
+  text-decoration: none;
+}
+
+.project-details-2 {
+  /* border-bottom: black 1px solid; */
 }
 
 .testimonial-card-image {
   margin: auto;
   width: 33%;
-  padding: 0.5rem;
+  padding-top: 1.5rem;
 }
 
 .card-body {
