@@ -28,7 +28,7 @@ header {
   align-items: center;
   width: 100%;
   justify-content: space-around;
-  background-color: #6633ff;
+  background-color: #2f4f4f;
   color: white;
   padding-top: 1px;
 }
@@ -60,7 +60,7 @@ h2 {
 }
 
 .topnav {
-  background-color: #6633ff;
+  background-color: #2f4f4f;
   overflow: hidden;
   position: relative;
 }
@@ -126,6 +126,7 @@ h2 {
 .project-details {
   background-color: aliceblue;
   margin-bottom: 1rem;
+  padding: 0.75rem;
 }
 
 .project-description {
@@ -141,7 +142,7 @@ h2 {
   width: auto;
   height: 271px;
   display: flex;
-  margin: auto;
+  margin: 6px auto;
 }
 
 .project-name-on-image {
@@ -157,8 +158,9 @@ h2 {
 
 .testimonial-card-image {
   margin: auto;
-  width: 33%;
+  height: 8rem;
   padding-top: 1.5rem;
+  width: 100%;
 }
 
 .card-body {
@@ -175,7 +177,7 @@ h2 {
   background-color: rgba(0, 0, 0, 0.5);
   color: white;
   width: 100%;
-  bottom: 33px;
+  bottom: 46px;
   text-align: center;
   padding: 5px;
 }
@@ -217,7 +219,7 @@ form {
   width: 100%;
   padding: 10px;
   font-size: 32px;
-  background-color: #6633ff;
+  background-color: #2f4f4f;
   color: white;
   border: none;
 }
@@ -242,7 +244,6 @@ form {
 }
 
 .yogesh-khatri-in-social {
-  padding: 1.5rem 0 .5rem 0;
   text-align: center;
   font-size: 1.3rem;
   font-weight: 600;
