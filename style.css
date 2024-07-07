@@ -166,6 +166,11 @@ h2 {
   text-align: center;
 }
 
+.client-name {
+  font-size: 1.3rem;
+  font-weight: 500;
+}
+
 .text-on-image-of-card {
   position: relative;
   background-color: rgba(0, 0, 0, 0.5);
@@ -237,9 +242,11 @@ form {
   padding-right: 1rem;
 }
 
-.h4-yogesh-khatri-in-social {
-  padding: 2rem 0 1rem 0;
+.yogesh-khatri-in-social {
+  padding: 1.5rem 0 .5rem 0;
   text-align: center;
+  font-size: 1.3rem;
+  font-weight: 600;
 }
 
 .footer-section {
