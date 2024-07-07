@@ -18,7 +18,7 @@ body {
   color: darkslategray !important;
 }
 
-h3{
+h3 {
   font-size: 1.2rem !important;
 }
 
@@ -28,12 +28,9 @@ header {
   align-items: center;
   width: 100%;
   justify-content: space-around;
-  border-width: 0 0 1px 0;
-  border-style: solid;
   background-color: #6633ff;
   color: white;
   padding-top: 1px;
-  border: none;
 }
 
 h2 {
@@ -62,18 +59,6 @@ h2 {
   margin: 0;
 }
 
-.menu-button {
-  border: none;
-  background-color: transparent;
-}
-
-.menu-button-line {
-  width: 30px;
-  height: 4px;
-  background-color: white;
-  margin: 5px 0;
-}
-
 .topnav {
   background-color: #6633ff;
   overflow: hidden;
@@ -94,7 +79,6 @@ h2 {
 }
 
 .topnav a:hover {
-  /* background-color: #0fe3e8; */
   background-color: gainsboro;
   color: black;
 }
@@ -106,8 +90,6 @@ h2 {
 .about-me-name-section {
   display: flex;
   justify-content: center;
-  border-width: 0 0 1px 0;
-  border-style: solid;
   background-color: gainsboro;
 }
 
@@ -130,9 +112,6 @@ h2 {
 
 .about-me-section {
   font-size: 16px;
-  border-width: 0 0 1px 0;
-  border-style: solid;
-  /* background-color: gainsboro; */
 }
 
 .about-me-desc {
@@ -140,10 +119,7 @@ h2 {
   text-align: center;
 }
 
-/* project section styles */
 .projects-section {
-  border-width: 0 0 1px 0;
-  border-style: solid;
   background-color: gainsboro;
 }
 
@@ -178,7 +154,6 @@ h2 {
 }
 
 .project-details-2 {
-  /* border-bottom: black 1px solid; */
 }
 
 .testimonial-card-image {
@@ -202,8 +177,6 @@ h2 {
 }
 
 .contact-section {
-  border-width: 0 0 1px 0;
-  border-style: solid;
   padding: 30px;
   background-color: gainsboro;
 }
@@ -214,7 +187,6 @@ h2 {
 
 form {
   background-color: white;
-  border-radius: 5px;
   padding: 15px;
 }
 
@@ -242,14 +214,12 @@ form {
   padding: 10px;
   font-size: 32px;
   background-color: #6633ff;
-  border-radius: 10px;
   color: white;
   border: none;
 }
 
 .social-section {
   background-color: black;
-  /* margin: 0; */
   color: white;
   padding-left: 30px;
 }
