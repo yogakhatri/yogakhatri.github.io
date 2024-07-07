@@ -18,6 +18,10 @@ body {
   color: darkslategray !important;
 }
 
+h3{
+  font-size: 1.2rem !important;
+}
+
 header {
   height: 75px;
   display: flex;
@@ -192,7 +196,7 @@ h2 {
   background-color: rgba(0, 0, 0, 0.5);
   color: white;
   width: 100%;
-  bottom: 38px;
+  bottom: 33px;
   text-align: center;
   padding: 5px;
 }
