@@ -12,7 +12,7 @@ html {
 
 body {
   margin: 0;
-  background-color: aliceblue;
+  background-color: white;
   font-family: "Source Sans Pro", sans-serif;
   line-height: 1.5;
   color: darkslategray !important;
@@ -79,7 +79,7 @@ h2 {
 }
 
 .topnav a:hover {
-  background-color: gainsboro;
+  background-color: aliceblue;
   color: black;
 }
 
@@ -90,7 +90,7 @@ h2 {
 .about-me-name-section {
   display: flex;
   justify-content: center;
-  background-color: gainsboro;
+  background-color: aliceblue;
 }
 
 .about-me-name-desc {
@@ -120,7 +120,7 @@ h2 {
 }
 
 .projects-section {
-  background-color: gainsboro;
+  background-color: aliceblue;
 }
 
 .project-details {
@@ -156,6 +156,11 @@ h2 {
 .project-details-2 {
 }
 
+.testimonial-card-div {
+  background-color: aliceblue;
+  padding: 0 2rem 2rem 2rem;
+}
+
 .testimonial-card-image {
   margin: auto;
   height: 8rem;
@@ -184,7 +189,7 @@ h2 {
 
 .contact-section {
   padding: 30px;
-  background-color: gainsboro;
+  background-color: aliceblue;
 }
 
 .contact-heading {
