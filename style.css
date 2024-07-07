@@ -2,7 +2,7 @@ html {
   box-sizing: border-box;
   max-width: 500px;
   margin: auto;
-  background-color: azure;
+  background-color: #030505;
 }
 *,
 *:before,
@@ -90,7 +90,7 @@ h2 {
 .about-me-name-section {
   display: flex;
   justify-content: center;
-  background-color: aliceblue;
+  background-color: #d8e8e8;
 }
 
 .about-me-name-desc {
@@ -120,11 +120,11 @@ h2 {
 }
 
 .projects-section {
-  background-color: aliceblue;
+  background-color: #d8e8e8;
 }
 
 .project-details {
-  background-color: aliceblue;
+  background-color: white;
   margin-bottom: 1rem;
   padding: 0.75rem;
 }
@@ -157,7 +157,7 @@ h2 {
 }
 
 .testimonial-card-div {
-  background-color: aliceblue;
+  background-color: #d8e8e8;
   padding: 0 2rem 2rem 2rem;
 }
 
@@ -189,7 +189,7 @@ h2 {
 
 .contact-section {
   padding: 30px;
-  background-color: aliceblue;
+  background-color: #d8e8e8;
 }
 
 .contact-heading {
@@ -215,7 +215,7 @@ form {
   width: 100%;
   padding: 15px;
   border: none;
-  background-color: aliceblue;
+  background-color: #d8e8e8;
   border-radius: 5px;
   margin-top: 10px;
 }
@@ -230,7 +230,7 @@ form {
 }
 
 .social-section {
-  background-color: black;
+  background-color: #2f4f4f;
   color: white;
   padding-left: 30px;
 }
@@ -257,5 +257,5 @@ form {
 .footer-section {
   text-align: center;
   font-size: 14px;
-  margin: 10px 0;
+  padding: 8px 0;
 }
