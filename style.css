@@ -12,10 +12,10 @@ html {
 
 body {
   margin: 0;
-  background-color: white;
+  background-color: black;
   font-family: "Source Sans Pro", sans-serif;
   line-height: 1.5;
-  color: darkslategray !important;
+  color: white !important;
 }
 
 h3 {
@@ -27,8 +27,7 @@ header {
   display: flex;
   align-items: center;
   width: 100%;
-  justify-content: space-around;
-  background-color: #2f4f4f;
+  justify-content: center;
   color: white;
   padding-top: 1px;
 }
@@ -47,7 +46,7 @@ h2 {
   padding: 0 5px;
   height: 48px;
   border-radius: 10px;
-  margin: 0;
+  margin-right: 10px;
   display: flex;
   align-items: center;
   padding: 0 5px 0 5px;
@@ -88,19 +87,28 @@ h2 {
 }
 
 .about-me-name-section {
+  background-image: url("./images/code-3.webp");
+  background-attachment: fixed;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  filter: blur(3px) brightness(0.5);
   display: flex;
   justify-content: center;
-  background-color: #d8e8e8;
+  height: 55vh;
 }
 
 .about-me-name-desc {
-  font-size: 18px;
+  font-size: 22px;
   font-weight: bold;
   margin: 10px 0;
+  color: white;
 }
 
 .about-me-name-div {
-  width: max-content;
+  position: absolute;
+  top: 20%;
+  margin-left: 10%;
 }
 
 .about-me-name {
@@ -108,6 +116,7 @@ h2 {
   font-weight: bold;
   text-align: left;
   margin: 20px 0;
+  color: white;
 }
 
 .about-me-section {
@@ -120,11 +129,10 @@ h2 {
 }
 
 .projects-section {
-  background-color: #d8e8e8;
+  background-color: #1b1b1b;
 }
 
 .project-details {
-  background-color: white;
   margin-bottom: 1rem;
   padding: 0.75rem;
 }
@@ -157,7 +165,7 @@ h2 {
 }
 
 .testimonial-card-div {
-  background-color: #d8e8e8;
+  background-color: #1b1b1b;
   padding: 0 2rem 2rem 2rem;
 }
 
@@ -189,7 +197,7 @@ h2 {
 
 .contact-section {
   padding: 30px;
-  background-color: #d8e8e8;
+  background-color: #1b1b1b;
 }
 
 .contact-heading {
@@ -197,7 +205,7 @@ h2 {
 }
 
 form {
-  background-color: white;
+  background-color: #000;
   padding: 15px;
 }
 
@@ -208,7 +216,6 @@ form {
 .input-label {
   font: 14px;
   font-weight: 600;
-  color: #2f4f4f;
 }
 
 .input-field {
@@ -218,19 +225,20 @@ form {
   background-color: #d8e8e8;
   border-radius: 5px;
   margin-top: 10px;
+  filter: brightness(0.5);
 }
 
 .submit-btn {
   width: 100%;
   padding: 10px;
   font-size: 32px;
-  background-color: #2f4f4f;
+  background-color: #1b1b1b;
   color: white;
   border: none;
 }
 
 .social-section {
-  background-color: #2f4f4f;
+  background-color: #000;
   color: white;
   padding-left: 30px;
 }
