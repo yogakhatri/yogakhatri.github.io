@@ -89,10 +89,9 @@ h2 {
 .about-me-name-section {
   background-image: url("./images/code-3.webp");
   background-attachment: fixed;
-  background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-  filter: blur(3px) brightness(0.5);
+  filter: blur(1px) brightness(0.5);
   display: flex;
   justify-content: center;
   height: 55vh;
@@ -108,7 +107,7 @@ h2 {
 .about-me-name-div {
   position: absolute;
   top: 20%;
-  margin-left: 10%;
+  margin-left: 4rem;
 }
 
 .about-me-name {
