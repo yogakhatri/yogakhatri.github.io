@@ -81,6 +81,16 @@ The live ApplianceAdda and TravelMore screenshots and the NSE repository screens
 
 **GitHub Pages:** In repository Settings → Pages, set the source to **GitHub Actions**. The included workflow builds, tests and validates pull requests; pushes to `main` or `master` also deploy the `dist/` artifact. This task does not push or publish changes on its own.
 
+If `actions/deploy-pages` fails with `Failed to create deployment (status: 404)` after finding the `github-pages` artifact, first enable the repository's Pages site:
+
+1. Open [repository Pages settings](https://github.com/yogakhatri/yogakhatri.github.io/settings/pages) with an administrator or maintainer account.
+2. Under **Build and deployment → Source**, select **GitHub Actions**. Keep the existing workflow; a second template is not needed.
+3. After pushing workflow changes, run **Build and deploy portfolio** from the Actions tab on `main` or `master`. If only the repository setting changed, re-run the failed deployment job.
+
+The deployment job runs `actions/configure-pages@v5` before publishing, so missing Pages configuration is detected before attempting deployment. The built-in `GITHUB_TOKEN` cannot enable a missing Pages site automatically; adding `enablement: true` alone does not resolve that requirement. The `punycode` deprecation warning in the action log is separate from the deployment API's fatal 404 response.
+
+See GitHub's [publishing-source instructions](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) and [configure-pages action inputs](https://github.com/actions/configure-pages/blob/v5/action.yml).
+
 **Vercel:** Import the same repository. `vercel.json` selects `dist/` and the build/check command. The canonical origin remains GitHub Pages unless deliberately changed. Set `SITE_URL=https://your-primary-host.example` during the build to change it. Directory-based routes work on either host.
 
 Before release, verify the intended primary host, public contact address and public project links. Then review the deployed site and run PageSpeed Insights against the real URL. The custom 404 page works with static hosting.
