@@ -81,15 +81,35 @@ The live ApplianceAdda and TravelMore screenshots and the NSE repository screens
 
 **GitHub Pages:** In repository Settings → Pages, set the source to **GitHub Actions**. The included workflow builds, tests and validates pull requests; pushes to `main` or `master` also deploy the `dist/` artifact. This task does not push or publish changes on its own.
 
-If `actions/deploy-pages` fails with `Failed to create deployment (status: 404)` after finding the `github-pages` artifact, first enable the repository's Pages site:
+The workflow uses Node.js 24 action releases (`checkout@v7`, `setup-node@v7`, `upload-pages-artifact@v5`, `configure-pages@v6`, `deploy-pages@v5`) and pins both jobs to `ubuntu-24.04`. This avoids the reported Node.js 20 action warnings and an implicit runner-image migration. Artifact upload includes hidden files from `dist/` so the generated `.nojekyll` files are retained.
+
+If `actions/configure-pages` reports `Get Pages site failed` or `actions/deploy-pages` fails with `Failed to create deployment (status: 404)` after finding the `github-pages` artifact, first enable the repository's Pages site:
 
 1. Open [repository Pages settings](https://github.com/yogakhatri/yogakhatri.github.io/settings/pages) with an administrator or maintainer account.
 2. Under **Build and deployment → Source**, select **GitHub Actions**. Keep the existing workflow; a second template is not needed.
 3. After pushing workflow changes, run **Build and deploy portfolio** from the Actions tab on `main` or `master`. If only the repository setting changed, re-run the failed deployment job.
 
-The deployment job runs `actions/configure-pages@v5` before publishing, so missing Pages configuration is detected before attempting deployment. The built-in `GITHUB_TOKEN` cannot enable a missing Pages site automatically; adding `enablement: true` alone does not resolve that requirement. The `punycode` deprecation warning in the action log is separate from the deployment API's fatal 404 response.
+The deployment job runs `actions/configure-pages@v6` before publishing, so missing Pages configuration is detected before attempting deployment. The built-in `GITHUB_TOKEN` cannot enable a missing Pages site automatically; adding `enablement: true` alone does not resolve that requirement. Action-runtime and runner-image warnings are separate from the Pages API's fatal 404 response. The default workflow token already has `pages: write` and `id-token: write` in this job.
 
-See GitHub's [publishing-source instructions](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) and [configure-pages action inputs](https://github.com/actions/configure-pages/blob/v5/action.yml).
+### Source is already GitHub Actions, but the Pages API returns 404
+
+The 13 October 2026 diagnosis found that the public repository API returned `has_pages: false`, despite the owner's Source selector showing **GitHub Actions**. Run `38334533990` built and uploaded successfully on `master`; deployment stopped while retrieving the Pages site. Changing action versions addresses runtime warnings but cannot create that missing repository resource with the default workflow token.
+
+With GitHub CLI installed and authenticated as a repository administrator or maintainer, inspect the site first:
+
+```sh
+gh api repos/yogakhatri/yogakhatri.github.io/pages
+```
+
+If that authenticated request returns 404, create the missing site with workflow publishing:
+
+```sh
+gh api --method POST repos/yogakhatri/yogakhatri.github.io/pages -f build_type=workflow
+```
+
+GitHub should return HTTP 201. Repeat the GET request to confirm the site exists, then re-run the failed deployment job. If the GET succeeds already, do not create another site; compare its `build_type` and the workflow token's repository access. A 403 or 422 response to creation needs its actual API error reviewed instead of another workflow edit. Fine-grained credentials for site creation require **Pages: write** and **Administration: write** for this repository, according to the [Pages REST API documentation](https://docs.github.com/en/rest/pages/pages#create-a-github-pages-site). No token belongs in this repository or chat.
+
+See GitHub's [publishing-source instructions](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site), [configure-pages action inputs](https://github.com/actions/configure-pages/blob/v6/action.yml) and [Pages artifact inputs](https://github.com/actions/upload-pages-artifact/blob/v5/action.yml).
 
 **Vercel:** Import the same repository. `vercel.json` selects `dist/` and the build/check command. The canonical origin remains GitHub Pages unless deliberately changed. Set `SITE_URL=https://your-primary-host.example` during the build to change it. Directory-based routes work on either host.
 
