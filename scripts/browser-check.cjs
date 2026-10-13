@@ -15,9 +15,9 @@ const artifacts=path.resolve(__dirname,'../artifacts');
   await page.waitForFunction(()=>Array.from(document.images).every(img=>img.complete));
  }
  const errors=[];page.on('pageerror',error=>errors.push(error.message));
- const failed=[];page.on('response',r=>{if(r.status()>=400)failed.push(`${r.status()} ${r.url()}`)});
+ const failed=[];page.on('response',r=>{if(r.status()>=400 && new URL(r.url()).pathname!=='/this-page-does-not-exist/')failed.push(`${r.status()} ${r.url()}`)});
  const paths=['/','/projects/','/projects/applianceadda/','/projects/travelmore/','/projects/expenseflow/','/projects/nse-research/','/projects/usb-rescue/','/guides/','/guides/usb-troubleshooting/','/tools/','/about/','/contact/','/usb-rescue/','/usb-rescue/docs/01-windows.html','/usb-rescue/docs/05-innostor-is918m-ga-case-study.html','/guides/usb-write-protection/','/usb-rescue/write-protection.html','/usb-rescue/docs/write-protection-hindi.html','/usb-rescue/docs/repair-coverage-audit.html','/usb-rescue/docs/issues/write-protected.html'];
- for(const width of [360,768,1440]){
+ for(const width of [360,390,768,1440,1920]){
   await page.setViewportSize({width,height:900});
   for(const path of paths){
    await page.goto(base+path,{waitUntil:'networkidle'});
@@ -34,8 +34,10 @@ const artifacts=path.resolve(__dirname,'../artifacts');
  const menu=page.locator('[data-nav-toggle]');
  await menu.click();assert.equal(await menu.getAttribute('aria-expanded'),'true');
  await page.keyboard.press('Escape');assert.equal(await menu.getAttribute('aria-expanded'),'false');assert.ok(await menu.evaluate(e=>e===document.activeElement));
- await menu.click();await page.locator('#nav-links a[href="/guides/"]').click();assert.ok(page.url().endsWith('/guides/'));
+ await menu.click();await page.locator('#nav-links a[href="/about/"]').click();assert.ok(page.url().endsWith('/about/'));
  console.log('PASS mobile menu navigation, Escape and focus return');
+ assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
+ await page.getByRole('button',{name:'Color theme:'}).click(); // default dark -> system
  await page.getByRole('button',{name:'Color theme:'}).click(); // system -> light
  await page.getByRole('button',{name:'Color theme:'}).click(); // light -> dark
  assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
@@ -53,6 +55,19 @@ const artifacts=path.resolve(__dirname,'../artifacts');
  await page.locator('[data-copy]').first().click();
  assert.match(await page.evaluate(()=>navigator.clipboard.readText()),/diskutil list external physical/);
  console.log('PASS command copy');
+ await page.goto(base+'/contact/');
+ await page.locator('[data-copy-email]').click();
+ assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),await page.locator('[data-copy-email]').getAttribute('data-copy-email'));
+ assert.equal(await page.locator('#copy-status').innerText(),'Email address copied.');
+ await page.goto(base+'/');
+ assert.equal(await page.locator('main > section').count(),4);
+ assert.equal(await page.locator('.project-card').count(),4);
+ assert.ok(await page.getByRole('link',{name:'Contact Me',exact:false}).isVisible());
+ assert.ok(await page.locator('.hero-actions').evaluate(el=>el.getBoundingClientRect().bottom<innerHeight));
+ for(const hash of ['hero','about','skills','projects','contact','main','navbar','testimonials','guides','tools'])assert.equal(await page.locator('#'+hash).count(),1);
+ const missing=await page.goto(base+'/this-page-does-not-exist/');assert.equal(missing.status(),404);
+ console.log('PASS email copying, four homepage sections/projects, visible hero contact, legacy anchors and real 404 status');
+
  await page.goto(base+'/usb-rescue/');
  await page.getByRole('button',{name:'🪟 Windows 10 / 11'}).click();
  await page.getByRole('button',{name:'My files are backed up / nothing important'}).click();
@@ -141,13 +156,13 @@ const artifacts=path.resolve(__dirname,'../artifacts');
  await page.setViewportSize({width:1440,height:1000});await page.goto(base+'/');
  await fs.mkdir(artifacts,{recursive:true});
  await page.screenshot({path:path.join(artifacts,'home-desktop.png'),fullPage:true});
- await page.getByRole('button',{name:'Color theme:'}).click();await page.getByRole('button',{name:'Color theme:'}).click();
+ await page.evaluate(()=>{localStorage.setItem('portfolio-theme','dark')});await page.reload();
  await page.screenshot({path:path.join(artifacts,'home-dark.png'),fullPage:true});
- await page.setViewportSize({width:360,height:800});await page.getByRole('button',{name:'Color theme:'}).click();
+ await page.setViewportSize({width:360,height:800});
  await page.screenshot({path:path.join(artifacts,'home-mobile.png'),fullPage:true});
  const nojs=await browser.newContext({javaScriptEnabled:false,viewport:{width:360,height:800}});
  const plain=await nojs.newPage();await plain.goto(base+'/guides/usb-troubleshooting/');
- assert.equal(await plain.locator('#nav-links a:visible').count(),6);assert.ok(await plain.locator('article.prose').innerText());
+ assert.equal(await plain.locator('#nav-links a:visible').count(),3);assert.ok(await plain.locator('article.prose').innerText());
  assert.equal(await plain.locator('[data-nav-toggle]:visible').count(),0);
  await plain.goto(base+'/usb-rescue/');assert.ok(await plain.locator('noscript a').first().isVisible());
  await plain.goto(base+'/usb-rescue/write-protection.html');assert.ok(await plain.locator('noscript a').first().isVisible());

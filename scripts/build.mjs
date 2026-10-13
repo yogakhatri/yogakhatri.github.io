@@ -38,7 +38,7 @@ async function page(path,title,description,body,extra={}) {
   await writeFile(destination,layout({site,path,title,description,body,...extra}));
   if(path!=='/404.html') pages.push({path,updated:extra.guide?.updated});
 }
-await page('/','Software Engineer & Product Builder',site.description,home(site,projects,guides,tools));
+await page('/','Software Engineer & Product Builder',site.description,home(site,projects));
 await page('/projects/','Projects','Independent products, client work and open-source research by Yogesh Khatri.',projectsPage(projects,archive));
 for (const p of projects) await page(`/projects/${p.slug}/`,p.name,p.summary,projectPage(p,projects),{image:p.image});
 await page('/guides/','Technical Guides','Practical troubleshooting guides and lessons from building software.',guidesPage(guides));

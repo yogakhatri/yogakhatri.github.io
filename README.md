@@ -17,7 +17,7 @@ Open `http://localhost:4173`. `npm run dev` builds once and starts the preview; 
 
 ## Structure
 
-- `content/site.json` — identity, canonical origin, social links and skills.
+- `content/site.json` — identity, canonical origin, email, social links, optional résumé URL and skills.
 - `content/projects.json` — project cards and case studies.
 - `content/tools.json` — curated tool listings.
 - `content/archive.json` — earlier work.
@@ -28,6 +28,16 @@ Open `http://localhost:4173`. `npm run dev` builds once and starts the preview; 
 - `vendor/marked/` — licensed Marked 17.0.5 parser, used only at build time.
 - `docs/content-inventory.md` — evidence, omitted claims and hosting decisions.
 - `docs/validation.md` — local verification results and remaining release checks.
+
+## Portfolio presentation
+
+The homepage has four sections: hero, selected work, About/expertise and contact. Primary navigation is Work, About and Contact; Guides and Open Source remain in the footer and project directory. Existing page URLs and legacy home anchors are preserved.
+
+Dark mode is the default for a new visitor. The theme control cycles through system, light and dark, preserving an explicit preference. Design and spacing tokens live in `assets/style.css`; no external font or animation library is loaded. Project cards show up to three technologies; case studies retain the full technical content.
+
+Update contact details in `content/site.json`. Set `resume` to a verified public URL to expose résumé links on Home and About; leave it `null` otherwise. No portrait or availability claim is assumed.
+
+The redesign audit and current measurements are in `docs/redesign-audit.md` and `docs/redesign-validation.md`. Historical checks in `docs/validation.md` predate the redesign.
 
 ## Publish a guide
 
@@ -60,7 +70,7 @@ Explain the observation and what it means.
 > Explain any risk before the relevant action.
 ```
 
-Use h2/h3 headings; the template provides the h1. The table of contents, reading time, homepage's latest three guides, directory, SEO and sitemap are generated automatically. Related guides are selected by slug and must exist. Duplicate slugs, invalid dates and missing metadata fail the build.
+Use h2/h3 headings; the template provides the h1. The table of contents, reading time, guide directory, SEO and sitemap are generated automatically. Related guides are selected by slug and must exist. Duplicate slugs, invalid dates and missing metadata fail the build.
 
 Optional fields:
 
@@ -75,7 +85,7 @@ Add images under `public/images/guides/`. Code fences get copy buttons with a ma
 
 Edit `content/projects.json` to update every project surface together. Each published project has a summary, real screenshot, problem, approach, decisions, results and limitations. Use genuine facts and verified links. Do not add placeholder public URLs to fill missing fields.
 
-The live ApplianceAdda and TravelMore screenshots and the NSE repository screenshot were captured on 12 October 2026. ExpenseFlow uses its actual local UI with an empty demonstration fixture, identified in its caption. USB Rescue uses the supplied project preview. `imageWidth`, `imageHeight` and the 600px companion image keep responsive media stable.
+The live ApplianceAdda and TravelMore screenshots were captured on 12 October 2026. NSE uses its real Streamlit research table with the bundled 20-stock offline demo, captured on 13 October 2026; it is explicitly labelled as sample data. ExpenseFlow uses its actual local UI with an empty demonstration fixture, identified in its caption. USB Rescue uses the supplied project preview. `imageWidth`, `imageHeight` and the 600px companion image keep responsive media stable.
 
 ## Deploy
 
@@ -119,7 +129,7 @@ Before release, verify the intended primary host, public contact address and pub
 
 `npm run check:browser` requires Playwright and a Chromium browser in the development environment. These are QA tools, not production dependencies. Set `PLAYWRIGHT_MODULE` to a module path and `CHROME_EXECUTABLE` to an existing browser executable if they are not installed locally; optionally set `BASE_URL` (defaults to port 4173). Start the preview first.
 
-The browser check covers 20 representative routes at 360px, 768px and 1440px, navigation, themes, keyboard skip link, code copying, no-JavaScript fallback and USB safety gates. Dedicated write-protection checks cover Windows/macOS/Linux backup blocking, controller-match confirmation and revocation, restart clearing approvals, Hindi labels, question focus and command copying. Screenshots are written to ignored `artifacts/`.
+The browser check covers 20 representative routes at 360px, 390px, 768px, 1440px and 1920px, navigation, themes, keyboard skip link, code/email copying, legacy anchors, HTTP 404 status, no-JavaScript fallback and USB safety gates. Dedicated write-protection checks cover Windows/macOS/Linux backup blocking, controller-match confirmation and revocation, restart clearing approvals, Hindi labels, question focus and command copying. Screenshots are written to ignored `artifacts/`. Run `npm run check:visual` with the same environment variables to capture all principal pages at the five exact viewport sizes; full-page screenshots and layout measurements are saved in `artifacts/redesign/after/`.
 
 ## License and attribution
 
@@ -135,7 +145,7 @@ The supplied `usb-rescue-write-protection-complete-v2 (1).zip` updates the impor
 - `/usb-rescue/write-protection.html` provides the dedicated English/Hindi wizard; the general symptom wizard routes write-protection choices here.
 - `/usb-rescue/docs/write-protection-hindi.html` and `/usb-rescue/docs/repair-coverage-audit.html` retain the supplied Hindi walkthrough and evidence audit.
 
-Six source screenshots remain under `public/usb-rescue/assets/real-case/`. The USB project preview now reflects v2. Project evidence links, tools, homepage guide lists and sitemap update with the build.
+Six source screenshots remain under `public/usb-rescue/assets/real-case/`. The USB project preview now reflects v2. Project evidence links, tools, guide directory and sitemap update with the build.
 
 Local integration restores portfolio navigation and keyboard accessibility, adds a no-JavaScript fallback, and keeps backup/controller gates intact. Minor editorial corrections fix the symptom count and route prefix and attribute the repair result to its owner. Final reported settings are not claimed to be pictured; the EC5E…/EC1E… identity mismatch and unverified download status remain explicit. No proprietary repair binaries are bundled.
 

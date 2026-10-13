@@ -1,7 +1,6 @@
 (() => {
   'use strict';
   const root = document.documentElement;
-  root.classList.add('js');
   const themeButton = document.querySelector('[data-theme-toggle]');
   const media = matchMedia('(prefers-color-scheme: dark)');
   const modes = ['system', 'light', 'dark'];
@@ -9,13 +8,13 @@
     const dark = preference === 'dark' || (preference === 'system' && media.matches);
     root.dataset.theme = dark ? 'dark' : 'light';
     root.dataset.themePreference = preference;
-    document.querySelector('meta[name="theme-color"]').content = dark ? '#0B1020' : '#F8FAFC';
+    document.querySelector('meta[name="theme-color"]').content = dark ? '#0B0F14' : '#F8FAFC';
     const next = modes[(modes.indexOf(preference) + 1) % modes.length];
     themeButton.setAttribute('aria-label', `Color theme: ${preference}. Activate to use ${next} theme.`);
     themeButton.title = `Color theme: ${preference}`;
     themeButton.querySelector('.theme-label').textContent = preference[0].toUpperCase() + preference.slice(1);
   }
-  updateTheme(root.dataset.themePreference || 'system');
+  updateTheme(root.dataset.themePreference || 'dark');
   themeButton.hidden = false;
   themeButton.addEventListener('click', () => {
     const next = modes[(modes.indexOf(root.dataset.themePreference) + 1) % modes.length];
@@ -24,7 +23,7 @@
   });
   media.addEventListener('change', () => updateTheme(root.dataset.themePreference));
   window.addEventListener('storage', event => {
-    if (event.key === 'portfolio-theme') updateTheme(modes.includes(event.newValue) ? event.newValue : 'system');
+    if (event.key === 'portfolio-theme') updateTheme(modes.includes(event.newValue) ? event.newValue : 'dark');
   });
 
   const toggle = document.querySelector('[data-nav-toggle]');
@@ -48,6 +47,20 @@
   document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMenu(true); });
   document.addEventListener('click', event => { if (!event.target.closest('.nav-inner')) closeMenu(); });
   matchMedia('(min-width: 721px)').addEventListener('change', event => { if (event.matches) closeMenu(); });
+
+  const emailButton = document.querySelector('[data-copy-email]');
+  if (emailButton && navigator.clipboard) {
+    emailButton.hidden = false;
+    emailButton.addEventListener('click', async () => {
+      const status = document.querySelector('#copy-status');
+      try {
+        await navigator.clipboard.writeText(emailButton.dataset.copyEmail);
+        status.textContent = 'Email address copied.';
+        emailButton.textContent = 'Email copied';
+      } catch { status.textContent = 'Copy unavailable. Use the email link above.'; }
+      setTimeout(() => { emailButton.textContent = 'Copy email address'; status.textContent = ''; }, 2500);
+    });
+  }
 
   document.querySelectorAll('[data-copy]').forEach(button => {
     button.addEventListener('click', async () => {

@@ -4,9 +4,9 @@
   "email": "thebotnet@duck.com",
   "github": "https://github.com/yogakhatri",
   "linkedin": "https://www.linkedin.com/in/yogakhatri",
-  "role": "Full-Stack Developer · Independent Product Builder · Automation Engineer",
-  "headline": "I build fast, useful digital products.",
-  "description": "From full-stack web applications to automation systems and open-source tools, I turn practical problems into reliable software.",
+  "role": "Full-Stack Developer \u00b7 Independent Product Builder \u00b7 Automation Engineer",
+  "headline": "I build reliable web products and practical software.",
+  "description": "I design and develop web applications, APIs, automation tools and data-driven systems \u2014 from concept to deployment.",
   "skills": [
     {
       "title": "Frontend",
@@ -14,10 +14,8 @@
         "Angular",
         "TypeScript",
         "JavaScript",
-        "Astro",
-        "Responsive UI"
-      ],
-      "project": "travelmore"
+        "Astro"
+      ]
     },
     {
       "title": "Backend",
@@ -25,50 +23,31 @@
         "Node.js",
         "NestJS",
         "Express",
-        "REST APIs",
         "Go"
-      ],
-      "project": "expenseflow"
+      ]
     },
     {
-      "title": "Data systems",
+      "title": "Databases",
       "items": [
         "MongoDB",
-        "SQLite",
-        "Cloudflare D1",
-        "Data validation"
-      ],
-      "project": "applianceadda"
+        "SQLite"
+      ]
     },
     {
-      "title": "Automation & AI",
+      "title": "Automation",
       "items": [
         "Python",
-        "Selenium",
-        "API workflows",
-        "Ollama"
-      ],
-      "project": "nse-research"
+        "API integrations"
+      ]
     },
     {
-      "title": "Delivery",
+      "title": "Deployment",
       "items": [
         "Docker",
-        "GitHub",
         "Vercel",
         "Cloudflare"
-      ],
-      "project": "expenseflow"
-    },
-    {
-      "title": "Engineering",
-      "items": [
-        "Performance",
-        "SEO",
-        "Accessibility",
-        "Maintainability"
-      ],
-      "project": "usb-rescue"
+      ]
     }
-  ]
+  ],
+  "resume": null
 }

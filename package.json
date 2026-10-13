@@ -10,7 +10,8 @@
     "test": "node --test tests/*.test.mjs && node public/usb-rescue/tests/smoke_wizard.js && node public/usb-rescue/tests/smoke_write_protection.js",
     "serve": "node scripts/serve.mjs",
     "dev": "npm run build && npm run serve",
-    "check:browser": "node scripts/browser-check.cjs"
+    "check:browser": "node scripts/browser-check.cjs",
+    "check:visual": "node scripts/capture-portfolio.cjs"
   },
   "engines": {
     "node": "24.x"

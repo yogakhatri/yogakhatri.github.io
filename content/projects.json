@@ -111,8 +111,7 @@
     "stack": [
       "Go",
       "SQLite",
-      "Docker",
-      "PWA"
+      "Docker"
     ],
     "image": "/images/expenseflow.webp",
     "imageAlt": "ExpenseFlow add expense screen rendered from the actual application with an empty demonstration setup.",
@@ -154,18 +153,17 @@
   {
     "slug": "nse-research",
     "name": "NSE Research Engine",
-    "kind": "Open-source research",
+    "kind": "Research prototype",
     "featured": true,
     "eyebrow": "Python / Transparent scoring",
     "summary": "A research pipeline for NSE equities with peer-relative scoring, risk gates and explicit data-quality checks.",
     "stack": [
       "Python",
-      "Streamlit",
-      "CSV / JSON"
+      "Streamlit"
     ],
     "image": "/images/nse-research.webp",
-    "imageAlt": "The public NSE Research Engine repository showing its documented research workflow.",
-    "imageNote": "Public repository screenshot. This is a research tool, not investment advice.",
+    "imageAlt": "NSE Research Engine Streamlit research table with filters, scores and risk gates using the bundled offline sample.",
+    "imageNote": "Actual Streamlit interface using the bundled 20-stock offline fixture, captured October 2026. Sample data, not current market research.",
     "repo": "https://github.com/yogakhatri/nse_screener",
     "evidence": [
       {

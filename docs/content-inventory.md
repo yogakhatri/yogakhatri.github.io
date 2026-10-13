@@ -59,3 +59,9 @@ Adds a dedicated English/Hindi wizard, a full portfolio article, six original ca
 The source audit distinguishes observed, tried, suggested and reported results. The photographed MPTool profile `EC1E98AF84CD` differs from the raw ChipGenius ID `EC5E98AF84CD`; equivalence is not established. Final successful settings are reported rather than pictured, and no post-repair longevity evidence is supplied. These limitations remain visible.
 
 The import preserves local navigation and accessibility patches. Additional changes make the dedicated wizard move focus to new questions, retain focus when toggling controller confirmation, expose scrollable commands and reference tables to keyboards, update document language, localize risk labels and provide a written fallback without JavaScript. The symptom-count typo and nested route label are corrected, and success claims are attributed to the owner.
+
+## 13 October 2026 presentation update
+
+The four featured projects remain unchanged in scope. NSE now uses a screenshot of its actual Streamlit research table, generated with the repository’s documented `make demo-run` workflow and bundled 20-stock fixture at source commit `9f2e919a7865e64f34e7e34932fde53a9bee858a`. The fixture run retains its upstream demo date (2099-12-31); no current market-data claim is made. The caption explicitly identifies sample data. No changes to the research engine or scoring were made.
+
+Home merges capabilities and About into one section and moves Guides/Open Source discovery to the Work page and footer. Existing guide pages, case-study routes and home anchors remain. The About toolkit also retains its `#skills` anchor. Contact details and optional résumé URL live in `content/site.json`. The former related-project links on skill groups are removed to avoid implying that every listed technology is demonstrated by that project.
