@@ -29,7 +29,7 @@ const descendants=root=>root.children.flatMap(c=>[c,...descendants(c)]);
 let choices=descendants(step()).filter(x=>x.tagName==='button'&&x.className==='option');
 assert.strictEqual(choices.length,22,'expected all 22 known issue choices');
 const issueLabels=choices.filter(x=>!x.textContent.includes('I am not sure')&&!x.textContent.includes('Write protected')).map(x=>x.textContent.replace(/→$/,'').trim());
-function runAll(os){
+function runAll(){
   for(const label of issueLabels){
     click(label);let tries=0;
     while(step().textContent.includes('Still broken → next step')){click('Still broken → next step');if(++tries>12)throw Error('infinite steps');}
@@ -38,13 +38,13 @@ function runAll(os){
   }
 }
 click('Write protected / cannot delete');assert.strictEqual(navigations.pop(),'write-protection.html','write protection uses the full dedicated flow');
-runAll('win');
+runAll();
 click('← Back');click('← Back');
-click('🍎 macOS');click('backed up');runAll('mac');
+click('🍎 macOS');click('backed up');runAll();
 click('← Back');click('← Back');
-click('🐧 Linux');click('backed up');runAll('linux');
+click('🐧 Linux');click('backed up');runAll();
 click('← Back');click('← Back');
-click('📱 Android');click('backed up');runAll('other');
+click('📱 Android');click('backed up');runAll();
 // Unknown-issue user can safely reach a suggested guide without knowing technical terms.
 elements.get('reset').click();click('🪟 Windows');click('backed up');
 click('I am not sure');click('No, nothing like that');

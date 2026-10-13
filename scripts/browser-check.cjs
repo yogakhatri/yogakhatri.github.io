@@ -1,11 +1,7 @@
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE || 'playwright');
-const fs=require('node:fs/promises');
 const assert=require('node:assert/strict');
-const path=require('node:path');
 const base=process.env.BASE_URL || 'http://127.0.0.1:4173';
-const artifacts=path.resolve(__dirname,'../artifacts');
 (async()=>{
- await fs.mkdir(artifacts,{recursive:true});
  const browser=await chromium.launch({headless:true,...(process.env.CHROME_EXECUTABLE ? {executablePath:process.env.CHROME_EXECUTABLE} : {})});
  try {
  const context=await browser.newContext({colorScheme:'light',reducedMotion:'reduce'});
@@ -147,19 +143,6 @@ const artifacts=path.resolve(__dirname,'../artifacts');
  assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),'diskmgmt.msc');
  await next();assert.equal(await wp.locator('pre').getAttribute('tabindex'),'0');
  console.log('PASS dedicated wizard routing, Windows/macOS/Linux backup gates, controller confirmation/revocation, restart, Hindi, copy and focus');
- await page.setViewportSize({width:360,height:900});await page.goto(base+'/usb-rescue/write-protection.html');
- await loadImages();
- await page.screenshot({path:path.join(artifacts,'write-protection-mobile.png'),fullPage:true});
- await page.setViewportSize({width:1440,height:1000});await page.goto(base+'/guides/usb-write-protection/');
- await loadImages();
- await page.screenshot({path:path.join(artifacts,'write-protection-guide-desktop.png'),fullPage:true});
- await page.setViewportSize({width:1440,height:1000});await page.goto(base+'/');
- await fs.mkdir(artifacts,{recursive:true});
- await page.screenshot({path:path.join(artifacts,'home-desktop.png'),fullPage:true});
- await page.evaluate(()=>{localStorage.setItem('portfolio-theme','dark')});await page.reload();
- await page.screenshot({path:path.join(artifacts,'home-dark.png'),fullPage:true});
- await page.setViewportSize({width:360,height:800});
- await page.screenshot({path:path.join(artifacts,'home-mobile.png'),fullPage:true});
  const nojs=await browser.newContext({javaScriptEnabled:false,viewport:{width:360,height:800}});
  const plain=await nojs.newPage();await plain.goto(base+'/guides/usb-troubleshooting/');
  assert.equal(await plain.locator('#nav-links a:visible').count(),3);assert.ok(await plain.locator('article.prose').innerText());

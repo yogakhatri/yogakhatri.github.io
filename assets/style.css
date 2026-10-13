@@ -12,11 +12,8 @@
   --warning-bg: #33240e;
   --warning-text: #fbd597;
   --radius: 12px;
-  --space-1: 8px;
-  --space-2: 16px;
   --space-3: 24px;
   --space-4: 32px;
-  --space-5: 48px;
   --space-6: 64px;
   --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --mono: ui-monospace, SFMono-Regular, Consolas, monospace;
@@ -83,7 +80,6 @@ main:focus { outline: none; }
 .nav-actions { order: 2; display: flex; align-items: center; gap: 10px; }
 .theme-toggle, .nav-toggle { display: flex; align-items: center; justify-content: center; gap: 8px; background: transparent; border: 1px solid var(--line); border-radius: 7px; color: var(--muted); padding: 8px 12px; font-size: 12px; min-height: 44px; }
 .theme-toggle span[aria-hidden] { font-size: 18px; line-height: 1; }
-.theme-label { display: none; }
 .hero { padding: 72px 0 56px; }
 .hero > .eyebrow { margin-bottom: 24px; color: var(--accent); letter-spacing: .035em; }
 .hero h1 { max-width: 880px; font-size: clamp(2.4rem, 4.5vw, 3.9rem); line-height: 1.14; letter-spacing: -.04em; }

@@ -1,7 +1,7 @@
 import { marked, Renderer } from '../vendor/marked/marked.mjs';
 
 export const escape = value => String(value ?? '').replace(/[&<>"']/g, character => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[character]));
-export const slugify = value => String(value).normalize('NFKD').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '');
+const slugify = value => String(value).normalize('NFKD').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '');
 export const safeUrl = value => {
   if (typeof value !== 'string' || !value.trim() || /[\u0000-\u0020\u007f\\]/.test(value)) throw new Error(`Invalid URL: ${value}`);
   if (/^(https?:\/\/|mailto:|\/(?!\/)|#|\.\.?\/)/i.test(value) || !/^[\w+-]+:|^\/\//.test(value)) return value;
@@ -54,7 +54,7 @@ export function renderMarkdown(source) {
     const alert = body.match(/^<p>\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\](?:\s|<br\s*\/?>)*/);
     if (!alert) return `<blockquote>${body}</blockquote>`;
     body = body.replace(alert[0],'<p>');
-    return `<aside class="callout ${['WARNING','CAUTION'].includes(alert[1])?'warning':'note'}" aria-label="${alert[1].toLowerCase()}"><strong>${escape(alert[1])}</strong>${body}</aside>`;
+    return `<aside class="callout${['WARNING','CAUTION'].includes(alert[1])?' warning':''}" aria-label="${alert[1].toLowerCase()}"><strong>${escape(alert[1])}</strong>${body}</aside>`;
   };
   renderer.code = ({text,lang}) => `<div class="code-block"><div class="code-toolbar"><span>${escape(lang || 'Command')}</span><button type="button" data-copy aria-label="Copy code block">Copy</button></div><pre tabindex="0" aria-label="Code example"><code>${escape(text)}</code></pre></div>`;
   renderer.table = function (token) { return `<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable reference table">${Renderer.prototype.table.call(this, token)}</div>`; };

@@ -48,7 +48,7 @@ Validation covers site navigation, readable risk labels, Hindi switching, unknow
 
 ## Legacy URLs
 
-The homepage retains `#hero`, `#about`, `#skills`, `#projects`, `#contact`, `#main` and `#navbar`. `#testimonials` now lands at the About preview without publishing an unsupported quotation. Existing image URLs remain available in the build. All new primary pages are actual directories, so clean URLs work on static hosting without a server router.
+The homepage retains `#hero`, `#about`, `#skills`, `#projects`, `#contact`, `#main` and `#navbar`. `#testimonials` now lands at the About preview without publishing an unsupported quotation. Current project and guide image URLs remain available; unreferenced pre-redesign image assets were removed in the final cleanup. All new primary pages are actual directories, so clean URLs work on static hosting without a server router.
 
 ## Write-protection v2 source update
 

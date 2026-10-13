@@ -29,7 +29,7 @@ for (const g of guides) for (const slug of g.related) if (!guides.some(x=>x.slug
 // Build into a dedicated disposable directory; source content is never removed.
 await rm(out,{recursive:true,force:true});
 await mkdir(out,{recursive:true});
-await cp(join(root,'public'),out,{recursive:true});
+await cp(join(root,'public'),out,{recursive:true,filter:source=>source!==join(root,'public/usb-rescue/tests') && source!==join(root,'public/usb-rescue/package.json')});
 await cp(join(root,'assets'),join(out,'assets'),{recursive:true});
 const pages=[];
 async function page(path,title,description,body,extra={}) {

@@ -12,7 +12,6 @@
     const next = modes[(modes.indexOf(preference) + 1) % modes.length];
     themeButton.setAttribute('aria-label', `Color theme: ${preference}. Activate to use ${next} theme.`);
     themeButton.title = `Color theme: ${preference}`;
-    themeButton.querySelector('.theme-label').textContent = preference[0].toUpperCase() + preference.slice(1);
   }
   updateTheme(root.dataset.themePreference || 'dark');
   themeButton.hidden = false;

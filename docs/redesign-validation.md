@@ -84,3 +84,11 @@ The configured GitHub Pages canonical origin is preserved. Vercel still uses the
 ## Reproduce
 
 Run `npm test`, `npm run build`, `npm run check`, then `npm run serve`. With Playwright and Chrome available, run `npm run check:browser` and `npm run check:visual`. Use `PLAYWRIGHT_MODULE`, `CHROME_EXECUTABLE` and optionally `BASE_URL` for an existing installation as described in the README. Captures are full-page; the viewport dimensions above control their layout rather than constraining their final image height.
+
+## Final cleanup — 13 October 2026
+
+Removed the unused root image duplicates, six obsolete public image assets, two unreferenced USB homepage previews, and the superseded standalone browser test. These 15 source files total 1,484,758 bytes. Removed unused design tokens, hidden theme-label markup and its updater, unreferenced classes/exports/site metadata, empty section-number markup and the unreachable Home navigation condition. Removed unused USB style groups (including the obsolete completion panel and child styles for a text-only inspection panel), a never-used disabled-button rule, 22 unused English/Hindi strings and the general wizard’s unreachable `clearflag` step (write protection already redirects to its dedicated guide).
+
+Browser regressions and screenshot capture now have separate entry points; redundant screenshot generation/imports were removed from `check:browser`. The build excludes contributor-only USB tests and nested package metadata from the visitor artifact while retaining documented contributor tools in source. Active pages, content, safety gates, licenses, responsive media and legacy navigation anchors remain. Current before/after screenshots and validation reports remain available as review evidence.
+
+Cleanup verification: production build, all static/content/USB tests, 100 browser route/width checks and 60 responsive captures pass. Asset references were rescanned: no unreferenced public images or obsolete CSS class groups remain. 13 superseded local QA files were pruned; current indexed before/after evidence remains under `artifacts/redesign/`.

@@ -23,7 +23,7 @@ Open `http://localhost:4173`. `npm run dev` builds once and starts the preview; 
 - `content/archive.json` — earlier work.
 - `content/guides/*.md` — guides with publication metadata.
 - `assets/` — shared design, theme and progressive enhancement scripts.
-- `public/` — screenshots, favicon and the imported USB Rescue project.
+- `public/` — screenshots, favicon and the imported USB Rescue project. Contributor tests and package metadata are excluded from `dist/`.
 - `scripts/build.mjs` — static generation; `dist/` is disposable build output.
 - `vendor/marked/` — licensed Marked 17.0.5 parser, used only at build time.
 - `docs/content-inventory.md` — evidence, omitted claims and hosting decisions.
@@ -129,7 +129,7 @@ Before release, verify the intended primary host, public contact address and pub
 
 `npm run check:browser` requires Playwright and a Chromium browser in the development environment. These are QA tools, not production dependencies. Set `PLAYWRIGHT_MODULE` to a module path and `CHROME_EXECUTABLE` to an existing browser executable if they are not installed locally; optionally set `BASE_URL` (defaults to port 4173). Start the preview first.
 
-The browser check covers 20 representative routes at 360px, 390px, 768px, 1440px and 1920px, navigation, themes, keyboard skip link, code/email copying, legacy anchors, HTTP 404 status, no-JavaScript fallback and USB safety gates. Dedicated write-protection checks cover Windows/macOS/Linux backup blocking, controller-match confirmation and revocation, restart clearing approvals, Hindi labels, question focus and command copying. Screenshots are written to ignored `artifacts/`. Run `npm run check:visual` with the same environment variables to capture all principal pages at the five exact viewport sizes; full-page screenshots and layout measurements are saved in `artifacts/redesign/after/`.
+The browser check covers 20 representative routes at 360px, 390px, 768px, 1440px and 1920px, navigation, themes, keyboard skip link, code/email copying, legacy anchors, HTTP 404 status, no-JavaScript fallback and USB safety gates. Dedicated write-protection checks cover Windows/macOS/Linux backup blocking, controller-match confirmation and revocation, restart clearing approvals, Hindi labels, question focus and command copying. Browser checks do not generate screenshots. Run `npm run check:visual` with the same environment variables to capture all principal pages at the five exact viewport sizes; full-page screenshots and layout measurements are saved in `artifacts/redesign/after/`.
 
 ## License and attribution
 
