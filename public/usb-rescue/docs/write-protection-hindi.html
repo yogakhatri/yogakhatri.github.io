@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="theme-color" content="#0b1220"/><title>पेनड्राइव Write Protected है? पूरी गाइड · USB Rescue</title><link rel="stylesheet" href="../assets/docs.css"/><link rel="stylesheet" href="../assets/portfolio.css"></head><body><nav class="portfolio-bar" aria-label="Portfolio navigation"><a href="/guides/usb-troubleshooting/">← Yogesh Khatri / USB guide</a><a href="/guides/">All guides ↗</a></nav><a class="skip" href="#content">Skip to content</a><header><nav><a class="brand" href="../index.html">◈ USB Rescue</a><span>FREE · OPEN SOURCE</span></nav></header><main id="content"><div class="breadcrumbs"><a href="../index.html">← Guided wizard</a> <a href="../README.html">All issues</a></div><article><h1 id="पनडरइव-write-protected-ह-पर-गइड">पेनड्राइव Write Protected है? पूरी गाइड</h1>
+<p><strong><a href="../write-protection.html">▶ इंटरैक्टिव मरम्मत गाइड खोलें</a></strong> — यहीं से शुरू करें।</p>
+<p><strong><a href="issues/write-protected.html">पूरी तकनीकी गाइड और असली screenshots</a></strong> में Windows, Mac और Linux steps, DiskPart, PowerShell, Group Policy, Registry और आपकी सफल Innostor recovery मौजूद हैं।</p>
+<h2 id="सबस-पहल">सबसे पहले</h2>
+<ol>
+<li>पेनड्राइव की ज़रूरी फाइलें किसी सुरक्षित जगह <strong>कॉपी</strong> करें। अगर backup नहीं है तो format न करें।</li>
+<li>दूसरी USB port और दूसरे PC में भी जाँच करें। SD card हो तो LOCK switch देखें।</li>
+<li>Windows में <code>Win + R</code> → <code>diskmgmt.msc</code> से अपनी USB की size और drive letter देखें।</li>
+<li>CMD <strong>Administrator</strong> में <code>diskpart</code> → <code>list disk</code> → <strong>सही USB disk चुनें</strong> → <code>detail disk</code> → <code>attributes disk</code> चलाएँ।</li>
+<li><code>Read-only: Yes</code> है तो उसी सही USB में <code>attributes disk clear readonly</code> कोशिश करें।</li>
+<li><code>Current Read-only State: Yes</code> और <code>Read-only: No</code> है तो इसका मतलब साधारण DiskPart flag कारण नहीं है। दूसरी मशीन, Windows policy और controller जाँचें।</li>
+<li>अगर आसान तरीकों से ठीक नहीं होती, advanced stage में controller + NAND identification करें। <strong>सिर्फ matching USB</strong> के लिए manufacturer MPTool पर विचार करें।</li>
+</ol>
+<h2 id="आपक-पनडरइव-वल-आखर-तरक">आपकी पेनड्राइव वाला आखिरी तरीका</h2>
+<p><strong>केवल compatible Innostor IS918M_GA (VID 24A9, PID 205A, Samsung EC5E98AF84CD) case:</strong> <code>IS918MPTool_GA_230908C</code> में Low Level Format, Speed Optimize, Normal Detection, Full Scan 1 से repair हुई थी। <a href="05-innostor-is918m-ga-case-study.html">असली पूरा case और screenshots</a> · <a href="../software/README.html">Software download विकल्प</a>।</p>
+<p><strong>यह तरीका हर USB के लिए नहीं है।</strong> गलत firmware/MPTool से पेनड्राइव स्थायी रूप से खराब हो सकती है।</p>
+</article><footer>Check disk identity before any repair. Only use advanced tools for the exact matching controller. <a href="../SECURITY.md">Security</a> · <a href="../docs/10-sources.html">Sources</a>.</footer></main></body></html>

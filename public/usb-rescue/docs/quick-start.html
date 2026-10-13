@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="theme-color" content="#0b1220"/><title>⚡ Two-minute USB triage (English + Hindi) · USB Rescue</title><link rel="stylesheet" href="../assets/docs.css"/><link rel="stylesheet" href="../assets/portfolio.css"></head><body><nav class="portfolio-bar" aria-label="Portfolio navigation"><a href="/guides/usb-troubleshooting/">← Yogesh Khatri / USB guide</a><a href="/guides/">All guides ↗</a></nav><a class="skip" href="#content">Skip to content</a><header><nav><a class="brand" href="../index.html">◈ USB Rescue</a><span>FREE · OPEN SOURCE</span></nav></header><main id="content"><div class="breadcrumbs"><a href="../index.html">← Guided wizard</a> <a href="../README.html">All issues</a></div><article><h1 id="two-minute-usb-triage-english-hindi">⚡ Two-minute USB triage (English + Hindi)</h1>
+<p><strong>Goal:</strong> find the correct problem category without risking your data. <strong>No format yet.</strong></p>
+<h2 id="first-30-seconds-protect-the-data">First 30 seconds: protect the data</h2>
+<ul>
+<li>Important files? <strong>Stop writing to the USB</strong>, copy readable files elsewhere, or seek recovery help if copying fails.</li>
+<li>Try another USB port; skip the hub, USB extension or questionable adapter.</li>
+<li>Test on a second computer, ideally a different OS. For SD/microSD, check the reader's lock tab.</li>
+<li>No device detection? <a href="issues/not-detected.html">Not detected</a>. Device appears but not in files? <a href="issues/not-showing.html">Not showing</a>.</li>
+</ul>
+<h2 id="check-storage-details-30-seconds">Check storage details (30 seconds)</h2>
+<table tabindex="0" aria-label="Scrollable reference table">
+<thead>
+<tr>
+  <th>OS</th>
+  <th>Easiest route</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>Windows</strong></td>
+  <td><code>Win+R</code> → <code>diskmgmt.msc</code>. Compare disk size, drive letter, file system and online status.</td>
+</tr>
+<tr>
+  <td><strong>macOS</strong></td>
+  <td>Disk Utility → View → <strong>Show All Devices</strong>; look at physical USB device and mounted volume.</td>
+</tr>
+<tr>
+  <td><strong>Linux</strong></td>
+  <td>GNOME Disks, or <code>lsblk -e7 -o NAME,SIZE,MODEL,TRAN,RO,FSTYPE,MOUNTPOINTS</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>Windows read-only probe (run in Admin CMD; replace <code>N</code> with your <em>verified</em> USB number):</p>
+<pre tabindex="0" aria-label="Command example"><code class="language-cmd">diskpart
+list disk
+select disk N
+detail disk
+attributes disk
+exit
+</code></pre>
+<p><code>Current Read-only State: Yes</code> + <code>Read-only: No</code> = something <strong>other than the simple Windows flag</strong> still says read-only, but it does <strong>not prove</strong> NAND failure. Check another PC and go to <a href="issues/write-protected.html">write protection</a>.</p>
+<h2 id="choose-a-destination-30-seconds">Choose a destination (30 seconds)</h2>
+<table tabindex="0" aria-label="Scrollable reference table">
+<thead>
+<tr>
+  <th>What you see</th>
+  <th>Your next step</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Write-protected / can't delete</td>
+  <td><a href="issues/write-protected.html">Write protection</a></td>
+</tr>
+<tr>
+  <td>RAW / format request</td>
+  <td><a href="issues/raw-unformatted.html">RAW volume</a></td>
+</tr>
+<tr>
+  <td>Not showing in File Explorer</td>
+  <td><a href="issues/not-showing.html">Missing drive letter / partition</a></td>
+</tr>
+<tr>
+  <td>0 bytes / No Media</td>
+  <td><a href="issues/zero-capacity.html">Hardware vs controller</a></td>
+</tr>
+<tr>
+  <td>Stops copying / intermittent</td>
+  <td><a href="issues/disconnecting.html">Unstable connection</a></td>
+</tr>
+<tr>
+  <td>Wrong size</td>
+  <td><a href="issues/fake-capacity.html">Capacity diagnosis</a></td>
+</tr>
+<tr>
+  <td>macOS only can't save files</td>
+  <td><a href="issues/compatibility.html">Compatibility / NTFS</a></td>
+</tr>
+</tbody>
+</table>
+<p>If unsure: <strong><a href="../index.html">Open the interactive guide</a></strong> or <a href="decision-tree.html">full symptom map</a>.</p>
+<hr />
+<h2 id="हद-म-जलद-चक-कर">हिंदी में जल्दी चेक करें</h2>
+<ol>
+<li>ज़रूरी फाइलें हैं? <strong>Format बिल्कुल न करें।</strong> पहले डेटा बचाएँ।</li>
+<li>दूसरा USB पोर्ट, दूसरा PC और SD कार्ड का LOCK स्विच जाँचें।</li>
+<li>Windows: <code>Win + R</code> → <code>diskmgmt.msc</code> — USB दिखती है या नहीं?</li>
+<li>USB दिखती है, लेकिन This PC में नहीं? <a href="issues/not-showing.html">ड्राइव लेटर गाइड</a>।</li>
+<li>Write Protected? <a href="issues/write-protected.html">इस गाइड से शुरू करें</a>।</li>
+<li>RAW/Format माँगती है? <a href="issues/raw-unformatted.html">RAW समस्या</a>।</li>
+<li>कुछ भी काम नहीं करता? <a href="../index.html">Guided Wizard</a> में अपना issue चुनें।</li>
+</ol>
+</article><footer>Check disk identity before any repair. Only use advanced tools for the exact matching controller. <a href="../SECURITY.md">Security</a> · <a href="../docs/10-sources.html">Sources</a>.</footer></main></body></html>

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="theme-color" content="#0b1220"/><title>Previously bootable installer USB now shows odd partitions · USB Rescue</title><link rel="stylesheet" href="../../assets/docs.css"/><link rel="stylesheet" href="../../assets/portfolio.css"></head><body><nav class="portfolio-bar" aria-label="Portfolio navigation"><a href="/guides/usb-troubleshooting/">← Yogesh Khatri / USB guide</a><a href="/guides/">All guides ↗</a></nav><a class="skip" href="#content">Skip to content</a><header><nav><a class="brand" href="../../index.html">◈ USB Rescue</a><span>FREE · OPEN SOURCE</span></nav></header><main id="content"><div class="breadcrumbs"><a href="../../index.html">← Guided wizard</a> <a href="../../README.html">All issues</a></div><article><h1 id="previously-bootable-installer-usb-now-shows-odd-partitions">Previously bootable installer USB now shows odd partitions</h1>
+<blockquote>
+<p><strong>Safety first:</strong> 🟢 Inspect before changing anything · 🟠 Filesystem repairs can modify metadata · 🔴 Format/partition resets erase files · ⚫ Factory tools can permanently damage a drive. If important files are unbacked, stop before any write/repair step.</p>
+</blockquote>
+<h2 id="what-this-symptom-means">What this symptom means</h2>
+<p>Installer images often create multiple or small partitions. Windows may expose only one; this is usually not flash failure.</p>
+<h2 id="quick-checks-no-formatting">⚡ Quick checks — no formatting</h2>
+<ol>
+<li>Confirm the installer is no longer needed.</li>
+<li>Check full <strong>physical disk</strong> capacity against partition sizes.</li>
+<li>If the USB still contains needed data, back it up before reset.</li>
+</ol>
+<h2 id="windows">🪟 Windows</h2>
+<p><code>diskmgmt.msc</code> can show multiple partitions. If repurposing the USB, the full <a href="../01-windows.html">Windows reset walkthrough</a> explains carefully verified <code>diskpart</code> steps.</p>
+<h2 id="macos">🍎 macOS</h2>
+<p>Disk Utility → View → Show All Devices → select <strong>physical USB</strong> → Erase only after confirming backup and the target disk.</p>
+<h2 id="linux">🐧 Linux</h2>
+<p>GNOME Disks → select physical USB → format/repartition with explicit backup. Reboot/installer partitions are normal and should not be deleted if still needed.</p>
+<h2 id="if-not-fixed-what-next">If not fixed, what next?</h2>
+<p>After reset, validate physical capacity and normal file writes. If physical capacity is still incorrect, see <a href="fake-capacity.html">fake capacity</a>.</p>
+<h2 id="do-not-do-this">Do <strong>not</strong> do this</h2>
+<p>Never use a guessed <code>select disk 1</code> for a bootable USB: it can erase a Windows system disk.</p>
+<hr />
+<p><strong>Related:</strong> <a href="../../README.html#find-your-exact-symptom">⬅ All symptoms</a> · <a href="../../index.html">Interactive step-by-step guide</a> · <a href="../00-before-you-start.html">Before you start</a> · <a href="../08-validation.html">Validate your USB</a></p>
+</article><footer>Check disk identity before any repair. Only use advanced tools for the exact matching controller. <a href="../../SECURITY.md">Security</a> · <a href="../../docs/10-sources.html">Sources</a>.</footer></main></body></html>

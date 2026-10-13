@@ -1,43 +1,112 @@
-# Yogesh Khatri Portfolio
+# Yogesh Khatri — Portfolio 2.0
 
-## Project Overview
-Static portfolio website for Yogesh Khatri, designed for GitHub Pages with a dependency-free frontend and fast mobile-first delivery.
+A static portfolio for full-stack development, independent products and automation, with project case studies and a Markdown guide publishing workflow.
 
-## Tech Stack
-- HTML5 for semantic structure and SEO metadata.
-- CSS3 for responsive layout, visual design, animations, and reduced-motion support.
-- Vanilla JavaScript for progressive enhancement: mobile navigation, reveal states, active section tracking, counters, contact feedback, and desktop canvas particles.
-- Local WebP/SVG assets stored in `images/`.
-- Node.js 24 for the dependency-free static validation script.
+## Run locally
 
-## Current Status
-- Rebuilt the portfolio as a maintainable static site with separate `index.html`, `style.css`, and `index.js`.
-- Improved mobile navigation, responsive project cards, accessible skip link, native contact validation, current-year footer, and reduced-motion behavior.
-- Added SEO/social metadata, canonical URL, lazy-loaded project images, explicit image dimensions, and no external runtime dependencies.
-- Added crawl-friendly SEO support: robots directives, Open Graph/Twitter metadata, JSON-LD structured data, `robots.txt`, and `sitemap.xml`.
-- Added `npm run check` to validate key handoff risks: missing local assets, duplicate IDs, required stylesheet/script references, mobile CSS coverage, JSDoc presence, and SEO crawl basics.
-- Added `npm run serve` for local preview at `http://localhost:4173`.
+Requires Node.js 24. No dependency installation is needed.
 
-## Pending Tasks
-- Run a real PageSpeed Insights audit against the deployed GitHub Pages URL after pushing changes.
-- Replace project copy, metrics, and contact email if any portfolio facts need updating.
-- Add a favicon and a dedicated Open Graph image if you want stronger link previews.
-- Consider adding a downloadable resume only after the final PDF is ready and optimized.
-- Submit `https://yogakhatri.github.io/sitemap.xml` in Google Search Console after deployment.
-
-## Action Items for User
-- Verify the FormSubmit recipient `thebotnet@duck.com` is correct and confirmed with FormSubmit.
-- Deploy to GitHub Pages, then test the live URL on PageSpeed Insights because local scores do not capture GitHub Pages CDN behavior.
-- Verify the canonical live URL is exactly `https://yogakhatri.github.io/`; update `index.html`, `robots.txt`, and `sitemap.xml` together if the domain changes.
-- Keep screenshots in `images/` compressed as WebP and update their `width`/`height` attributes in `index.html` when replacing them.
-- Before publishing future edits, run:
-
-```bash
+```sh
+npm test
+npm run build
 npm run check
-```
-
-For local preview:
-
-```bash
 npm run serve
 ```
+
+Open `http://localhost:4173`. `npm run dev` builds once and starts the preview; rebuild after editing content, then refresh the browser. The preview serves only `dist/`, not the repository or private source files.
+
+## Structure
+
+- `content/site.json` — identity, canonical origin, social links and skills.
+- `content/projects.json` — project cards and case studies.
+- `content/tools.json` — curated tool listings.
+- `content/archive.json` — earlier work.
+- `content/guides/*.md` — guides with publication metadata.
+- `assets/` — shared design, theme and progressive enhancement scripts.
+- `public/` — screenshots, favicon and the imported USB Rescue project.
+- `scripts/build.mjs` — static generation; `dist/` is disposable build output.
+- `vendor/marked/` — licensed Marked 17.0.5 parser, used only at build time.
+- `docs/content-inventory.md` — evidence, omitted claims and hosting decisions.
+- `docs/validation.md` — local verification results and remaining release checks.
+
+## Publish a guide
+
+Add one `.md` file in `content/guides/` with JSON frontmatter between `---` delimiters. JSON is a valid YAML subset; this workflow intentionally accepts JSON frontmatter only, so there is no second parser dependency.
+
+```markdown
+---
+{
+  "slug": "your-guide",
+  "title": "A practical guide title",
+  "description": "The problem this guide helps someone solve.",
+  "platform": "Windows",
+  "category": "Troubleshooting",
+  "tags": ["Storage"],
+  "difficulty": "Beginner",
+  "risk": "Read-only inspection",
+  "published": "2026-10-12",
+  "updated": "2026-10-12",
+  "related": []
+}
+---
+
+A short introduction.
+
+## First safe check
+
+Explain the observation and what it means.
+
+> [!CAUTION]
+> Explain any risk before the relevant action.
+```
+
+Use h2/h3 headings; the template provides the h1. The table of contents, reading time, homepage's latest three guides, directory, SEO and sitemap are generated automatically. Related guides are selected by slug and must exist. Duplicate slugs, invalid dates and missing metadata fail the build.
+
+Optional fields:
+
+- `lastTested`: a genuine `YYYY-MM-DD` test date; omit if not established.
+- `image` and `imageAlt`: a real screenshot in `public/`, referenced with a root-relative URL such as `/images/guides/example.webp`.
+- `action`: `{ "label": "Open the tool", "href": "/tool/" }`.
+- `draft`: `true` keeps the guide out of generated pages and listings.
+
+Add images under `public/images/guides/`. Code fences get copy buttons with a manual-selection fallback. Alerts support NOTE, TIP, IMPORTANT, WARNING and CAUTION. Markdown is trusted, reviewable source; raw HTML is escaped and executable URL schemes are rejected.
+
+## Projects and screenshots
+
+Edit `content/projects.json` to update every project surface together. Each published project has a summary, real screenshot, problem, approach, decisions, results and limitations. Use genuine facts and verified links. Do not add placeholder public URLs to fill missing fields.
+
+The live ApplianceAdda and TravelMore screenshots and the NSE repository screenshot were captured on 12 October 2026. ExpenseFlow uses its actual local UI with an empty demonstration fixture, identified in its caption. USB Rescue uses the supplied project preview. `imageWidth`, `imageHeight` and the 600px companion image keep responsive media stable.
+
+## Deploy
+
+**GitHub Pages:** In repository Settings → Pages, set the source to **GitHub Actions**. The included workflow builds, tests and validates pull requests; pushes to `main` or `master` also deploy the `dist/` artifact. This task does not push or publish changes on its own.
+
+**Vercel:** Import the same repository. `vercel.json` selects `dist/` and the build/check command. The canonical origin remains GitHub Pages unless deliberately changed. Set `SITE_URL=https://your-primary-host.example` during the build to change it. Directory-based routes work on either host.
+
+Before release, verify the intended primary host, public contact address and public project links. Then review the deployed site and run PageSpeed Insights against the real URL. The custom 404 page works with static hosting.
+
+## Optional browser QA
+
+`npm run check:browser` requires Playwright and a Chromium browser in the development environment. These are QA tools, not production dependencies. Set `PLAYWRIGHT_MODULE` to a module path and `CHROME_EXECUTABLE` to an existing browser executable if they are not installed locally; optionally set `BASE_URL` (defaults to port 4173). Start the preview first.
+
+The browser check covers 20 representative routes at 360px, 768px and 1440px, navigation, themes, keyboard skip link, code copying, no-JavaScript fallback and USB safety gates. Dedicated write-protection checks cover Windows/macOS/Linux backup blocking, controller-match confirmation and revocation, restart clearing approvals, Hindi labels, question focus and command copying. Screenshots are written to ignored `artifacts/`.
+
+## License and attribution
+
+USB Rescue's supplied MIT license remains at `public/usb-rescue/LICENSE`; its original notices and third-party software policy remain intact. Imported HTML gets portfolio navigation and build-time canonical metadata; its diagnostic decisions and repair instructions are preserved. Keyboard focus after wizard choices, decorative arrow semantics and scrollable command blocks receive accessibility fixes. Third-party recovery executables are not included.
+
+The build-time Markdown parser retains its upstream license in `vendor/marked/LICENSE.md`.
+
+## USB Rescue write-protection v2
+
+The supplied `usb-rescue-write-protection-complete-v2 (1).zip` updates the imported project under `public/usb-rescue/`. The two supplied Markdown documents match the ZIP copies. Their contents are documentation; no disk commands, diagnostics or controller tools were executed during the website update.
+
+- `/guides/usb-write-protection/` publishes the complete illustrated walkthrough using the portfolio's guide template, with related guides, reading time and a table of contents. Its source is `content/guides/usb-write-protection.md`.
+- `/usb-rescue/write-protection.html` provides the dedicated English/Hindi wizard; the general symptom wizard routes write-protection choices here.
+- `/usb-rescue/docs/write-protection-hindi.html` and `/usb-rescue/docs/repair-coverage-audit.html` retain the supplied Hindi walkthrough and evidence audit.
+
+Six source screenshots remain under `public/usb-rescue/assets/real-case/`. The USB project preview now reflects v2. Project evidence links, tools, homepage guide lists and sitemap update with the build.
+
+Local integration restores portfolio navigation and keyboard accessibility, adds a no-JavaScript fallback, and keeps backup/controller gates intact. Minor editorial corrections fix the symptom count and route prefix and attribute the repair result to its owner. Final reported settings are not claimed to be pictured; the EC5E…/EC1E… identity mismatch and unverified download status remain explicit. No proprietary repair binaries are bundled.
+
+For a future upstream import, preserve `assets/portfolio.css`, nested CommonJS `package.json`, navigation/focus patches and these browser checks. Review changes to the full guide and update its portfolio Markdown copy together.

@@ -1,0 +1,269 @@
+[
+  {
+    "slug": "applianceadda",
+    "name": "ApplianceAdda",
+    "kind": "Independent product",
+    "featured": true,
+    "eyebrow": "Product engineering / Data quality",
+    "summary": "An appliance research platform that turns scattered specifications into useful buying decisions.",
+    "stack": [
+      "Astro",
+      "TypeScript",
+      "Data pipelines"
+    ],
+    "image": "/images/applianceadda.webp",
+    "imageAlt": "ApplianceAdda home page showing appliance search and category discovery.",
+    "imageNote": "Live product screenshot, captured October 2026.",
+    "live": "https://applianceadda.in/",
+    "evidence": [
+      {
+        "label": "Explore the live catalogue",
+        "url": "https://applianceadda.in/"
+      },
+      {
+        "label": "Read the scoring methodology",
+        "url": "https://applianceadda.in/methodology"
+      }
+    ],
+    "problem": "Appliance research involves inconsistent specifications, confusing model variants and retailer information that changes over time. A product listing alone does not tell someone whether an appliance fits their needs.",
+    "approach": "Separate product identity, catalogue visibility and recommendation eligibility. Organize browsing around practical requirements, then use evidence quality and category-specific rules to decide which products can be ranked.",
+    "decisions": [
+      {
+        "title": "Eligibility before ranking",
+        "text": "A high score cannot compensate for a missing mandatory requirement. Product fit and evidence quality are evaluated before recommendation placement."
+      },
+      {
+        "title": "Publish static pages",
+        "text": "Astro produces pages at build time. Product data preparation stays separate from browsing, keeping the public interface lightweight."
+      },
+      {
+        "title": "Keep uncertainty visible",
+        "text": "Missing or conflicting specifications remain explicit. Retailer availability and price freshness influence what can be recommended."
+      }
+    ],
+    "results": [
+      "17 appliance categories are visible in the public catalogue.",
+      "Visitors can search models, compare products and explore requirement-based pages.",
+      "The published methodology explains evidence handling and ranking rules."
+    ],
+    "limitations": "Product evidence and retailer information need ongoing review. Catalogue size is not a measure of recommendation accuracy; no traffic or conversion claims are made here.",
+    "lesson": "Treat visibility, eligibility and confidence as separate decisions. Clear data rules make a comparison product easier to explain and maintain.",
+    "imageWidth": 1200,
+    "imageHeight": 750,
+    "imageSmall": "/images/applianceadda-600.webp"
+  },
+  {
+    "slug": "travelmore",
+    "name": "TravelMore",
+    "kind": "Client product",
+    "featured": true,
+    "eyebrow": "Web product / Travel planning",
+    "summary": "A travel discovery and trip-planning experience built around routes, dates and practical choices.",
+    "stack": [
+      "Next.js",
+      "TypeScript",
+      "Responsive UX"
+    ],
+    "image": "/images/travelmore.webp",
+    "imageAlt": "TravelMore live website showing its India trip planner and destination discovery.",
+    "imageNote": "Live product screenshot, captured October 2026.",
+    "live": "https://www.travelmore.net.in/",
+    "evidence": [
+      {
+        "label": "Explore the live product",
+        "url": "https://www.travelmore.net.in/"
+      }
+    ],
+    "problem": "Travellers need to understand destinations and realistic routes before starting an enquiry. A catalogue of packages alone leaves the important planning decisions unresolved.",
+    "approach": "Connect destination discovery with route ideas and a planner that collects dates and travellers. Make human assistance available after the visitor has useful trip context.",
+    "decisions": [
+      {
+        "title": "Use structured travel content",
+        "text": "Destination hubs, route ideas and guides give visitors several ways into the planning journey. Shared content models support consistent page layouts."
+      },
+      {
+        "title": "Collect context before enquiry",
+        "text": "Planning choices feed a prepared enquiry. This reduces the amount of trip context visitors must repeat when asking for help."
+      },
+      {
+        "title": "Design around mobile browsing",
+        "text": "Responsive layouts, clear navigation and readable itinerary details support research across devices."
+      }
+    ],
+    "results": [
+      "Eight destination hubs are linked from the live website.",
+      "Visitors can explore route ideas and plan around dates and travellers.",
+      "Published guides support discovery beyond the homepage."
+    ],
+    "limitations": "Routes are planning ideas that require confirmation for actual travel. Booking conversion and business revenue are not independently measured in this case study.",
+    "lesson": "A useful enquiry starts before the contact form. Content structure and planning context are part of the product experience.",
+    "imageWidth": 1200,
+    "imageHeight": 750,
+    "imageSmall": "/images/travelmore-600.webp"
+  },
+  {
+    "slug": "expenseflow",
+    "name": "ExpenseFlow",
+    "kind": "Independent product",
+    "featured": true,
+    "eyebrow": "Personal finance / Local-first software",
+    "summary": "A lightweight expense tracker with review-before-save input, SQLite persistence and optional local AI.",
+    "stack": [
+      "Go",
+      "SQLite",
+      "Docker",
+      "PWA"
+    ],
+    "image": "/images/expenseflow.webp",
+    "imageAlt": "ExpenseFlow add expense screen rendered from the actual application with an empty demonstration setup.",
+    "imageNote": "Actual application UI with an empty demonstration setup. No personal financial data.",
+    "evidence": [
+      {
+        "label": "Explore the public repository",
+        "url": "https://github.com/yogakhatri/expenseflow"
+      }
+    ],
+    "problem": "Personal finance tools can make recording a small expense feel like too much work. Adding AI also creates a risk of saving incorrect interpretations without review.",
+    "approach": "Keep the core flow explicit: input, parse, preview, review and save. Provide deterministic quick input by default, with optional structured extraction through Ollama.",
+    "decisions": [
+      {
+        "title": "Require review before save",
+        "text": "Parsing produces an editable preview. AI never writes transactions directly; server-side validation checks the proposed fields."
+      },
+      {
+        "title": "Use a small local stack",
+        "text": "The local application uses Go and SQLite, with Docker as a documented setup path. Database migrations and backups protect upgrades."
+      },
+      {
+        "title": "Share the PWA interface",
+        "text": "Local and Cloudflare Worker/D1 modes use the same web interface. Cloud mode has server-enforced single-user authentication."
+      }
+    ],
+    "results": [
+      "The inspected implementation includes expense entry, budgets, transaction filters and CSV workflows.",
+      "AI is optional; ordinary entry works without an LLM.",
+      "Local and cloud setup and upgrade procedures are documented."
+    ],
+    "limitations": "Local and cloud deployments use independent databases; automatic two-way synchronization is not implemented. A public demo URL has not been verified.",
+    "lesson": "AI is most useful as an optional input assistant. Explicit preview, validation and predictable storage remain the core of the application.",
+    "imageWidth": 1200,
+    "imageHeight": 750,
+    "imageSmall": "/images/expenseflow-600.webp",
+    "repo": "https://github.com/yogakhatri/expenseflow"
+  },
+  {
+    "slug": "nse-research",
+    "name": "NSE Research Engine",
+    "kind": "Open-source research",
+    "featured": true,
+    "eyebrow": "Python / Transparent scoring",
+    "summary": "A research pipeline for NSE equities with peer-relative scoring, risk gates and explicit data-quality checks.",
+    "stack": [
+      "Python",
+      "Streamlit",
+      "CSV / JSON"
+    ],
+    "image": "/images/nse-research.webp",
+    "imageAlt": "The public NSE Research Engine repository showing its documented research workflow.",
+    "imageNote": "Public repository screenshot. This is a research tool, not investment advice.",
+    "repo": "https://github.com/yogakhatri/nse_screener",
+    "evidence": [
+      {
+        "label": "Read the source and methodology",
+        "url": "https://github.com/yogakhatri/nse_screener"
+      }
+    ],
+    "problem": "A stock ranking can look precise while hiding missing data and weak comparisons. Research needs explainable screening rules and a way to reject incomplete inputs.",
+    "approach": "Normalize inputs, compare companies with peers and apply scoring cards, risk caps and profile filters. Export shortlists and supporting records for manual research.",
+    "decisions": [
+      {
+        "title": "Compare within peer groups",
+        "text": "Fundamental metrics are evaluated relative to related companies. Sector-specific templates account for differences in banks and other financial businesses."
+      },
+      {
+        "title": "Allow an empty shortlist",
+        "text": "Risk gates and data readiness can reject all candidates. Missing evidence is not replaced with a confident recommendation."
+      },
+      {
+        "title": "Provide an offline demo",
+        "text": "A documented fixture-based workflow allows contributors to inspect the pipeline without fetching live market data."
+      }
+    ],
+    "results": [
+      "The public repository documents scoring, profiles and CSV/JSON outputs.",
+      "A Streamlit dashboard provides a review interface.",
+      "Tests and an offline fixture workflow are included in the repository."
+    ],
+    "limitations": "Research shortlists require independent due diligence. Data completeness limits output usefulness; the project does not establish profitability or predict returns.",
+    "lesson": "Explainability includes knowing when to withhold a result. Data readiness is a first-class part of a ranking system.",
+    "imageWidth": 1200,
+    "imageHeight": 750,
+    "imageSmall": "/images/nse-research-600.webp"
+  },
+  {
+    "slug": "usb-rescue",
+    "name": "USB Rescue",
+    "kind": "Open-source guide",
+    "featured": false,
+    "eyebrow": "Interactive guides / Safer troubleshooting",
+    "summary": "An English/Hindi troubleshooting guide that helps people identify USB problems before attempting a repair.",
+    "stack": [
+      "JavaScript",
+      "HTML / CSS",
+      "Markdown"
+    ],
+    "image": "/images/usb-rescue.webp",
+    "imageAlt": "USB Rescue interactive troubleshooting website.",
+    "imageNote": "Homepage preview supplied with USB Rescue write-protection v2.",
+    "live": "/usb-rescue/",
+    "evidence": [
+      {
+        "label": "Follow the write-protection guide",
+        "url": "/guides/usb-write-protection/"
+      },
+      {
+        "label": "Review repair evidence and coverage",
+        "url": "/usb-rescue/docs/repair-coverage-audit.html"
+      },
+      {
+        "label": "Open the complete documentation",
+        "url": "/usb-rescue/README.html"
+      },
+      {
+        "label": "Read the MIT license",
+        "url": "/usb-rescue/LICENSE"
+      }
+    ],
+    "problem": "People often try formatting a USB drive before identifying the problem or protecting the files. Technical terminology makes it difficult to choose an appropriate first step.",
+    "approach": "Start with observable symptoms, platform and backup status. Offer an unknown-problem path, explain safe checks and reserve destructive repair for appropriately gated stages.",
+    "decisions": [
+      {
+        "title": "Guide through observations",
+        "text": "Plain-language questions route users to one of 22 symptom paths. Unknown answers lead to inspection help rather than a guessed diagnosis."
+      },
+      {
+        "title": "Gate changes on backup status",
+        "text": "The wizard blocks risky progression when important files are not backed up. Risk labels distinguish inspection, changes, erasure and controller recovery."
+      },
+      {
+        "title": "Run entirely in the browser",
+        "text": "The interface provides instructions, not device access. English/Hindi guidance and static documentation work without accounts or a backend."
+      },
+      {
+        "title": "Separate evidence from suggested fixes",
+        "text": "The coverage audit distinguishes observed symptoms, attempted methods and the owner-reported outcome. Six supplied screenshots illustrate the case without claiming that the final repair settings were captured."
+      }
+    ],
+    "results": [
+      "22 symptom guides, general diagnosis and a dedicated English/Hindi write-protection wizard are included.",
+      "Documentation covers Windows, macOS, Linux and phone/TV compatibility.",
+      "Read-only diagnostic scripts and a hardware-specific Innostor case study are available.",
+      "The expanded write-protection walkthrough includes six repair screenshots, Hindi instructions and a coverage audit."
+    ],
+    "limitations": "The wizard cannot confirm a hardware diagnosis or guarantee recovery. The Innostor example is one owner-reported outcome with no durability study. Proprietary recovery binaries are not distributed.",
+    "lesson": "A troubleshooting tool should make uncertainty and stopping conditions as clear as the next action.",
+    "imageWidth": 1200,
+    "imageHeight": 1693,
+    "imageSmall": "/images/usb-rescue-600.webp"
+  }
+]

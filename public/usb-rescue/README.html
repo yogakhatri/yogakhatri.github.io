@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="theme-color" content="#0b1220"/><title>USB Rescue · Fix Write-Protected Pendrives (and Other USB Problems) · USB Rescue</title><link rel="stylesheet" href="assets/docs.css"/><link rel="stylesheet" href="assets/portfolio.css"></head><body><nav class="portfolio-bar" aria-label="Portfolio navigation"><a href="/guides/usb-troubleshooting/">← Yogesh Khatri / USB guide</a><a href="/guides/">All guides ↗</a></nav><a class="skip" href="#content">Skip to content</a><header><nav><a class="brand" href="index.html">◈ USB Rescue</a><span>FREE · OPEN SOURCE</span></nav></header><main id="content"><div class="breadcrumbs"><a href="index.html">← Guided wizard</a> <a href="README.html">All issues</a></div><article><h1 id="usb-rescue-fix-write-protected-pendrives-and-other-usb-problems">USB Rescue · Fix Write-Protected Pendrives (and Other USB Problems)</h1>
+<blockquote>
+<p>[!TIP]
+<strong>MAIN PURPOSE — WRITE-PROTECTED USB RECOVERY</strong>
+<strong><a href="write-protection.html">🔒 Fix Write Protection — interactive guided repair</a></strong> · <a href="docs/issues/write-protected.html">📖 Every command, setting, and screenshot</a> · <a href="software/README.html">🧰 Innostor software &amp; download details</a>.
+The real 128 GB Innostor repair, including <code>IS918MPTool_GA_230908C</code> and the Low Level Format settings, is fully documented. <strong>The tool is not universal.</strong> <a href="docs/repair-coverage-audit.html">Original conversation vs guide: repair completeness audit</a>.</p>
+</blockquote>
+<p><strong>अपनी USB समस्या चुनें → सुरक्षित जाँच करें → रिज़ल्ट के अनुसार अगला कदम उठाएँ।</strong><br />
+<strong>Write protection is the primary focus.</strong> Pick your symptom → run safe checks → follow the correct next step.**</p>
+<blockquote>
+<p>[!IMPORTANT]
+<strong><a href="index.html">▶ Start the guided troubleshooting wizard</a></strong> · <a href="docs/quick-start.html">⚡ 2-minute quick start</a> · <a href="docs/decision-tree.html">📖 Complete troubleshooting map</a> · <a href="docs/09-hindi-quickstart.html">🇮🇳 हिंदी गाइड</a></p>
+<p>To use the clickable wizard as a website, turn on <strong>GitHub Pages</strong> using the repository root (see <a href="docs/11-publish-on-github.html">publish instructions</a>). On GitHub's source viewer, open <code>index.html</code> locally or use the Markdown guides instead.</p>
+</blockquote>
+<blockquote>
+<p>[!CAUTION]
+<strong>Do not format or repair unique data without a verified backup.</strong> Wrong-disk commands can wipe your computer. Repeated write tests can worsen failing flash memory. If a drive clicks, overheats, disconnects during copying, or holds irreplaceable data, <strong>stop and prioritize recovery</strong>.</p>
+</blockquote>
+<h2 id="choose-your-path">Choose your path</h2>
+<table tabindex="0" aria-label="Scrollable reference table">
+<thead>
+<tr>
+  <th>Want to…</th>
+  <th>Go here</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>Write-protected</strong> pendrive (primary mission)</td>
+  <td><a href="write-protection.html">Guided write-protection repair</a> · <a href="docs/issues/write-protected.html">Full process</a></td>
+</tr>
+<tr>
+  <td>Fix a common issue <strong>quickly</strong></td>
+  <td><a href="docs/quick-start.html">2-minute quick start</a></td>
+</tr>
+<tr>
+  <td><strong>Not sure what is wrong?</strong> Answer simple observation questions</td>
+  <td><a href="index.html">Start the no-guess diagnosis wizard</a> · <a href="docs/diagnose-unknown-usb.html">How it works</a></td>
+</tr>
+<tr>
+  <td>Already know your problem? Follow targeted steps</td>
+  <td><a href="index.html">Interactive symptom wizard</a></td>
+</tr>
+<tr>
+  <td>Learn why a drive failed and compare diagnoses</td>
+  <td><a href="docs/decision-tree.html">Complete decision tree</a></td>
+</tr>
+<tr>
+  <td>Work from a mobile browser in <strong>Hindi</strong></td>
+  <td><a href="docs/09-hindi-quickstart.html">Hindi walkthrough</a></td>
+</tr>
+<tr>
+  <td>Follow terminal commands for your OS</td>
+  <td><a href="docs/01-windows.html">Windows</a> · <a href="docs/02-macos.html">macOS</a> · <a href="docs/03-linux.html">Linux</a></td>
+</tr>
+<tr>
+  <td>Recover a <strong>controller-locked</strong> drive (advanced)</td>
+  <td><a href="docs/04-controller-recovery.html">Controller recovery</a></td>
+</tr>
+<tr>
+  <td>Understand the <strong>real repaired 128GB Innostor drive</strong></td>
+  <td><a href="docs/05-innostor-is918m-ga-case-study.html">Case study</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="find-your-exact-symptom">Find your exact symptom</h2>
+<table tabindex="0" aria-label="Scrollable reference table">
+<thead>
+<tr>
+  <th>Problem / symptom</th>
+  <th>Targeted walkthrough</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>USB not detected anywhere</strong></td>
+  <td><a href="docs/issues/not-detected.html">Not detected</a></td>
+</tr>
+<tr>
+  <td>USB detected but <strong>not in File Explorer/Finder</strong></td>
+  <td><a href="docs/issues/not-showing.html">Not showing in files</a></td>
+</tr>
+<tr>
+  <td><strong>Write-protected / read-only</strong></td>
+  <td><a href="docs/issues/write-protected.html">Write protection</a></td>
+</tr>
+<tr>
+  <td><strong>RAW / unformatted / unsupported filesystem</strong></td>
+  <td><a href="docs/issues/raw-unformatted.html">RAW / unsupported</a></td>
+</tr>
+<tr>
+  <td><strong>Format fails / Windows unable to complete format</strong></td>
+  <td><a href="docs/issues/cannot-format.html">Can't format</a></td>
+</tr>
+<tr>
+  <td><strong>0 bytes / No Media / incorrect size</strong></td>
+  <td><a href="docs/issues/zero-capacity.html">0 B / No Media</a></td>
+</tr>
+<tr>
+  <td><strong>Wrong or fake advertised capacity</strong></td>
+  <td><a href="docs/issues/fake-capacity.html">Fake capacity</a></td>
+</tr>
+<tr>
+  <td><strong>Missing/deleted/corrupt files</strong></td>
+  <td><a href="docs/issues/lost-files.html">Files and data</a></td>
+</tr>
+<tr>
+  <td><strong>Hidden files / shortcut-virus symptoms</strong></td>
+  <td><a href="docs/issues/hidden-files-malware.html">Hidden files / malware</a></td>
+</tr>
+<tr>
+  <td><strong>Extremely slow / copy freezes</strong></td>
+  <td><a href="docs/issues/slow-usb.html">Slow USB</a></td>
+</tr>
+<tr>
+  <td><strong>Disconnects randomly / USB error</strong></td>
+  <td><a href="docs/issues/disconnecting.html">Intermittent USB</a></td>
+</tr>
+<tr>
+  <td><strong>Files &gt;4GB won't copy</strong></td>
+  <td><a href="docs/issues/large-files.html">Large files / FAT32</a></td>
+</tr>
+<tr>
+  <td><strong>USB works on Windows but not on Mac/Linux</strong></td>
+  <td><a href="docs/issues/compatibility.html">Compatibility</a></td>
+</tr>
+<tr>
+  <td><strong>Bootable USB broken / multiple partitions</strong></td>
+  <td><a href="docs/issues/bootable-usb.html">Bootable USB reset</a></td>
+</tr>
+<tr>
+  <td><strong>BitLocker / encryption / access denied</strong></td>
+  <td><a href="docs/issues/encrypted-access.html">Encryption and permission</a></td>
+</tr>
+<tr>
+  <td><strong>External USB HDD/SSD problems</strong></td>
+  <td><a href="docs/issues/external-hdd-ssd.html">External disks</a></td>
+</tr>
+<tr>
+  <td><strong>USB gets hot / physically damaged</strong></td>
+  <td><a href="docs/issues/hardware-damage.html">Hardware damage</a></td>
+</tr>
+<tr>
+  <td><strong>Windows USB error 43 / unknown device</strong></td>
+  <td><a href="docs/issues/error-codes.html">Error codes</a></td>
+</tr>
+<tr>
+  <td><strong>USB not recognized by Android phone/TV/OTG</strong></td>
+  <td><a href="docs/issues/phone-tv-otg.html">Phone / TV compatibility</a></td>
+</tr>
+<tr>
+  <td><strong>Safely Remove / Eject fails</strong></td>
+  <td><a href="docs/issues/cannot-eject.html">Cannot eject</a></td>
+</tr>
+<tr>
+  <td><strong>Bootable USB not in boot menu</strong></td>
+  <td><a href="docs/issues/usb-boot-failure.html">Boot failure</a></td>
+</tr>
+<tr>
+  <td><strong>Repeated Scan and fix prompts</strong></td>
+  <td><a href="docs/issues/recurring-repair.html">Recurring repair warning</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="screenshots-main-write-protection-fix">Screenshots — main Write Protection Fix</h2>
+<p><img src="assets/preview-write-protection-mobile.png" alt="Main Write Protection repair on mobile" /></p>
+<p><img src="assets/preview-write-protection-desktop.png" alt="Complete Write Protection wizard on desktop" /></p>
+<h2 id="other-usb-problems">Other USB problems</h2>
+<p><img src="assets/preview-mobile.png" alt="Mobile preview of the general USB troubleshooting wizard" /></p>
+<p><img src="assets/preview-diagnosis-mobile.png" alt="The easy “I do not know my problem” diagnosis path" /></p>
+<h2 id="how-this-guide-makes-decisions">How this guide makes decisions</h2>
+<ol>
+<li><strong>Identify the device</strong> (model + size + port). Verify you aren't selecting the system disk.</li>
+<li><strong>Protect data</strong>. If files matter and aren't backed up, use the preservation path, <strong>not</strong> format.</li>
+<li><strong>Try reversible fixes first</strong>: port, adapter, lock tab, OS policy, drive letter, filesystem compatibility.</li>
+<li><strong>Inspect the exact symptom</strong> with Windows Disk Management, macOS Disk Utility or Linux Disks/lsblk.</li>
+<li><strong>Repair logical problems only when safe</strong>; erase/repartition only with explicit data-loss consent.</li>
+<li><strong>Escalate hardware/controller issues last</strong>; the wrong MPTool can irreversibly brick a USB.</li>
+<li><strong>Validate the result</strong> through write/read, reconnect and full-capacity checks; replace degraded drives.</li>
+</ol>
+<p><strong>Risk levels used throughout:</strong> 🟢 Read-only inspection · 🟡 reversible change · 🔴 destroys USB data · ⚫ factory firmware / permanent-brick risk.</p>
+<h2 id="what-this-project-can-and-cannot-fix">What this project can and cannot fix</h2>
+<ul>
+<li>It documents <strong>common removable-storage failures</strong> across Windows, macOS and Linux.</li>
+<li>It does <strong>not</strong> guarantee all physical hardware damage is recoverable, or recover lost encryption keys.</li>
+<li>Not every 'read-only' drive needs MPTool; some only need a drive letter or filesystem change.</li>
+<li>No controller manufacturing utility works for every USB brand/model, and NAND may already be failing.</li>
+<li>A drive that becomes writable again may still <strong>not be reliable</strong> for important files.</li>
+</ul>
+<h2 id="advanced-proven-innostor-example-not-a-universal-fix">Advanced: proven Innostor example (not a universal fix)</h2>
+<p>The original case involved <strong>Innostor IS918M_GA</strong>, USB VID:PID <code>24A9:205A</code>, Samsung TLC Flash ID <code>EC5E98AF84CD</code>. An ordinary disk attribute reset failed; the owner eventually reported success after an <strong>IS918MPTool_GA_230908C</strong> low-level-format recovery. Read the <a href="docs/05-innostor-is918m-ga-case-study.html">exact case history</a>, <strong>not</strong> copy those settings onto unrelated USB drives.</p>
+<p><strong>Software:</strong> <a href="software/README.html">sources, checksums, and redistribution policy</a>. The proprietary binary is <strong>not included</strong>: original publisher redistribution authorization and independently verified malware-free builds are not established.</p>
+<h2 id="read-only-diagnostic-scripts">Read-only diagnostic scripts</h2>
+<p>Optional scripts inspect disks; they intentionally <strong>never format, flash, or erase</strong>.</p>
+<pre tabindex="0" aria-label="Command example"><code class="language-powershell"># Windows PowerShell 5.1+, in repository folder
+powershell -NoProfile -File .\scripts\windows\usb-report.ps1
+</code></pre>
+<pre tabindex="0" aria-label="Command example"><code class="language-bash"># Linux
+bash scripts/linux/usb-report.sh
+# macOS
+bash scripts/macos/usb-report.sh
+</code></pre>
+<h2 id="contribute-publish">Contribute / publish</h2>
+<ul>
+<li><a href="docs/11-publish-on-github.html">How to publish the clickable GitHub Pages guide</a></li>
+<li><a href="CONTRIBUTING.html">Suggest a new case / report a verified solution</a></li>
+<li><a href="SECURITY.html">Security / third-party download policy</a></li>
+<li><a href="docs/10-sources.html">Official documentation and evidence</a></li>
+<li><strong>License:</strong> <a href="LICENSE">MIT for original text, scripts and web UI</a>; third-party packages retain separate rights.</li>
+</ul>
+<p><strong>GitHub Pages version:</strong> no tracking, external JavaScript, sign-in, paid hosting or install required. This wizard runs entirely in the browser and <strong>never executes disk commands</strong>; users must verify steps on their own systems.</p>
+</article><footer>Check disk identity before any repair. Only use advanced tools for the exact matching controller. <a href="SECURITY.md">Security</a> · <a href="docs/10-sources.html">Sources</a>.</footer></main></body></html>

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="theme-color" content="#0b1220"/><title>USB repeatedly asks &quot;Scan and fix&quot; / filesystem needs repair · USB Rescue</title><link rel="stylesheet" href="../../assets/docs.css"/><link rel="stylesheet" href="../../assets/portfolio.css"></head><body><nav class="portfolio-bar" aria-label="Portfolio navigation"><a href="/guides/usb-troubleshooting/">← Yogesh Khatri / USB guide</a><a href="/guides/">All guides ↗</a></nav><a class="skip" href="#content">Skip to content</a><header><nav><a class="brand" href="../../index.html">◈ USB Rescue</a><span>FREE · OPEN SOURCE</span></nav></header><main id="content"><div class="breadcrumbs"><a href="../../index.html">← Guided wizard</a> <a href="../../README.html">All issues</a></div><article><h1 id="usb-repeatedly-asks-scan-and-fix-filesystem-needs-repair">USB repeatedly asks &quot;Scan and fix&quot; / filesystem needs repair</h1>
+<blockquote>
+<p>The warning may follow unsafe removal, filesystem metadata errors or failing flash. It is not proof that your USB controller must be reformatted.</p>
+</blockquote>
+<h2 id="start-safely">Start safely</h2>
+<ol>
+<li><strong>Back up readable data first.</strong> If errors or disconnects occur, stop repeat scans and consider recovery imaging.</li>
+<li>Eject safely and reconnect. If the prompt is gone and read/write checks pass, monitor the USB.</li>
+<li>If the warning recurs, examine filesystem and device health before running a repair that modifies metadata.</li>
+</ol>
+<h2 id="windows">🪟 Windows</h2>
+<p>Identify the correct drive letter. On a backed-up, stable volume, <code>chkdsk X:</code> reports status; <code>chkdsk X: /f</code> <strong>modifies filesystem metadata</strong>. Replace <code>X</code> with the verified letter. Avoid <code>chkdsk /r</code> as a routine first step, especially on failing NAND.</p>
+<h2 id="macos">🍎 macOS</h2>
+<p>Disk Utility → View → Show All Devices → run <strong>First Aid</strong> on the appropriate volume/container/device in Apple's recommended order. It can modify metadata; protect your files first.</p>
+<h2 id="linux">🐧 Linux</h2>
+<p>Use <code>lsblk -f</code> and <code>findmnt</code> to identify filesystem. If backed up and stable, unmount and use <strong>filesystem-specific</strong> repair (<code>fsck</code> is not appropriate for every filesystem type). Do not run it on a live-mounted writable volume.</p>
+<h2 id="next">Next</h2>
+<p>Repeated prompts <strong>after</strong> proper ejection or new errors can signal failing storage: validate and replace instead of endlessly repeating repair. <a href="../08-validation.html">Validation guide</a> · <a href="lost-files.html">Lost files</a>.</p>
+<p><a href="../../README.html#find-your-exact-symptom">← Back to all problems</a> · <a href="../../index.html">Interactive wizard</a></p>
+<h2 id="if-not-fixed">If not fixed</h2>
+<p>If ordinary OS checks do not explain the problem, review the device condition and exact error. Do not force repeated write/repair attempts on unstable storage. See <a href="../decision-tree.html">the full decision tree</a>.</p>
+<h2 id="do-not-do-this">Do <strong>not</strong> do this</h2>
+<p>Never apply random flash-manufacturing tools or erase unique files without a verified backup.</p>
+</article><footer>Check disk identity before any repair. Only use advanced tools for the exact matching controller. <a href="../../SECURITY.md">Security</a> · <a href="../../docs/10-sources.html">Sources</a>.</footer></main></body></html>

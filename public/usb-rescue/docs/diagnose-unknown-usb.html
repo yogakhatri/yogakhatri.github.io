@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="theme-color" content="#0b1220"/><title>I do not know what is wrong with my USB / मुझे पता ही नहीं क्या खराबी है · USB Rescue</title><link rel="stylesheet" href="../assets/docs.css"/><link rel="stylesheet" href="../assets/portfolio.css"></head><body><nav class="portfolio-bar" aria-label="Portfolio navigation"><a href="/guides/usb-troubleshooting/">← Yogesh Khatri / USB guide</a><a href="/guides/">All guides ↗</a></nav><a class="skip" href="#content">Skip to content</a><header><nav><a class="brand" href="../index.html">◈ USB Rescue</a><span>FREE · OPEN SOURCE</span></nav></header><main id="content"><div class="breadcrumbs"><a href="../index.html">← Guided wizard</a> <a href="../README.html">All issues</a></div><article><h1 id="i-do-not-know-what-is-wrong-with-my-usb-मझ-पत-ह-नह-कय-खरब-ह">I do not know what is wrong with my USB / मुझे पता ही नहीं क्या खराबी है</h1>
+<p><strong>Start here:</strong> <a href="../index.html">Guided questions in English and Hindi</a>. You do <strong>not</strong> need to know about partitions, controller chips, NAND, or file systems. The wizard uses observable results, not assumed causes.</p>
+<h2 id="fast-track-no-technical-knowledge">Fast track — no technical knowledge</h2>
+<ol>
+<li>Pick <strong>Windows, macOS, Linux, or Phone/TV</strong>.</li>
+<li>Say whether important files are already backed up.</li>
+<li>Click <strong>I am not sure — help me find the problem</strong> / <strong>समस्या समझ नहीं आ रही — मुझे गाइड करें</strong>.</li>
+<li>Answer plain-language questions: <strong>Does it appear in Files? Is there an error? Is it unusually hot?</strong></li>
+<li>If you don't know, choose <strong>Not sure / पता नहीं</strong>. The guide opens a simple OS-specific observation instead of guessing.</li>
+<li>Follow the suggested guide; it describes a <strong>possible path, not a proven diagnosis</strong>. Only advance when you understand the result.</li>
+</ol>
+<h2 id="the-most-useful-checks">The most useful checks</h2>
+<table tabindex="0" aria-label="Scrollable reference table">
+<thead>
+<tr>
+  <th>Observation</th>
+  <th>What to look at</th>
+  <th>What it might mean (not a diagnosis)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>USB not shown in file manager</td>
+  <td>Disk Management / Disk Utility / Disks</td>
+  <td>Missing letter, unmounted volume, missing partitions, hardware issue</td>
+</tr>
+<tr>
+  <td>USB not in system disk utility</td>
+  <td>Try another port/computer; check system USB-device list</td>
+  <td>Cable, hub, port, power, controller or device problem</td>
+</tr>
+<tr>
+  <td>Disk utility says RAW, Unallocated, or asks to format</td>
+  <td>Note exact label and capacity; <strong>do not format</strong></td>
+  <td>Unsupported, damaged or missing partition/filesystem</td>
+</tr>
+<tr>
+  <td>Disk utility shows 0 B / No Media</td>
+  <td>Verify on another computer</td>
+  <td>No accessible media; often a hardware/controller problem</td>
+</tr>
+<tr>
+  <td>Files open but cannot change</td>
+  <td>Note precise error; check filesystem and permissions</td>
+  <td>Write protection, macOS NTFS, mount mode or policy</td>
+</tr>
+<tr>
+  <td>USB gets very hot / damaged / clicking external HDD</td>
+  <td>Unplug</td>
+  <td>Physical hazard or failing media: stop DIY attempts</td>
+</tr>
+</tbody>
+</table>
+<h2 id="where-to-check-read-only-inspection">Where to check (read-only inspection)</h2>
+<h3 id="windows">Windows</h3>
+<ol>
+<li>Press <strong>Win + R</strong>, run <code>diskmgmt.msc</code>.</li>
+<li>Find the external USB by <strong>capacity and model</strong>, <strong>not by an assumed disk number</strong>.</li>
+<li>Note: Healthy, RAW, Unallocated, No Media, 0 B, Online, or missing drive letter.</li>
+<li>Do <strong>not</strong> click Initialize, New Volume, Clean, Format, CHKDSK, or Convert just to see if it helps.</li>
+<li>If absent, open Device Manager → Disk drives / USB controllers; compare before/after insertion.</li>
+</ol>
+<h3 id="macos">macOS</h3>
+<ol>
+<li>Open <strong>Disk Utility → View → Show All Devices</strong>.</li>
+<li>Locate the external physical device, note size and mounted volumes.</li>
+<li>Optional Terminal: <code>diskutil list external physical</code> (lists, does not modify).</li>
+<li>Do <strong>not</strong> select Erase or Partition during diagnosis.</li>
+<li>A readable but non-writable NTFS device may be a format-compatibility issue, not failing flash.</li>
+</ol>
+<h3 id="linux">Linux</h3>
+<ol>
+<li>Open <strong>Disks</strong>, or run <code>lsblk -e7 -o NAME,SIZE,MODEL,TRAN,FSTYPE,RO,MOUNTPOINTS</code>.</li>
+<li>Optionally check USB enumeration with <code>lsusb</code>.</li>
+<li>Compare physical size, mount state and <code>RO</code> indicator.</li>
+<li>Do <strong>not</strong> run <code>mkfs</code>, <code>fsck</code>, <code>wipefs</code> or <code>dd</code> just to identify the problem.</li>
+</ol>
+<h3 id="android-tv">Android / TV</h3>
+<ol>
+<li>Check the device's USB/OTG support and supported file systems.</li>
+<li>Try a known-good USB on the same port; check for USB-power limitations.</li>
+<li>Test the suspect USB on a computer if possible. Don't accept a format prompt until files are backed up.</li>
+</ol>
+<h2 id="if-every-answer-is-i-dont-know">If every answer is “I don't know”</h2>
+<p>The wizard offers an <strong>observation help screen</strong> with OS-specific instructions and a <strong>Copy observations</strong> button. It collects only your manually selected answers; it doesn't scan devices or upload any data. Paste the summary when opening a GitHub issue or speaking to a technician. Omit device serial numbers, personal files and passwords.</p>
+<p><strong>Stop and seek professional recovery</strong> if unique data is still on a failing USB, or if there is heat, burnt smell, physical damage or repeated connection loss. No single repair path can guarantee a fix for every device.</p>
+<p><a href="../index.html">← Interactive diagnosis</a> · <a href="decision-tree.html">Complete decision map</a> · <a href="issues/lost-files.html">Data preservation</a></p>
+</article><footer>Check disk identity before any repair. Only use advanced tools for the exact matching controller. <a href="../SECURITY.md">Security</a> · <a href="../docs/10-sources.html">Sources</a>.</footer></main></body></html>

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="theme-color" content="#0b1220"/><title>USB shows RAW, says &quot;You need to format&quot; or filesystem unsupported · USB Rescue</title><link rel="stylesheet" href="../../assets/docs.css"/><link rel="stylesheet" href="../../assets/portfolio.css"></head><body><nav class="portfolio-bar" aria-label="Portfolio navigation"><a href="/guides/usb-troubleshooting/">← Yogesh Khatri / USB guide</a><a href="/guides/">All guides ↗</a></nav><a class="skip" href="#content">Skip to content</a><header><nav><a class="brand" href="../../index.html">◈ USB Rescue</a><span>FREE · OPEN SOURCE</span></nav></header><main id="content"><div class="breadcrumbs"><a href="../../index.html">← Guided wizard</a> <a href="../../README.html">All issues</a></div><article><h1 id="usb-shows-raw-says-you-need-to-format-or-filesystem-unsupported">USB shows RAW, says &quot;You need to format&quot; or filesystem unsupported</h1>
+<blockquote>
+<p><strong>Safety first:</strong> 🟢 Inspect before changing anything · 🟠 Filesystem repairs can modify metadata · 🔴 Format/partition resets erase files · ⚫ Factory tools can permanently damage a drive. If important files are unbacked, stop before any write/repair step.</p>
+</blockquote>
+<h2 id="what-this-symptom-means">What this symptom means</h2>
+<p>A RAW volume is not synonymous with empty media. Filesystem corruption or an unsupported format may hide recoverable data.</p>
+<h2 id="quick-checks-no-formatting">⚡ Quick checks — no formatting</h2>
+<ol>
+<li>If files matter, <strong>do not click Format</strong>.</li>
+<li>Check the USB on the original computer/OS that wrote it.</li>
+<li>Record drive size, file system and error exact text.</li>
+</ol>
+<h2 id="windows">🪟 Windows</h2>
+<p><code>diskmgmt.msc</code>: inspect RAW/Healthy/Unallocated status. For important files, prioritize imaging or specialist data recovery; <code>chkdsk</code> may refuse RAW volumes and is not an initial recovery method.</p>
+<h2 id="macos">🍎 macOS</h2>
+<p>Disk Utility → View → Show All Devices → check format. First Aid <strong>can change metadata</strong>, so back up when possible; unrecognized formats may need the original OS.</p>
+<h2 id="linux">🐧 Linux</h2>
+<p><code>lsblk -f</code> and <code>blkid</code> can report filesystem identity. Do not force <code>fsck</code> against the wrong FS; use the relevant driver/tools only after imaging/backup.</p>
+<h2 id="if-not-fixed-what-next">If not fixed, what next?</h2>
+<p>If data is definitely expendable, <a href="cannot-format.html">reformat the verified USB</a>. If capacity is 0 B, follow <a href="zero-capacity.html">No Media</a>.</p>
+<h2 id="do-not-do-this">Do <strong>not</strong> do this</h2>
+<p>Formatting as a first step can remove traces needed for file recovery.</p>
+<hr />
+<p><strong>Related:</strong> <a href="../../README.html#find-your-exact-symptom">⬅ All symptoms</a> · <a href="../../index.html">Interactive step-by-step guide</a> · <a href="../00-before-you-start.html">Before you start</a> · <a href="../08-validation.html">Validate your USB</a></p>
+</article><footer>Check disk identity before any repair. Only use advanced tools for the exact matching controller. <a href="../../SECURITY.md">Security</a> · <a href="../../docs/10-sources.html">Sources</a>.</footer></main></body></html>

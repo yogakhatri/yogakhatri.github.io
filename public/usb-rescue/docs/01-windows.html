@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="theme-color" content="#0b1220"/><title>01 — Windows 10/11: progressive troubleshooting · USB Rescue</title><link rel="stylesheet" href="../assets/docs.css"/><link rel="stylesheet" href="../assets/portfolio.css"></head><body><nav class="portfolio-bar" aria-label="Portfolio navigation"><a href="/guides/usb-troubleshooting/">← Yogesh Khatri / USB guide</a><a href="/guides/">All guides ↗</a></nav><a class="skip" href="#content">Skip to content</a><header><nav><a class="brand" href="../index.html">◈ USB Rescue</a><span>FREE · OPEN SOURCE</span></nav></header><main id="content"><div class="breadcrumbs"><a href="../index.html">← Guided wizard</a> <a href="../README.html">All issues</a></div><article><h1 id="01-windows-1011-progressive-troubleshooting">01 — Windows 10/11: progressive troubleshooting</h1>
+<p><strong>Legend:</strong> ✅ no intended data deletion · ⚠️ setting change · 🔥 erases the selected USB. Back up first. Each stage should be tried <strong>only if the preceding stage did not resolve the problem</strong>.</p>
+<h2 id="w1-reconnect-and-inspect">W1. Reconnect and inspect (✅)</h2>
+<ol>
+<li>Verify your files are backed up.</li>
+<li>Check physical lock switch, USB port and hub; if microSD/SD, test another adapter.</li>
+<li>Test creating a new folder on the USB drive.</li>
+<li>Test the USB stick on another Windows/Linux/Mac computer if possible.</li>
+<li>If it writes on another machine, focus on local Windows restrictions. If not, continue.</li>
+</ol>
+<h2 id="w2-see-physical-disk-identity-and-attributes">W2. See physical disk identity and attributes (✅)</h2>
+<p>Open <strong>Command Prompt as Administrator</strong>. Type, one line at a time:</p>
+<pre tabindex="0" aria-label="Command example"><code class="language-cmd">diskpart
+list disk
+select disk N
+detail disk
+attributes disk
+</code></pre>
+<p><strong>Replace <code>N</code> with the freshly verified USB disk number from <code>list disk</code>.</strong> Do not assume <code>1</code>. <code>detail disk</code> should match size/model and associated USB volumes.</p>
+<p>Example readout from the recovered case:</p>
+<pre tabindex="0" aria-label="Command example"><code class="language-text">Current Read-only State : Yes
+Read-only               : No
+</code></pre>
+<p>This indicates Windows has no DiskPart read-only flag set, while the storage stack still reports the disk read-only. Possible causes include device-side protection; <strong>confirm on a second host</strong>, rather than concluding NAND failure from this one output.</p>
+<h2 id="w3-clear-disk-and-volume-attributes-reversible">W3. Clear disk and volume attributes (⚠️ reversible)</h2>
+<p>In the <strong>same DiskPart session, after confirming selected disk</strong>:</p>
+<pre tabindex="0" aria-label="Command example"><code class="language-cmd">attributes disk clear readonly
+attributes disk
+list volume
+</code></pre>
+<p>If <code>list volume</code> shows the USB as drive <code>G:</code>, select the volume by the <strong>numeric volume number</strong> (<code>V</code> below), <em>not</em> a guessed volume index:</p>
+<pre tabindex="0" aria-label="Command example"><code class="language-cmd">select volume V
+attributes volume
+attributes volume clear readonly
+attributes volume
+exit
+</code></pre>
+<p>Remove and reinsert the USB; test file creation. Windows disk-level and volume-level read-only flags are distinct. Removing these flags cannot override a genuine controller lock.</p>
+<h2 id="w4-try-powershell-disk-attributes-reversible">W4. Try PowerShell disk attributes (⚠️ reversible)</h2>
+<p>Open <strong>PowerShell as Administrator</strong> (blue terminal, not <code>DISKPART&gt;</code>):</p>
+<pre tabindex="0" aria-label="Command example"><code class="language-powershell">Get-Disk | Format-Table Number,FriendlyName,BusType,Size,IsReadOnly,IsOffline
+Get-Disk -Number N | Format-List *
+Set-Disk -Number N -IsReadOnly $false
+Get-Disk -Number N | Format-List Number,FriendlyName,Size,IsReadOnly
+</code></pre>
+<p>Change <code>N</code> to the USB disk number from the <strong>current</strong> <code>Get-Disk</code> output. For users currently in <strong>CMD</strong>, launch PowerShell first by typing <code>powershell</code>, then paste the commands; or use:</p>
+<pre tabindex="0" aria-label="Command example"><code class="language-cmd">powershell -NoProfile -Command &quot;Get-Disk | Format-Table Number,FriendlyName,BusType,Size,IsReadOnly&quot;
+</code></pre>
+<p>If <code>Get-CimInstance Win32_DiskDrive</code> or <code>Get-PnpDevice</code> says <strong><code>Invalid class</code> / <code>0x80041010</code></strong>, this often indicates a broken/missing WMI class; it does <em>not</em> identify the USB controller. Prefer working <code>Get-Disk</code> and Device Manager, and investigate WMI separately. Do <strong>not</strong> reset the whole WMI repository just to diagnose a flash drive.</p>
+<h2 id="w5-check-windows-policy-registry-advanced-os-setting">W5. Check Windows policy / registry (⚠️ advanced OS setting)</h2>
+<p>Especially important if <strong>multiple USB sticks</strong> cannot be written on this Windows installation, but work elsewhere.</p>
+<ol>
+<li>On Windows Pro/Enterprise/Education, run <code>gpedit.msc</code> (if available).</li>
+<li>Open <strong>Computer Configuration → Administrative Templates → System → Removable Storage Access</strong>.</li>
+<li>Inspect <strong>Removable Disks: Deny write access</strong> and <strong>All Removable Storage classes: Deny all access</strong>. They should not prohibit intended writing. Similar <strong>User Configuration</strong> settings may apply.</li>
+<li>For managed devices, coordinate with your IT administrator rather than bypassing policy.</li>
+<li>Check for BitLocker removable-drive policy, enterprise endpoint software and security restrictions.</li>
+</ol>
+<p>If appropriate on an unmanaged PC, open Registry Editor (<code>regedit</code>) and inspect:</p>
+<pre tabindex="0" aria-label="Command example"><code class="language-text">HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\StorageDevicePolicies
+</code></pre>
+<p>If the <code>WriteProtect</code> DWORD <strong>already exists</strong> and is <code>1</code>, back up that registry key first; change it to <code>0</code> <strong>only if you own/control the computer</strong>, then restart/retest. This key may not exist — <strong>do not create it by default</strong>. A registry edit cannot override NAND-level protection. Avoid indiscriminate registry cleaners.</p>
+<h2 id="w6-filesystem-repair-only-when-device-is-writable">W6. Filesystem repair — only when device is writable (⚠️)</h2>
+<p>If the device is writable at the disk level but errors suggest filesystem corruption, consider <strong>Properties → Tools → Error checking</strong>. <code>chkdsk G: /scan</code> is an NTFS-focused example, <strong>not appropriate for every USB format</strong>; for exFAT/FAT32, use Windows GUI Error checking, or <code>chkdsk G:</code> for an initial read-only check. <code>chkdsk G: /f</code> <em>writes</em> changes, and therefore will fail if the USB is physically write-protected. Substitute the correct letter and take a backup first.</p>
+<p>On drives already reporting <strong>device-level read-only</strong>, skip attempts to force repairs; they cannot write metadata.</p>
+<h2 id="w7-repartitionreformat-after-backup-destructive">W7. Repartition/reformat after backup (🔥 destructive)</h2>
+<p><strong>Use ONLY if the drive allows writes and you accept complete loss of USB contents.</strong> Choose File Explorer → right-click the USB → <strong>Format → exFAT</strong> for the simplest attempt. If the partition layout is damaged and a wipe is truly needed:</p>
+<pre tabindex="0" aria-label="Command example"><code class="language-cmd">diskpart
+list disk
+select disk N
+detail disk
+</code></pre>
+<p><strong>Stop and double-check identity.</strong> Only then:</p>
+<pre tabindex="0" aria-label="Command example"><code class="language-cmd">clean
+create partition primary
+format fs=exfat quick
+assign
+exit
+</code></pre>
+<p><code>clean</code> removes partition information; it is <strong>not a complete secure erase</strong>. If it fails with <code>The media is write protected</code>, do not repeat the command. Go to controller diagnosis.</p>
+<h2 id="w8-diagnose-the-controller-then-factory-recovery">W8. Diagnose the controller (✅), then factory recovery (🔥)</h2>
+<ul>
+<li><strong>Device Manager → Disk drives → [USB device] → Properties → Details → Parent</strong>. Look for <code>USB\VID_XXXX&amp;PID_YYYY\...</code>.</li>
+<li>If not present, use <strong>View → Devices by connection</strong>, find the USB Mass Storage Device parent, then inspect <strong>Hardware Ids</strong>.</li>
+<li>Use <strong>ChipGenius</strong> (third-party) if you accept its security/provenance risks to identify controller model and Flash ID. VID/PID alone is <strong>not enough</strong> for safe MPTool selection.</li>
+<li>Follow <a href="04-controller-recovery.html">Controller-level recovery</a>. For the specific example, use the <a href="05-innostor-is918m-ga-case-study.html">Innostor case</a>.</li>
+</ul>
+<h2 id="w9-verify">W9. Verify</h2>
+<ul>
+<li>Remove/reinsert the USB; check <code>attributes disk</code> and <code>Get-Disk</code> again.</li>
+<li>Create and read back a small file; delete it; repeat on a second host.</li>
+<li>Follow <a href="08-validation.html">post-repair validation</a>.</li>
+</ul>
+<p><strong>Sources:</strong> <a href="https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/attributes-disk">Microsoft DiskPart attributes</a> · <a href="https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/attributes-volume">volume attributes</a> · <a href="https://learn.microsoft.com/en-us/powershell/module/storage/set-disk">Set-Disk</a> · <a href="https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-removablestorage">Removable-storage policies</a>.</p>
+</article><footer>Check disk identity before any repair. Only use advanced tools for the exact matching controller. <a href="../SECURITY.md">Security</a> · <a href="../docs/10-sources.html">Sources</a>.</footer></main></body></html>

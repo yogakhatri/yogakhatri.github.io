@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="theme-color" content="#0b1220"/><title>USB works on PC but not on Android phone, TV, car stereo or camera · USB Rescue</title><link rel="stylesheet" href="../../assets/docs.css"/><link rel="stylesheet" href="../../assets/portfolio.css"></head><body><nav class="portfolio-bar" aria-label="Portfolio navigation"><a href="/guides/usb-troubleshooting/">← Yogesh Khatri / USB guide</a><a href="/guides/">All guides ↗</a></nav><a class="skip" href="#content">Skip to content</a><header><nav><a class="brand" href="../../index.html">◈ USB Rescue</a><span>FREE · OPEN SOURCE</span></nav></header><main id="content"><div class="breadcrumbs"><a href="../../index.html">← Guided wizard</a> <a href="../../README.html">All issues</a></div><article><h1 id="usb-works-on-pc-but-not-on-android-phone-tv-car-stereo-or-camera">USB works on PC but not on Android phone, TV, car stereo or camera</h1>
+<blockquote>
+<p>🟢 Start with compatibility and power. 🔴 Formatting erases data. Manufacturer firmware tools are <strong>not</strong> a solution for an unsupported filesystem.</p>
+</blockquote>
+<h2 id="quick-checks">Quick checks</h2>
+<ol>
+<li>Try a different <strong>USB OTG adapter/cable</strong> and check the phone's USB-OTG support/settings (if applicable).</li>
+<li>Check that an older TV, car stereo or camera supports USB storage, the size of the drive and the file system (commonly FAT32; some support exFAT).</li>
+<li>If Android shows a USB notification, choose the appropriate file-transfer/storage option; allow file-manager access when requested.</li>
+<li>Try a small known-good USB 2.0 FAT32 stick before changing the problem USB.</li>
+<li>Some USB SSDs need more power than a phone or TV port supplies. Try a powered, compatible hub if the device maker supports one.</li>
+</ol>
+<h2 id="identify-the-format-without-erasing">Identify the format without erasing</h2>
+<ul>
+<li><strong>Windows:</strong> File Explorer → USB → <strong>Properties → File system</strong>, or <code>diskmgmt.msc</code>.</li>
+<li><strong>macOS:</strong> Disk Utility → select volume → <strong>Info</strong>.</li>
+<li><strong>Linux:</strong> <code>lsblk -f</code>.</li>
+<li><strong>Android / TV:</strong> Inspect storage settings and consult the exact device model manual for USB/OTG format support.</li>
+</ul>
+<h2 id="what-next">What next?</h2>
+<p>If the USB is readable on a PC and all files are backed up, you may reformat it using <strong>FAT32</strong> for older hardware or <strong>exFAT</strong> where supported. FAT32 cannot store one file ≥4 GiB. <a href="compatibility.html">Compatibility guide</a> · <a href="large-files.html">4GB issue</a>.</p>
+<p>If the USB isn't recognized even by a PC, follow <a href="not-detected.html">not detected</a>. If it gets extremely hot or continually reconnects, disconnect and see <a href="hardware-damage.html">hardware damage</a>.</p>
+<p><strong>Do not</strong> choose NTFS, ext4, APFS or exFAT merely because a format dialog offers it—your TV/camera may not support it. Never blindly install APKs that claim to &quot;unlock&quot; physical flash protection.</p>
+<p><a href="../../README.html#find-your-exact-symptom">← Back to all problems</a> · <a href="../../index.html">Interactive wizard</a></p>
+<h2 id="windows">🪟 Windows</h2>
+<p>Check the actual USB filesystem in Properties or Disk Management; do not reformat until all files are backed up.</p>
+<h2 id="macos">🍎 macOS</h2>
+<p>Disk Utility → Get Info; check volume format and whether the volume mounts.</p>
+<h2 id="linux">🐧 Linux</h2>
+<p>Run <code>lsblk -f</code> or use GNOME Disks to check the format and partitions.</p>
+<h2 id="if-not-fixed">If not fixed</h2>
+<p>Consult the <em>exact</em> Android, TV or car model's documentation for supported USB capacity, power and file systems; try a known-good USB.</p>
+<h2 id="do-not-do-this">Do <strong>not</strong> do this</h2>
+<p>Do not attempt controller firmware flashing for an OTG compatibility problem; do not format important files.</p>
+</article><footer>Check disk identity before any repair. Only use advanced tools for the exact matching controller. <a href="../../SECURITY.md">Security</a> · <a href="../../docs/10-sources.html">Sources</a>.</footer></main></body></html>

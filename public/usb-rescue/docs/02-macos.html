@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="theme-color" content="#0b1220"/><title>02 — macOS: Disk Utility and Terminal · USB Rescue</title><link rel="stylesheet" href="../assets/docs.css"/><link rel="stylesheet" href="../assets/portfolio.css"></head><body><nav class="portfolio-bar" aria-label="Portfolio navigation"><a href="/guides/usb-troubleshooting/">← Yogesh Khatri / USB guide</a><a href="/guides/">All guides ↗</a></nav><a class="skip" href="#content">Skip to content</a><header><nav><a class="brand" href="../index.html">◈ USB Rescue</a><span>FREE · OPEN SOURCE</span></nav></header><main id="content"><div class="breadcrumbs"><a href="../index.html">← Guided wizard</a> <a href="../README.html">All issues</a></div><article><h1 id="02-macos-disk-utility-and-terminal">02 — macOS: Disk Utility and Terminal</h1>
+<blockquote>
+<p><strong>Important:</strong> On macOS, a volume mounted <code>read-only</code> can mean filesystem or permissions issues; it does <strong>not</strong> establish controller-level write protection. Manufacturer MPTools for USB controllers usually require Windows and still demand exact controller/NAND matching.</p>
+</blockquote>
+<h2 id="m1-safe-checks">M1. Safe checks</h2>
+<ol>
+<li><a href="00-before-you-start.html">Back up first</a>.</li>
+<li>Check SD adapter/lock switches, USB hub and ports.</li>
+<li>Try another Mac or another operating system.</li>
+<li>Check Finder <strong>Get Info</strong> for the volume's format and access. NTFS is typically read-only with macOS built-in support; this is a <strong>format support limitation</strong>, not a faulty USB.</li>
+<li>Don't install unknown NTFS drivers or format the drive before copying your files.</li>
+</ol>
+<h2 id="m2-identify-the-physical-usb-read-only-diagnostics">M2. Identify the physical USB (read-only diagnostics)</h2>
+<p>Open <strong>Terminal</strong>:</p>
+<pre tabindex="0" aria-label="Command example"><code class="language-bash">diskutil list external physical
+diskutil list
+</code></pre>
+<p>Find the USB physical disk identifier (example <strong><code>/dev/disk4</code> only — never assume this ID</strong>):</p>
+<pre tabindex="0" aria-label="Command example"><code class="language-bash">diskutil info /dev/diskN
+system_profiler SPUSBDataType
+</code></pre>
+<p>Look for: <code>Device / Media Name</code>, removable/external status, <code>Read-Only Media</code>, <code>Read-Only Volume</code> (if reported), capacity, mount point and filesystem type. <code>diskutil info</code> fields vary by release.</p>
+<p>For the mounted volume (example <code>/Volumes/MYUSB</code>):</p>
+<pre tabindex="0" aria-label="Command example"><code class="language-bash">mount | grep '/Volumes/'
+</code></pre>
+<p><code>read-only</code> or <code>(read-only, ...)</code> on the mount means that <strong>volume</strong> is mounted read-only. Check format/health/device separately.</p>
+<h2 id="m3-disk-utility-first-aid-may-modify-metadata">M3. Disk Utility First Aid (may modify metadata)</h2>
+<ol>
+<li>Open <strong>Applications → Utilities → Disk Utility</strong>.</li>
+<li><strong>View → Show All Devices</strong>.</li>
+<li>Select the USB <em>volume</em>; choose <strong>First Aid</strong>.</li>
+<li>Repeat for container (if any) and physical device, following Apple's recommended inside-out order.</li>
+<li>Retest writing. First Aid addresses filesystem/directory problems and <strong>cannot repair a locked NAND controller</strong>.</li>
+</ol>
+<h2 id="m4-erase-after-backup-destructive">M4. Erase after backup (🔥 destructive)</h2>
+<p>Only when you are <strong>certain the USB is selected and not hardware write-protected</strong>:</p>
+<ul>
+<li>Disk Utility → View → Show All Devices → select <strong>physical USB</strong> → Erase.</li>
+<li>Format: <strong>exFAT</strong> for Windows/macOS/Linux interoperability (Linux support depends on installed packages).</li>
+<li>Scheme: GUID Partition Map for modern general use; some legacy devices require Master Boot Record.</li>
+</ul>
+<p>Terminal alternative (irreversible; replace both placeholders):</p>
+<pre tabindex="0" aria-label="Command example"><code class="language-bash">diskutil list external physical
+# DOUBLE-CHECK /dev/diskN is the USB, not the macOS system disk
+diskutil eraseDisk ExFAT USBRECOVER GPT /dev/diskN
+</code></pre>
+<p>If Disk Utility says the medium is read-only, don't loop through erase commands. Test another host, then follow <a href="04-controller-recovery.html">controller diagnosis</a>.</p>
+<h2 id="m5-validate-and-decide">M5. Validate and decide</h2>
+<p>Test creating a new file on the USB, eject/reconnect, read the file back, then <a href="08-validation.html">validate more thoroughly</a>. If it is read-only on other computers as well, suspect the hardware path; replacing the stick is often the safest outcome.</p>
+<p><strong>Apple references:</strong> <a href="https://support.apple.com/en-in/guide/disk-utility/dskutl1040/mac">First Aid</a> · <a href="https://support.apple.com/en-ie/guide/disk-utility/dsku365552c7/mac">Erasing external storage</a>.</p>
+</article><footer>Check disk identity before any repair. Only use advanced tools for the exact matching controller. <a href="../SECURITY.md">Security</a> · <a href="../docs/10-sources.html">Sources</a>.</footer></main></body></html>

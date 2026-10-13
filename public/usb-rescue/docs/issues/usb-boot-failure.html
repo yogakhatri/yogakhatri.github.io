@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="theme-color" content="#0b1220"/><title>Bootable USB is detected but won&#x27;t boot / doesn&#x27;t appear in boot menu · USB Rescue</title><link rel="stylesheet" href="../../assets/docs.css"/><link rel="stylesheet" href="../../assets/portfolio.css"></head><body><nav class="portfolio-bar" aria-label="Portfolio navigation"><a href="/guides/usb-troubleshooting/">← Yogesh Khatri / USB guide</a><a href="/guides/">All guides ↗</a></nav><a class="skip" href="#content">Skip to content</a><header><nav><a class="brand" href="../../index.html">◈ USB Rescue</a><span>FREE · OPEN SOURCE</span></nav></header><main id="content"><div class="breadcrumbs"><a href="../../index.html">← Guided wizard</a> <a href="../../README.html">All issues</a></div><article><h1 id="bootable-usb-is-detected-but-wont-boot-doesnt-appear-in-boot-menu">Bootable USB is detected but won't boot / doesn't appear in boot menu</h1>
+<blockquote>
+<p>A boot problem is usually about firmware settings, boot-media image/layout or compatibility—not flash-controller write protection.</p>
+</blockquote>
+<h2 id="quick-diagnosis">Quick diagnosis</h2>
+<ol>
+<li>Confirm the USB can be read on another computer and contains a properly written <strong>bootable image</strong>, not a copied <code>.iso</code> file.</li>
+<li>Use the machine's correct <strong>boot menu</strong> key and select the USB entry. Some firmwares have separate UEFI/Legacy entries.</li>
+<li>Check whether the image requires <strong>UEFI vs Legacy/CSM</strong>, Secure Boot support or a specific partition scheme.</li>
+<li>Try another USB port (USB 2.0 ports sometimes help older firmware) and a known-good USB stick.</li>
+<li>If the installer was created using an official OS media creation tool, <strong>recreate it</strong> on a verified, backed-up USB.</li>
+</ol>
+<h2 id="windows">🪟 Windows</h2>
+<p>Open Disk Management to confirm physical capacity. For Windows installation media, prefer Microsoft's official media-creation method. Boot firmware settings are specific to your laptop/motherboard; consult its manual. Do <strong>not</strong> disable Secure Boot without understanding the image's signing requirements and consequences.</p>
+<h2 id="macos">🍎 macOS</h2>
+<p>Check the exact Mac hardware model and supported installer/recovery method. Apple silicon and Intel Macs have different startup options. Do not assume every ISO is bootable on Mac hardware.</p>
+<h2 id="linux">🐧 Linux</h2>
+<p>Confirm the image was written using an appropriate ISO-writing program (e.g., distro-recommended tool). Disk partitions made by a live ISO can be intentional. Compare ISO checksum with official distro release before writing.</p>
+<h2 id="if-nothing-boots">If nothing boots</h2>
+<p>Test another known-good OS installer USB on the same PC. If other media boots, recreate the failing installer. If no USB boots, inspect firmware boot configuration. If the drive also fails ordinary file read/write tests, <a href="../08-validation.html">validate hardware</a>.</p>
+<p><strong>Never:</strong> factory-flash a working USB simply because BIOS/UEFI doesn't list a boot image. <a href="bootable-usb.html">Bootable USB with partitions</a> explains how to revert a previously bootable stick.</p>
+<p><a href="../../README.html#find-your-exact-symptom">← Back to all problems</a> · <a href="../../index.html">Interactive wizard</a></p>
+<h2 id="if-not-fixed">If not fixed</h2>
+<p>If ordinary OS checks do not explain the problem, review the device condition and exact error. Do not force repeated write/repair attempts on unstable storage. See <a href="../decision-tree.html">the full decision tree</a>.</p>
+<h2 id="do-not-do-this">Do <strong>not</strong> do this</h2>
+<p>Never apply random flash-manufacturing tools or erase unique files without a verified backup.</p>
+</article><footer>Check disk identity before any repair. Only use advanced tools for the exact matching controller. <a href="../../SECURITY.md">Security</a> · <a href="../../docs/10-sources.html">Sources</a>.</footer></main></body></html>

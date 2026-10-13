@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="theme-color" content="#0b1220"/><title>04 — Controller-level recovery (advanced, destructive, optional) · USB Rescue</title><link rel="stylesheet" href="../assets/docs.css"/><link rel="stylesheet" href="../assets/portfolio.css"></head><body><nav class="portfolio-bar" aria-label="Portfolio navigation"><a href="/guides/usb-troubleshooting/">← Yogesh Khatri / USB guide</a><a href="/guides/">All guides ↗</a></nav><a class="skip" href="#content">Skip to content</a><header><nav><a class="brand" href="../index.html">◈ USB Rescue</a><span>FREE · OPEN SOURCE</span></nav></header><main id="content"><div class="breadcrumbs"><a href="../index.html">← Guided wizard</a> <a href="../README.html">All issues</a></div><article><h1 id="04-controller-level-recovery-advanced-destructive-optional">04 — Controller-level recovery (advanced, destructive, optional)</h1>
+<p><strong>This is the last resort, not the first.</strong> A manufacturer's USB <strong>MPTool</strong> (mass-production tool) talks to a USB controller and may rewrite controller configuration, erase/reinitialize NAND, and mark unusable blocks. It is <strong>not</strong> a generic formatter. Using the wrong tool or NAND profile can irreversibly brick the stick or misreport capacity.</p>
+<h2 id="c1-conditions-before-attempting">C1. Conditions before attempting</h2>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Readable files were backed up <strong>and checked</strong>.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>The device is write-protected on more than one host, or conventional OS settings are ruled out.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>You accept permanent data loss and permanent drive failure as possible outcomes.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>You know the <strong>controller vendor and part number</strong>, not just USB VID/PID.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>You know <strong>NAND/Flash ID</strong>, ideally the firmware revision and chip layout.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>You found <strong>the precise, credible manufacturer-specific MPTool build</strong> for the controller and flash combination.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>The publisher's distribution terms permit your intended use; archive/source integrity has been checked.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>You disconnected other USB storage devices and documented the device's current information.</li>
+</ul>
+<p>If any essential hardware identity is unknown, <strong>stop</strong>. Do not force an incompatible profile.</p>
+<h2 id="c2-gather-hardware-identity-no-device-modification">C2. Gather hardware identity (no device modification)</h2>
+<h3 id="windows-device-manager">Windows: Device Manager</h3>
+<ol>
+<li>Start → Device Manager → <strong>Disk drives</strong>.</li>
+<li>Double-click the USB storage device (compare with capacity in Disk Management).</li>
+<li><strong>Details → Parent</strong>. It may show <code>USB\VID_XXXX&amp;PID_YYYY\...</code>.</li>
+<li>Alternatively, choose <strong>View → Devices by connection</strong>, find <strong>USB Mass Storage Device</strong>, and inspect <strong>Details → Hardware Ids</strong>.</li>
+<li>Document VID/PID but understand these IDs may represent the controller's firmware branding, not an unambiguous controller ID.</li>
+</ol>
+<h3 id="chipgenius-windows-third-party">ChipGenius (Windows, third party)</h3>
+<p>After evaluating provenance and scanning the downloaded file, use a known build of ChipGenius such as <code>4.21.0701</code> <em>if a legitimate copy is available</em>. Highlight the relevant USB entry. Copy these fields:</p>
+<pre tabindex="0" aria-label="Command example"><code class="language-text">USB Device ID: VID = .... PID = ....
+Controller Vendor: ....
+Controller Part-Number: ....
+Flash ID code: ....
+Device Revision / Firmware: ....
+</code></pre>
+<p>ChipGenius databases can misidentify new or rebadged hardware; corroborate via another reliable utility or recognized chip markings/official data when possible. <code>VID/PID</code> or an auto-generated &quot;Tools on web&quot; link alone is <strong>insufficient evidence</strong> to flash.</p>
+<h3 id="macos-linux">macOS / Linux</h3>
+<pre tabindex="0" aria-label="Command example"><code class="language-bash"># macOS
+system_profiler SPUSBDataType
+# Linux
+lsusb
+lsusb -v -d VVVV:PPPP    # optional; replace IDs
+</code></pre>
+<p>These usually reveal <strong>VID/PID</strong>, not the actual NAND Flash ID. If no trustworthy mechanism exists to identify the controller and NAND, do not proceed.</p>
+<h2 id="c3-match-the-exact-manufacturer-tool">C3. Match the exact manufacturer tool</h2>
+<p>Use all of the following where available:</p>
+<table tabindex="0" aria-label="Scrollable reference table">
+<thead>
+<tr>
+  <th>Identifier</th>
+  <th>Why it matters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Controller family and exact part</td>
+  <td>Tool sends controller-specific vendor commands</td>
+</tr>
+<tr>
+  <td>Firmware / revision</td>
+  <td>Newer and older controllers may need different MP builds</td>
+</tr>
+<tr>
+  <td>NAND ID, CE/channel topology</td>
+  <td>Erase and ECC layout may differ</td>
+</tr>
+<tr>
+  <td>VID/PID</td>
+  <td>Helpful <strong>cross-check</strong>, not proof</td>
+</tr>
+<tr>
+  <td>Capacity and reported flash layout</td>
+  <td>Helps flag mismatched profiles/counterfeit flash</td>
+</tr>
+</tbody>
+</table>
+<p>A correct-looking executable filename does <strong>not</strong> prove compatibility. Do not swap NAND layouts, enable &quot;ForceFlash&quot;, change ECC, select manual flash definitions, or alter vendor VID/PID without controller-specific documentation and a reason. &quot;ForceFlash=1&quot; <strong>must not be a generic step</strong> because it can bypass detection safeguards.</p>
+<h2 id="c4-acquire-software-responsibly">C4. Acquire software responsibly</h2>
+<ul>
+<li>Prefer the hardware manufacturer's website, an authenticated support portal, or a trustworthy publisher source.</li>
+<li>Avoid advertising redirects, password-protected reuploads from unknown users, unsolicited installer wrappers, and sites demanding security software be turned off.</li>
+<li>Verify an independently published SHA-256 checksum where possible; a checksum posted on the same untrusted download page only detects accidental changes, <strong>not malicious replacement</strong>.</li>
+<li>Scan the archive and executable (locally; if uploading to online scanners, consider privacy).</li>
+<li>Extract and confirm the exact expected executable and companion <code>Configuration</code>/firmware folders.</li>
+<li>See <a href="07-software-distribution.html">software distribution and licensing</a>; this repository does not carry manufacturer executables without permission.</li>
+</ul>
+<h2 id="c5-run-factory-recovery-if-verified-compatible">C5. Run factory recovery, if verified compatible</h2>
+<ol>
+<li>Do a <strong>final backup/identity confirmation</strong> and remove other USB storage devices.</li>
+<li>Prefer a <strong>native Windows machine</strong>, not a VM/Wine, for low-level USB vendor commands.</li>
+<li>Extract the verified tool; if required, start the intended MP executable with administrator privileges.</li>
+<li>Check whether the detected slot reports the expected <strong>controller, capacity and flash ID</strong>.</li>
+<li>Photograph/record <strong>all default settings</strong> before any changes.</li>
+<li>Use only documented settings for that <strong>specific controller</strong>; if uncertain, stop and seek expert review.</li>
+<li>Start the MP process only once identity/settings are confirmed. <strong>Do not unplug during operation</strong>.</li>
+<li>Wait for a <strong>clearly documented pass/fail status</strong>, not merely elapsed time or a colored line.</li>
+<li>For FAIL/error code: save logs, stop, and research that specific controller error. Avoid blind repetitive retries.</li>
+<li>For PASS: stop tool, eject/reconnect USB, verify actual read/write persistence, then <a href="08-validation.html">run tests</a>.</li>
+</ol>
+<p><strong>Warning:</strong> A low-level scan with NAND read/write cycles can take hours and may stress a dying drive. Even a PASS does <strong>not</strong> establish long-term reliability.</p>
+<h2 id="c6-recovery-without-a-vendor-tool">C6. Recovery without a vendor tool</h2>
+<p>If the controller has no trustworthy, confirmed tool, no vendor support, or fails factory recovery, <strong>replace the USB</strong>. Software cannot repair physically exhausted flash cells or faulty electronics. For valuable data remaining on the USB, use a data-recovery specialist <strong>before</strong> any factory tool.</p>
+<h2 id="c7-platform-limitations">C7. Platform limitations</h2>
+<p>Windows, macOS and Linux can each diagnose read-only status and use OS-native filesystems, but <strong>cross-platform MP firmware recovery is not universal</strong>. Don't assume an MPTool can run on macOS/Linux just because the USB drive mounts there. For the documented Innostor USB, the confirmed tool in the case study was a <strong>Windows program</strong>.</p>
+<p><strong>Related:</strong> <a href="05-innostor-is918m-ga-case-study.html">Innostor case study</a> · <a href="06-troubleshooting.html">Troubleshooting</a>.</p>
+</article><footer>Check disk identity before any repair. Only use advanced tools for the exact matching controller. <a href="../SECURITY.md">Security</a> · <a href="../docs/10-sources.html">Sources</a>.</footer></main></body></html>

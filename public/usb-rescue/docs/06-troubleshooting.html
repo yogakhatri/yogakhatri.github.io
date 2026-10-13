@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="theme-color" content="#0b1220"/><title>06 — Troubleshooting matrix · USB Rescue</title><link rel="stylesheet" href="../assets/docs.css"/><link rel="stylesheet" href="../assets/portfolio.css"></head><body><nav class="portfolio-bar" aria-label="Portfolio navigation"><a href="/guides/usb-troubleshooting/">← Yogesh Khatri / USB guide</a><a href="/guides/">All guides ↗</a></nav><a class="skip" href="#content">Skip to content</a><header><nav><a class="brand" href="../index.html">◈ USB Rescue</a><span>FREE · OPEN SOURCE</span></nav></header><main id="content"><div class="breadcrumbs"><a href="../index.html">← Guided wizard</a> <a href="../README.html">All issues</a></div><article><h1 id="06-troubleshooting-matrix">06 — Troubleshooting matrix</h1>
+<table tabindex="0" aria-label="Scrollable reference table">
+<thead>
+<tr>
+  <th>Symptom or message</th>
+  <th>Likely layer / next step</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>The disk is write protected</code></td>
+  <td>Check OS attribute, policy, filesystem, alternate host; then controller if persistent.</td>
+</tr>
+<tr>
+  <td>Disk Management Format/Delete greyed out</td>
+  <td>Check selected volume and device read-only flags; not enough to diagnose hardware alone.</td>
+</tr>
+<tr>
+  <td><code>Current Read-only State: Yes</code> + <code>Read-only: No</code></td>
+  <td>Some underlying layer reports read-only despite cleared DiskPart flag; cross-host and identify controller.</td>
+</tr>
+<tr>
+  <td><code>Current Read-only State: Yes</code> + <code>Read-only: Yes</code></td>
+  <td>Try <code>attributes disk clear readonly</code>; re-read flags; may still have device-side protection.</td>
+</tr>
+<tr>
+  <td><code>Get-Disk IsReadOnly: True</code> after Set-Disk</td>
+  <td>Reported status persists; check another host.</td>
+</tr>
+<tr>
+  <td>CMD: <code>'Get-CimInstance' is not recognized</code></td>
+  <td>You are in <strong>CMD</strong>, not PowerShell; run <code>powershell</code> first.</td>
+</tr>
+<tr>
+  <td>CMD: <code>'clear' is not recognized</code></td>
+  <td>Use <code>cls</code> to clear CMD display; <code>clear</code> is a Unix shell command.</td>
+</tr>
+<tr>
+  <td>PowerShell <code>Invalid class</code> <code>0x80041010</code></td>
+  <td>WMI class/repository problem, not proof of USB controller fault; use working <code>Get-Disk</code> or Device Manager.</td>
+</tr>
+<tr>
+  <td>Windows <code>chkdsk /f</code> refuses a read-only USB</td>
+  <td>It needs writes for repair; resolve device/OS lock or stop.</td>
+</tr>
+<tr>
+  <td>Linux <code>mount: read-only filesystem</code></td>
+  <td>Distinguish <code>findmnt ro</code> from <code>blockdev --getro 1</code>; inspect filesystem/kernel errors.</td>
+</tr>
+<tr>
+  <td>Linux <code>blockdev --setrw</code> fails or reverts</td>
+  <td>Kernel/device may still enforce read-only; test second host, controller diagnosis.</td>
+</tr>
+<tr>
+  <td>macOS Disk Utility Erase disabled/fails</td>
+  <td>Inspect <code>diskutil info</code>, filesystem support, hardware condition; do not loop erase.</td>
+</tr>
+<tr>
+  <td>exFAT works in Windows but not Linux</td>
+  <td>Check exFAT support / exfatprogs and mount diagnostics.</td>
+</tr>
+<tr>
+  <td>Mac sees NTFS USB but cannot write</td>
+  <td>Native macOS NTFS write support is limited; backup then choose cross-platform format, not MPTool.</td>
+</tr>
+<tr>
+  <td>USB missing or shows 0 bytes</td>
+  <td>Try another port/host, inspect Device Manager/lsusb/dmesg; controller or NAND may be badly damaged.</td>
+</tr>
+<tr>
+  <td>Flash controller tool shows no detected slots</td>
+  <td>Wrong tool/driver/controller mode/unsupported flash possible; <strong>do not Start</strong> or force random profiles.</td>
+</tr>
+<tr>
+  <td>Tool shows similar but wrong NAND ID</td>
+  <td>Stop; do not flash a guessed profile.</td>
+</tr>
+<tr>
+  <td>Vendor MPTool shows red FAIL</td>
+  <td>Save error code/log and stop; don't repeatedly retry without meaning of error.</td>
+</tr>
+<tr>
+  <td>MPTool runs and shows elapsed time</td>
+  <td>Check explicit PASS + post-reconnect write/readback; elapsed time is not proof.</td>
+</tr>
+<tr>
+  <td>USB works briefly then returns read-only</td>
+  <td>Strong replacement/retirement signal; copy data immediately.</td>
+</tr>
+<tr>
+  <td>Antivirus warns about firmware executable</td>
+  <td>Quarantine/stop and validate publisher, hash and provenance; don't disable protections.</td>
+</tr>
+<tr>
+  <td>Device number differs after replug</td>
+  <td>Expected; re-identify by model/size every time.</td>
+</tr>
+<tr>
+  <td>Format completes but copied files become corrupt</td>
+  <td>Test entire usable capacity; potential failing/counterfeit NAND; retire.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-to-include-when-requesting-help">What to include when requesting help</h2>
+<ul>
+<li>Operating system/version and whether PC is company/school-managed.</li>
+<li>USB brand, stated size, actual size, port/adapter info.</li>
+<li>Exact error text and <strong>where it occurs</strong>.</li>
+<li>Read-only flags/commands, and results on a second host.</li>
+<li>For advanced recovery: <strong>controller + Flash ID + firmware + tool version</strong>.</li>
+<li>Any MPTool explicit PASS/FAIL and error codes.</li>
+<li>Redact serial numbers, usernames, private filenames, paths and drive contents.</li>
+</ul>
+<h2 id="false-shortcuts-to-avoid">False shortcuts to avoid</h2>
+<ul>
+<li><code>diskpart clean</code> cannot force writes onto hardware-locked flash.</li>
+<li>A registry <code>WriteProtect=0</code> is irrelevant when Windows policies or the NAND controller enforce the restriction.</li>
+<li>Deleting/changing USB drivers at random is not a normal fix for persistent device-side protection.</li>
+<li>Firmware/MPTools are not generic &quot;USB formatting apps&quot;.</li>
+<li>Single small file tests cannot detect all faulty or fake-capacity flash.</li>
+</ul>
+</article><footer>Check disk identity before any repair. Only use advanced tools for the exact matching controller. <a href="../SECURITY.md">Security</a> · <a href="../docs/10-sources.html">Sources</a>.</footer></main></body></html>

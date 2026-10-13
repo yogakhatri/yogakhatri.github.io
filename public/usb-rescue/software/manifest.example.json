@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "entry_type": "historical_reference_not_download",
+  "tool_name": "IS918MPTool_GA_230908C",
+  "tool_version": "230908C",
+  "controller_family": "Innostor IS918M_GA",
+  "case_vid": "24A9",
+  "case_pid": "205A",
+  "case_flash_id": "EC5E98AF84CD",
+  "filename_if_authorized": "IS918MPTool_GA_230908C.7z",
+  "download_url": null,
+  "sha256": null,
+  "redistribution_allowed": false,
+  "license_verified": false,
+  "publisher_verified": false,
+  "malware_review_completed": false,
+  "historical_catalogue_md5_unverified": "18105293425b6ef36a0a8cef0bc4f24c",
+  "notes": "Do not redistribute until publisher/license/provenance and exact archive checksum are verified. Not suitable for other USB controllers."
+}

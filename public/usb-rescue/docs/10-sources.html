@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="theme-color" content="#0b1220"/><title>10 — References and evidence policy · USB Rescue</title><link rel="stylesheet" href="../assets/docs.css"/><link rel="stylesheet" href="../assets/portfolio.css"></head><body><nav class="portfolio-bar" aria-label="Portfolio navigation"><a href="/guides/usb-troubleshooting/">← Yogesh Khatri / USB guide</a><a href="/guides/">All guides ↗</a></nav><a class="skip" href="#content">Skip to content</a><header><nav><a class="brand" href="../index.html">◈ USB Rescue</a><span>FREE · OPEN SOURCE</span></nav></header><main id="content"><div class="breadcrumbs"><a href="../index.html">← Guided wizard</a> <a href="../README.html">All issues</a></div><article><h1 id="10-references-and-evidence-policy">10 — References and evidence policy</h1>
+<p>These sources support command syntax, tool feature names and UI guidance. Reference links are <strong>not blanket endorsements of downloads</strong> and may change.</p>
+<h2 id="official-os-command-and-repair-references">Official OS command and repair references</h2>
+<ul>
+<li>Microsoft: <a href="https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/attributes-disk">DiskPart attributes disk</a></li>
+<li>Microsoft: <a href="https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/attributes-volume">DiskPart attributes volume</a></li>
+<li>Microsoft: <a href="https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/diskpart">DiskPart main reference</a></li>
+<li>Microsoft: <a href="https://learn.microsoft.com/en-us/powershell/module/storage/set-disk">Set-Disk (<code>-IsReadOnly</code>)</a></li>
+<li>Microsoft: <a href="https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-removablestorage">Group Policy / removable disks deny-write policy</a></li>
+<li>Apple: <a href="https://support.apple.com/en-in/guide/disk-utility/dskutl1040/mac">Disk Utility repair / First Aid</a></li>
+<li>Apple: <a href="https://support.apple.com/en-ie/guide/disk-utility/dsku365552c7/mac">Erase / initialize external drive</a></li>
+<li>Linux: <a href="https://man7.org/linux/man-pages/man8/blockdev.8.html">util-linux <code>blockdev</code> manual</a></li>
+<li>Linux: <a href="https://man7.org/linux/man-pages/man8/lsblk.8.html">util-linux <code>lsblk</code> manual</a></li>
+<li>Linux: <a href="https://man7.org/linux/man-pages/man8/findmnt.8.html">util-linux <code>findmnt</code> manual</a></li>
+<li>Flash test: <a href="https://github.com/AltraMayor/f3">F3 official source</a></li>
+</ul>
+<h2 id="advanced-controller-references">Advanced controller references</h2>
+<ul>
+<li>Innostor IS918M / IS818 <a href="https://pliki.elektroda.pl/1085470%2Cinnostor_is918_mptool_200325b.html">MPTool user manual mirrored with older controller package</a>: explains MP Mode, low/high-level format, Normal Detection, Full Scan 1, and optimization settings. <strong>The linked older tool version is not a substitute for the exact recovered-case package.</strong></li>
+<li><a href="https://flashboot.ru/iflash/innostor/">FlashBoot Innostor iFlash database</a>: community lookup, verify independently.</li>
+<li><a href="https://flash.itho.cn/MPTool/Innostor/IS918/IS918MPTool_GA_230908C">IS918MPTool_GA_230908C historical package listing</a>: index/archive details; historically payment-gated.</li>
+</ul>
+<h2 id="firsthand-case-study-evidence">Firsthand case study evidence</h2>
+<p>The specific controller identity, Windows command errors, software names, settings, and eventual reported success in <a href="05-innostor-is918m-ga-case-study.html">case study</a> were taken from screenshots and the user's confirmations during the repair conversation. Claims are carefully split between:</p>
+<ul>
+<li><strong>Observed</strong>: direct UI/status or command output;</li>
+<li><strong>Reported</strong>: user's post-repair success;</li>
+<li><strong>Inferred / possible</strong>: likely underlying hardware mechanism, not independently verified by NAND microscopy or vendor diagnostics.</li>
+</ul>
+<p>The exact photo set is intentionally <strong>not republished</strong>, because the screenshots contain device serials, folder names and on-screen personal context. Contributors may add <strong>properly redacted, consented</strong> screenshots in future.</p>
+<h2 id="document-update-policy">Document update policy</h2>
+<p>Commands and legal/security claims should be rechecked when operating systems, USB drivers or controller tooling change. Verify against the relevant vendor documentation; do not replace a source with an SEO mirror merely because it has a prominent download button.</p>
+<h2 id="further-official-references-used-for-the-expanded-troubleshooting-guide">Further official references used for the expanded troubleshooting guide</h2>
+<ul>
+<li>Microsoft: <a href="https://support.microsoft.com/en-us/windows/experience/storage-filemanagement/disk-management-in-windows">Disk Management in Windows</a>: partitions, drive letters, format, warnings.</li>
+<li>Microsoft: <a href="https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/chkdsk"><code>chkdsk</code> parameters</a>: read-only checks versus repairs.</li>
+<li>Apple: <a href="https://support.apple.com/en-in/101830">If your Mac can't save files to an external drive</a>: format compatibility, permissions and Time Machine usage.</li>
+<li>Apple: <a href="https://support.apple.com/en-in/guide/disk-utility/dskutl1040/mac">Repair a storage device in Disk Utility</a>: First Aid's capabilities/limits.</li>
+<li>Apple: <a href="https://support.apple.com/en-in/guide/disk-utility/-dskutl14079/mac">Erase / reformat storage</a>: backup and correct physical-device selection.</li>
+<li>GNOME: <a href="https://help.gnome.org/gnome-help/disk-partitions.html">Manage volumes and partitions</a>: Linux GUI paths.</li>
+<li>F3 project: <a href="https://github.com/AltraMayor/f3">Official full-capacity flash verification</a>: <code>f3write</code> / <code>f3read</code>; <code>f3probe --destructive</code> erases data.</li>
+</ul>
+<p><strong>Scope note:</strong> These documents support OS commands, GUI navigation and validation methodology. They do not verify an exact current third-party MPTool download or grant binary redistribution rights.</p>
+</article><footer>Check disk identity before any repair. Only use advanced tools for the exact matching controller. <a href="../SECURITY.md">Security</a> · <a href="../docs/10-sources.html">Sources</a>.</footer></main></body></html>

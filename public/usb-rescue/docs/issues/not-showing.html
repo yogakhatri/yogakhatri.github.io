@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="theme-color" content="#0b1220"/><title>USB detected, but missing from File Explorer / Finder / Files · USB Rescue</title><link rel="stylesheet" href="../../assets/docs.css"/><link rel="stylesheet" href="../../assets/portfolio.css"></head><body><nav class="portfolio-bar" aria-label="Portfolio navigation"><a href="/guides/usb-troubleshooting/">← Yogesh Khatri / USB guide</a><a href="/guides/">All guides ↗</a></nav><a class="skip" href="#content">Skip to content</a><header><nav><a class="brand" href="../../index.html">◈ USB Rescue</a><span>FREE · OPEN SOURCE</span></nav></header><main id="content"><div class="breadcrumbs"><a href="../../index.html">← Guided wizard</a> <a href="../../README.html">All issues</a></div><article><h1 id="usb-detected-but-missing-from-file-explorer-finder-files">USB detected, but missing from File Explorer / Finder / Files</h1>
+<blockquote>
+<p><strong>Safety first:</strong> 🟢 Inspect before changing anything · 🟠 Filesystem repairs can modify metadata · 🔴 Format/partition resets erase files · ⚫ Factory tools can permanently damage a drive. If important files are unbacked, stop before any write/repair step.</p>
+</blockquote>
+<h2 id="what-this-symptom-means">What this symptom means</h2>
+<p>The computer sees the physical disk, but no accessible file volume appears. Often a missing drive letter, an unmounted volume, a corrupted partition or unsupported file system.</p>
+<h2 id="quick-checks-no-formatting">⚡ Quick checks — no formatting</h2>
+<ol>
+<li>Compare reported <strong>physical size</strong> with the USB label.</li>
+<li>Check if a healthy partition exists but has no drive letter/mount.</li>
+<li>If it is <strong>RAW</strong> or <strong>Unallocated</strong> and data matters, do not initialize/format.</li>
+</ol>
+<h2 id="windows">🪟 Windows</h2>
+<p>Press <code>Win+R</code> → <code>diskmgmt.msc</code> → locate the USB by size/model. If healthy but lacks a letter, use <strong>Change Drive Letter and Paths → Add</strong>. If Offline, inspect why before changing. <strong>No Media</strong> and RAW have different procedures.</p>
+<h2 id="macos">🍎 macOS</h2>
+<p>Disk Utility → <strong>View → Show All Devices</strong>. Select the existing volume (not top-level disk) → <strong>Mount</strong>. If unsupported filesystem, try the originating computer instead of erasing.</p>
+<h2 id="linux">🐧 Linux</h2>
+<p>GNOME Disks → select correct USB → mount existing volume; CLI: <code>lsblk -f</code> and <code>findmnt</code>. If no partition is listed, preserve data before repartitioning.</p>
+<h2 id="if-not-fixed-what-next">If not fixed, what next?</h2>
+<p>If there is a valid, backed-up but unwanted partition layout, the <a href="../01-windows.html">OS format guide</a> covers reset. If no capacity or device vanishes, <a href="zero-capacity.html">0 B / No Media</a>.</p>
+<h2 id="do-not-do-this">Do <strong>not</strong> do this</h2>
+<p>Assigning a letter is usually non-destructive; creating a New Simple Volume on <strong>Unallocated</strong> space is not a data-recovery step.</p>
+<hr />
+<p><strong>Related:</strong> <a href="../../README.html#find-your-exact-symptom">⬅ All symptoms</a> · <a href="../../index.html">Interactive step-by-step guide</a> · <a href="../00-before-you-start.html">Before you start</a> · <a href="../08-validation.html">Validate your USB</a></p>
+</article><footer>Check disk identity before any repair. Only use advanced tools for the exact matching controller. <a href="../../SECURITY.md">Security</a> · <a href="../../docs/10-sources.html">Sources</a>.</footer></main></body></html>

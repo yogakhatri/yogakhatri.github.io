@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="theme-color" content="#0b1220"/><title>11 — Publish this repository on GitHub · USB Rescue</title><link rel="stylesheet" href="../assets/docs.css"/><link rel="stylesheet" href="../assets/portfolio.css"></head><body><nav class="portfolio-bar" aria-label="Portfolio navigation"><a href="/guides/usb-troubleshooting/">← Yogesh Khatri / USB guide</a><a href="/guides/">All guides ↗</a></nav><a class="skip" href="#content">Skip to content</a><header><nav><a class="brand" href="../index.html">◈ USB Rescue</a><span>FREE · OPEN SOURCE</span></nav></header><main id="content"><div class="breadcrumbs"><a href="../index.html">← Guided wizard</a> <a href="../README.html">All issues</a></div><article><h1 id="11-publish-this-repository-on-github">11 — Publish this repository on GitHub</h1>
+<h2 id="checklist-before-public-release">Checklist before public release</h2>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Pick a repository name such as <code>usb-write-protection-recovery</code>.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Replace generic copyright line in <code>LICENSE</code> with the correct author/contributors (optional; preserve existing contributors' rights if applicable).</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Read each potentially destructive command; verify warning boxes and placeholders.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Verify external links; do not promise a currently free or safe download unless checked.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/><strong>Do not add third-party tool executables without written redistribution permission.</strong></li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Check files for personal names, serials, screenshots and private documents.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Check <code>.gitignore</code>; do not override it to include <code>.exe</code>/<code>.bin</code> simply for convenience.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Perform the validation commands below on your local machine.</li>
+</ul>
+<h2 id="publish-using-git">Publish using git</h2>
+<p>Install Git first. In your terminal from the <strong>extracted repository folder</strong>:</p>
+<pre tabindex="0" aria-label="Command example"><code class="language-bash">git init
+git add .
+git status
+git commit -m &quot;Add cross-platform USB write-protection recovery guide&quot;
+git branch -M main
+</code></pre>
+<p>On GitHub, create a new <strong>empty public</strong> repository named <code>usb-write-protection-recovery</code> (do not add a second README/license during creation). Then follow GitHub's displayed remote URL using <strong>your actual account and repository</strong>:</p>
+<pre tabindex="0" aria-label="Command example"><code class="language-bash">git remote add origin https://github.com/YOUR-USERNAME/usb-write-protection-recovery.git
+git push -u origin main
+</code></pre>
+<p>Alternatively, GitHub's <strong>Add file → Upload files</strong> interface accepts the extracted content; preserve all directories and hidden files (<code>.github</code>, <code>.gitignore</code>, <code>.gitattributes</code>).</p>
+<h2 id="add-screenshots-carefully">Add screenshots carefully</h2>
+<p>Screenshots with USB serial numbers, file names, operating-system usernames or private documents should be <strong>redacted</strong>. Add only images you own/have permission to publish, and cite them from documentation using relative paths. The original support-session screenshots were deliberately not bundled.</p>
+<h2 id="add-third-party-software-responsibly">Add third-party software responsibly</h2>
+<p>If you obtain explicit redistribution rights later, publish a <strong>versioned GitHub Release</strong> with:</p>
+<ul>
+<li>Exact controller/NAND/firmware compatibility and source/provenance;</li>
+<li>Software vendor and license/redistribution permission;</li>
+<li>SHA-256 from a trusted build;</li>
+<li>Malware/security inspection statement (not a &quot;guaranteed safe&quot; claim);</li>
+<li>Warning that the archive is not appropriate for other USB controllers.</li>
+</ul>
+<p>Otherwise <strong>link only</strong> to a legitimate vendor distribution or provide identifying metadata and ask users to obtain the file themselves. A malicious utility in a repository named &quot;open source&quot; is still malicious; licensing the guide doesn't license the utility.</p>
+<h2 id="test-before-publishing">Test before publishing</h2>
+<p>Linux/macOS, from repository root:</p>
+<pre tabindex="0" aria-label="Command example"><code class="language-bash">bash -n scripts/linux/usb-report.sh
+bash -n scripts/macos/usb-report.sh
+python3 -m json.tool software/manifest.example.json &gt;/dev/null
+</code></pre>
+<p>On Windows, open <code>scripts/windows/usb-report.ps1</code> in an editor and inspect it; optionally run it in an authorized PowerShell environment. Do not use any script from an untrusted fork without review.</p>
+<p>For improvements or corrections, see <a href="../CONTRIBUTING.html">CONTRIBUTING.md</a>.</p>
+<h2 id="publish-the-interactive-mobile-friendly-guide-github-pages">Publish the interactive, mobile-friendly guide (GitHub Pages)</h2>
+<p>The repository now also contains <strong><code>index.html</code></strong>, <strong><code>assets/styles.css</code></strong>, and <strong><code>assets/wizard.js</code></strong>. The site does not require a server, framework, API key, analytics account or paid service. All steps run inside the reader's browser; the page cannot execute OS commands or flash a USB.</p>
+<ol>
+<li>Push all repository files to the default <code>main</code> branch (including <code>index.html</code>, <code>assets/</code>, <code>docs/</code>, and pre-rendered <code>.html</code> guide pages).</li>
+<li>On GitHub open <strong>Settings → Pages</strong>.</li>
+<li>Under <strong>Build and deployment</strong>, choose <strong>Deploy from a branch</strong>.</li>
+<li>Branch: <strong>main</strong>; Folder: <strong>/(root)</strong>; click <strong>Save</strong>.</li>
+<li>After GitHub publishes the site, your URL is normally <code>https://YOUR-USERNAME.github.io/YOUR-REPO/</code>. GitHub Pages may take a few minutes to become accessible.</li>
+<li>Open the deployed URL in a <strong>mobile browser</strong>. Test both language options and several diagnoses. Check that <strong>each full-guide link</strong> opens its corresponding HTML guide, and that Back / Still broken / Fixed work.</li>
+<li>Add the public GitHub Pages URL to your repository <strong>About → Website</strong> field. Put a short introduction and <code>https://...</code> link at the top of your README when you know the final URL.</li>
+</ol>
+<p><strong>Note:</strong> Pages serves static files. The <code>.html</code> copies of guides are generated from Markdown for easier browser reading; contributors should edit <strong>the Markdown source</strong> and regenerate the HTML copies when needed (see <code>tests/build_pages.py</code>). The <code>.nojekyll</code> file prevents Jekyll from applying unwanted transformations.</p>
+<h2 id="why-we-do-not-ship-a-universal-one-click-exe">Why we do not ship a universal one-click EXE</h2>
+<p>Many failures require different paths: a missing letter, a RAW file system, fake NAND size, an encrypted drive, or failing USB controller cannot safely share one destructive action. The guided website is intentionally a <strong>decision assistant</strong>, not a device-programming application.</p>
+</article><footer>Check disk identity before any repair. Only use advanced tools for the exact matching controller. <a href="../SECURITY.md">Security</a> · <a href="../docs/10-sources.html">Sources</a>.</footer></main></body></html>

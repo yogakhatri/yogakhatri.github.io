@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="theme-color" content="#0b1220"/><title>00 — Before you start · USB Rescue</title><link rel="stylesheet" href="../assets/docs.css"/><link rel="stylesheet" href="../assets/portfolio.css"></head><body><nav class="portfolio-bar" aria-label="Portfolio navigation"><a href="/guides/usb-troubleshooting/">← Yogesh Khatri / USB guide</a><a href="/guides/">All guides ↗</a></nav><a class="skip" href="#content">Skip to content</a><header><nav><a class="brand" href="../index.html">◈ USB Rescue</a><span>FREE · OPEN SOURCE</span></nav></header><main id="content"><div class="breadcrumbs"><a href="../index.html">← Guided wizard</a> <a href="../README.html">All issues</a></div><article><h1 id="00-before-you-start">00 — Before you start</h1>
+<p><strong>Use this page on all operating systems.</strong> The single biggest risk is accidentally selecting a system disk or erasing the only copy of important files.</p>
+<h2 id="preparation-checklist">Preparation checklist</h2>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Copy every readable file from the USB drive to another physical device/cloud destination.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Open some of the copied files to verify the backup is usable.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Stop if data is unique, irreplaceable, or may need forensic recovery; get professional help.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Identify the correct <strong>physical device</strong>, not just a drive letter or folder.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Unplug all unrelated external drives to reduce misidentification risk.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Inspect the USB stick, SD adapter, card reader or enclosure for a <strong>physical lock switch</strong>.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Try another USB port <strong>without a hub</strong>, and another computer if available.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>For SD cards, try a different reader/adapter; their lock tab is often reader-enforced.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>On corporate/school-managed PCs, ask the administrator about removable-storage policies.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Do not disable antivirus for an untrusted USB firmware tool.</li>
+</ul>
+<h2 id="identify-the-device-safely">Identify the device safely</h2>
+<p>| System | Read-only identification command |
+|---|---|
+| Windows PowerShell | <code>Get-Disk | Format-Table Number,FriendlyName,BusType,Size,IsReadOnly</code> |
+| Windows DiskPart | <code>list disk</code> then <code>select disk N</code> then <code>detail disk</code> |
+| macOS | <code>diskutil list external physical</code> then <code>diskutil info /dev/diskN</code> |
+| Linux | <code>lsblk -e7 -o NAME,SIZE,MODEL,TRAN,RM,RO,FSTYPE,MOUNTPOINTS</code> |</p>
+<p><strong>Disk numbers and Linux device names are not persistent.</strong> A pen drive which was <code>Disk 1</code> or <code>/dev/sdb</code> yesterday may have a different identity today. Compare size, model, transport (USB), and disconnection/reconnection events.</p>
+<h2 id="three-different-reasons-a-usb-looks-read-only">Three different reasons a USB looks read-only</h2>
+<ol>
+<li><strong>Filesystem / mount:</strong> A volume was mounted <code>ro</code>, a damaged filesystem forced read-only, or permissions prevent writing to a particular folder. A Linux or macOS read-only mount is not equivalent to a flash controller lock.</li>
+<li><strong>OS / policy / attribute:</strong> Windows read-only disk or volume flag, removable-storage policy, security software, BitLocker-related restrictions, or permissions.</li>
+<li><strong>Device / hardware:</strong> SD adapter lock, malfunctioning USB bridge, flash memory errors, controller firmware put the NAND into read-only protection, or failing hardware.</li>
+</ol>
+<p>A message saying &quot;write protected&quot; <strong>does not uniquely distinguish these causes</strong>.</p>
+<h2 id="test-the-right-thing">Test the right thing</h2>
+<p>If the volume is visible and no irreplaceable data remains there, create a tiny, ordinary text file in the root of the USB (not a system-protected folder). Delete it again. If creation fails, record the <strong>exact error</strong>. Do <strong>not</strong> overwrite raw disk sectors for a first test.</p>
+<h2 id="do-not-do-these-things">Do not do these things</h2>
+<ul>
+<li>Never hardcode <code>Disk 1</code> or <code>/dev/sdb</code> into an automated destructive script.</li>
+<li>Don't execute <code>clean</code>, <code>dd</code>, <code>diskutil eraseDisk</code>, <code>wipefs</code>, <code>mkfs</code>, or MPTool until the backup and disk identity are confirmed.</li>
+<li>Don't use <code>clean all</code> / full-device zeroing to try to force a controller out of a hardware lock; it won't bypass it and causes needless wear when writable.</li>
+<li>Don't use random &quot;write-protection remover&quot; executables, disabling your security software to make them run.</li>
+<li>Don't confuse <strong>Windows CMD</strong>, <strong>PowerShell</strong>, <strong>DiskPart</strong>, <strong>macOS Terminal</strong> and a <strong>Linux shell</strong>. Their commands differ.</li>
+</ul>
+<h2 id="when-to-stop-and-replace-the-stick">When to stop and replace the stick</h2>
+<p>If it remains read-only on two computers, the manufacturer has no supported recovery, exact NAND/controller compatibility cannot be established, or factory recovery fails, replacement is typically safer. If an MPTool does succeed, treat the stick as <strong>untrusted for important files</strong> until extensive validation, and ideally retire it from critical use.</p>
+<p>Next: <a href="01-windows.html">Windows</a> · <a href="02-macos.html">macOS</a> · <a href="03-linux.html">Linux</a></p>
+</article><footer>Check disk identity before any repair. Only use advanced tools for the exact matching controller. <a href="../SECURITY.md">Security</a> · <a href="../docs/10-sources.html">Sources</a>.</footer></main></body></html>

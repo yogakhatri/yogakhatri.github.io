@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="theme-color" content="#0b1220"/><title>Fix a write-protected USB — full repair guide · USB Rescue</title><link rel="stylesheet" href="../../assets/docs.css"/><link rel="stylesheet" href="../../assets/portfolio.css"></head><body><nav class="portfolio-bar" aria-label="Portfolio navigation"><a href="/guides/usb-troubleshooting/">← Yogesh Khatri / USB guide</a><a href="/guides/">All guides ↗</a></nav><a class="skip" href="#content">Skip to content</a><header><nav><a class="brand" href="../../index.html">◈ USB Rescue</a><span>FREE · OPEN SOURCE</span></nav></header><main id="content"><div class="breadcrumbs"><a href="../../index.html">← Guided wizard</a> <a href="../../README.html">All issues</a></div><article><h1 id="fix-a-write-protected-usb-full-repair-guide">Fix a write-protected USB — full repair guide</h1>
+<blockquote>
+<p><strong>MAIN REPAIR GUIDE · /usb-rescue/write-protection.html</strong> · <a href="../../write-protection.html">▶ Open the interactive Write Protection Fix wizard</a> · <a href="../write-protection-hindi.html">🇮🇳 हिन्दी स्टेप-बाय-स्टेप</a></p>
+<p>This is the primary reason this project exists. All 22 symptom guides remain available, but this route covers the <strong>owner-reported repair journey</strong>, with checks first and controller firmware recovery as a <strong>last resort</strong>.</p>
+</blockquote>
+<p><strong>“The disk is write protected”</strong> means the operating system cannot write to the device. Deleting files, formatting, CHKDSK repairs, or Disk Management options can be disabled. It can be caused by an SD adapter lock, filesystem limitations (e.g. Mac + NTFS), Windows/enterprise policy, attributes, file permissions, hardware failure, or the USB controller enforcing read-only mode. <strong>None of the symptoms by itself proves a particular cause.</strong></p>
+<h2 id="quick-path-2-to-5-minutes">⚡ Quick path — 2 to 5 minutes</h2>
+<ol>
+<li><strong>Protect data.</strong> Back up readable files; <strong>don't format</strong> before backups. If the USB overheats, disconnects repeatedly, or contains the only copy of important files, <strong>stop writes</strong>.</li>
+<li><strong>Check physical lock.</strong> SD/microSD adapters may have a LOCK switch. Most ordinary USB flash drives do not. Reinsert the device into a direct USB port, not a suspect hub.</li>
+<li><strong>Try a second computer.</strong> If only one PC blocks writing, inspect OS permissions and policy. If several hosts reject writes, suspect hardware/controller, but verify first.</li>
+<li><strong>Windows GUI:</strong> <code>Win + R</code> → <code>diskmgmt.msc</code> → identify USB by <strong>size</strong>. Record whether volume is Healthy, RAW, Unallocated or No Media. Observe grayed-out Format / Delete options. <strong>Don't assume Disk 1; don't click Format yet.</strong></li>
+<li><strong>Windows Admin CMD:</strong> run the diagnostic below. If <code>Read-only: Yes</code>, try <code>attributes disk clear readonly</code> and recheck; if <code>Current Read-only State: Yes</code> and <code>Read-only: No</code>, this basic flag is not the blockage.</li>
+<li><strong>Still locked?</strong> Continue through <a href="#stage-b-windows-flags-permissions-and-policy">Step 2: advanced OS fixes</a>. Only <strong>after backup, cross-host tests and controller identification</strong>, consider <a href="#stage-d-manufacturer-controller-tool-last-resort">manufacturer controller recovery</a>.</li>
+</ol>
+<h2 id="stage-a-detect-safely-and-understand-the-error">Stage A — Detect safely and understand the error</h2>
+<p><strong>A1. Confirm volume vs hardware disk.</strong> On Windows, This PC → USB drive letter (<code>G:</code> was used in the real case). In Disk Management, confirm physical disk size and which partition contains that volume. Other OSes have their own steps below.</p>
+<p><strong>A2. Check if the error is truly disk write protection.</strong> Attempt a harmless small folder <strong>only if data is backed up and a write test is safe</strong>. If the error is <strong>Access Denied</strong> on a particular folder but other folders are writable, investigate NTFS access controls rather than reflashing the USB. If Windows blocks <strong>every external USB</strong> but they work elsewhere, check group policy / endpoint controls.</p>
+<p><strong>A3. If the drive is RAW, No Media, 0 bytes, disconnecting or making unusual noises</strong>, follow the dedicated <a href="raw-unformatted.html">RAW</a>, <a href="zero-capacity.html">0 bytes</a>, <a href="disconnecting.html">disconnecting</a> or <a href="hardware-damage.html">physical damage</a> flow rather than assuming controller flash will fix it.</p>
+<h2 id="stage-b-windows-flags-permissions-and-policy">Stage B — Windows flags, permissions and policy</h2>
+<h3 id="b1-diskpart-disk-attributes-read-only-inspection">B1. DiskPart disk attributes (read-only inspection)</h3>
+<p>In <strong>CMD or Windows Terminal as Administrator</strong>, type <em>one line at a time</em>:</p>
+<pre tabindex="0" aria-label="Command example"><code class="language-cmd">diskpart
+list disk
+select disk N
+detail disk
+attributes disk
+</code></pre>
+<p><code>N</code> is the verified <strong>current disk number for your USB</strong>. Compare size, type and volumes via <code>detail disk</code>. It can change whenever you reconnect. <strong>Never copy <code>select disk 1</code> from someone else’s screenshot.</strong></p>
+<table tabindex="0" aria-label="Scrollable reference table">
+<thead>
+<tr>
+  <th>Current Read-only State</th>
+  <th>Read-only</th>
+  <th>Meaning / next check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>No</code></td>
+  <td><code>No</code></td>
+  <td>Disk flag not responsible; check permissions, policy, filesystem.</td>
+</tr>
+<tr>
+  <td><code>Yes</code></td>
+  <td><code>Yes</code></td>
+  <td>Basic disk read-only flag may be involved; clear it and retest.</td>
+</tr>
+<tr>
+  <td><code>Yes</code></td>
+  <td><code>No</code></td>
+  <td>Attribute flag is clear but storage stack still reports read-only; test other host / device controller. <strong>Not definitive proof of NAND failure.</strong></td>
+</tr>
+<tr>
+  <td><code>No</code></td>
+  <td><code>Yes</code></td>
+  <td>Recheck current selection/output; flags are inconsistent in this moment.</td>
+</tr>
+</tbody>
+</table>
+<p><img src="../../assets/real-case/01-windows-readonly.webp" alt="Real DiskPart result from this recovery: Current Read-only State Yes, Read-only No" /></p>
+<h3 id="b2-clear-windows-disk-flag-non-destructive-setting">B2. Clear Windows disk flag (non-destructive setting)</h3>
+<p>Only <strong>after confirming the target disk</strong> in B1:</p>
+<pre tabindex="0" aria-label="Command example"><code class="language-cmd">attributes disk clear readonly
+attributes disk
+exit
+</code></pre>
+<p>Reconnect the USB, then recheck. This cannot reverse controller-enforced write protection.</p>
+<h3 id="b3-clear-volume-flag-when-relevant">B3. Clear volume flag (when relevant)</h3>
+<p>Back in DiskPart:</p>
+<pre tabindex="0" aria-label="Command example"><code class="language-cmd">diskpart
+list volume
+select volume V
+attributes volume
+attributes volume clear readonly
+attributes volume
+exit
+</code></pre>
+<p>Choose <code>V</code> from the <strong>USB’s numeric volume entry</strong>, cross-checking its letter, label, filesystem and size. A disk attribute and a volume attribute are <strong>different</strong>. If neither is set, stop repeating the commands.</p>
+<h3 id="b4-powershell-do-not-paste-its-commands-inside-diskpart">B4. PowerShell — do not paste its commands inside <code>DISKPART&gt;</code></h3>
+<p>Open <strong>PowerShell as Administrator</strong>, or type <code>powershell</code> in Admin CMD first:</p>
+<pre tabindex="0" aria-label="Command example"><code class="language-powershell">Get-Disk | Format-Table Number,FriendlyName,BusType,Size,IsReadOnly,IsOffline
+Get-Disk -Number N | Format-List Number,FriendlyName,BusType,Size,IsReadOnly
+Set-Disk -Number N -IsReadOnly $false
+Get-Disk -Number N | Format-List Number,FriendlyName,Size,IsReadOnly
+</code></pre>
+<p><strong>Substitute <code>N</code> with a freshly verified USB disk number.</strong> If still read-only, stop repeating. In the real case <code>Get-CimInstance Win32_DiskDrive</code> and <code>Get-PnpDevice</code> returned <code>Invalid class (0x80041010)</code> — a Windows WMI problem, <strong>not proof the USB failed</strong>; working <code>Get-Disk</code> and graphical Device Manager supplied the necessary information instead.</p>
+<h3 id="b5-group-policy-bitlocker-and-system-restrictions">B5. Group Policy, BitLocker, and system restrictions</h3>
+<p><strong>Especially when the USB works on another PC:</strong> Open <code>gpedit.msc</code> (on supported Windows editions) → <strong>Computer Configuration → Administrative Templates → System → Removable Storage Access</strong>; inspect <strong>Removable Disks: Deny write access</strong> and <strong>All Removable Storage classes: Deny all access</strong>. Also inspect <strong>User Configuration</strong>. On work/school PCs, ask the administrator; do <strong>not bypass intentionally enforced security policies</strong>. Also review <strong>BitLocker → Removable Data Drives</strong>, enterprise endpoint software, and USB security products. Policies can disallow writing to unencrypted removable disks. <a href="../10-sources.html">Microsoft policy references</a>.</p>
+<h3 id="b6-registry-writeprotect-conditional-not-a-universal-fix">B6. Registry <code>WriteProtect</code> — conditional, not a universal fix</h3>
+<p>Open Registry Editor (<code>regedit</code>) and inspect the key <strong>only on an unmanaged PC you control</strong>:</p>
+<pre tabindex="0" aria-label="Command example"><code class="language-text">HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\StorageDevicePolicies
+</code></pre>
+<p>If the <code>WriteProtect</code> DWORD <strong>already exists</strong> and equals <code>1</code>, back up the key, change to <code>0</code>, restart and retest. If the key is <strong>absent</strong>, do <strong>not create it just because a video tells you to</strong>. Registry edits cannot repair failed NAND or bypass enforced enterprise policy.</p>
+<h3 id="b7-filesystem-access-permissions-and-windows-error-checking">B7. Filesystem, access permissions and Windows Error Checking</h3>
+<ul>
+<li>Mac opens NTFS files but will not write by default? See the <a href="#stage-c-macos-and-linux">macOS branch</a>. That is not proof of a dying pendrive.</li>
+<li>Only a particular folder gives <strong>Access denied</strong>? Check ownership and NTFS Security permissions. Do <strong>not</strong> take ownership of encrypted/managed media without authorization.</li>
+<li><strong>Error Checking / CHKDSK cannot repair a drive that refuses all writes.</strong> <code>chkdsk G:</code> is a check; <code>chkdsk G: /f</code> <strong>changes filesystem metadata</strong>. Replace <code>G:</code> with the actual USB drive letter and run writes only after backups and confirming hardware is writable.</li>
+<li>Formatting is <strong>not a write-protection remover</strong>. Use it only after backups <strong>if the drive has become writable</strong> or to address a supported filesystem problem. On a writable flash drive, try Explorer → right-click → Format → exFAT. To reset a damaged partition layout only on a correctly identified writable target:</li>
+</ul>
+<pre tabindex="0" aria-label="Command example"><code class="language-cmd">diskpart
+list disk
+select disk N
+detail disk
+</code></pre>
+<p><strong>STOP — verify USB model, capacity and volume again.</strong> If truly safe to erase:</p>
+<pre tabindex="0" aria-label="Command example"><code class="language-cmd">clean
+create partition primary
+format fs=exfat quick
+assign
+exit
+</code></pre>
+<p><strong><code>clean</code> deletes partition structures.</strong> Never run against internal/system disk or a USB with unique unbacked data. If <code>clean</code> reports media write protected, retrying it cannot solve the controller lock.</p>
+<h2 id="stage-c-macos-and-linux">Stage C — macOS and Linux</h2>
+<h3 id="macos-read-only-checks-first">macOS (read-only checks first)</h3>
+<ol>
+<li><strong>Disk Utility → View → Show All Devices</strong>. Select the <strong>physical USB</strong>; inspect file system and write permissions.</li>
+<li><strong>NTFS is read-only by default on macOS</strong>: if Windows writes correctly, copy files elsewhere and choose a supported cross-platform filesystem (exFAT) only when you accept erasure; do not attempt controller flashing.</li>
+<li>Terminal diagnostic:</li>
+</ol>
+<pre tabindex="0" aria-label="Command example"><code class="language-bash">diskutil list external physical
+diskutil info /dev/diskN
+</code></pre>
+<p>Replace <code>diskN</code> with the verified <em>external physical</em> disk. Check <code>Read-Only Media</code>, <code>Read-Only Volume</code>, <code>File System Personality</code> and mount details. <code>diskutil verifyVolume /dev/diskNs1</code> may inspect compatible filesystem errors; avoid repairs/erases without backups.
+4. If the media itself reports read-only and also fails on a second computer, return to <a href="#stage-d-manufacturer-controller-tool-last-resort">controller identification</a>. Vendor Innostor MPTools generally run on Windows, <strong>not on macOS</strong>.</p>
+<h3 id="linux-distinguish-mounted-read-only-from-hardware-read-only">Linux (distinguish mounted read-only from hardware read-only)</h3>
+<pre tabindex="0" aria-label="Command example"><code class="language-bash">lsblk -e7 -o NAME,SIZE,MODEL,TRAN,FSTYPE,RO,MOUNTPOINTS
+findmnt -o SOURCE,TARGET,FSTYPE,OPTIONS
+sudo blockdev --getro /dev/sdX
+sudo dmesg --ctime | tail -n 60
+</code></pre>
+<p>Replace <code>/dev/sdX</code> with the <strong>verified USB whole disk</strong>, never an internal disk. <code>findmnt</code> options containing <code>ro</code> mean the <strong>filesystem mount</strong> is read-only; <code>blockdev --getro</code> checks block-device state. The kernel may switch to read-only because of I/O errors: <strong>never force a bad drive read-write</strong>. NTFS permissions / unsupported filesystem drivers can cause a mount-level block too. If the block layer reports protection across hosts, follow hardware/controller diagnosis. Do not run <code>mkfs</code> or <code>dd</code> as a write-protection shortcut.</p>
+<h2 id="stage-d-manufacturer-controller-tool-last-resort">Stage D — Manufacturer controller tool (LAST RESORT)</h2>
+<blockquote>
+<p>⚫ <strong>DESTRUCTIVE FACTORY OPERATION.</strong> Back up all readable data, identify <strong>controller model AND NAND Flash ID</strong>, and confirm independently matching tool/firmware. A wrong vendor MPTool can permanently brick a drive. A previous lock often signals aging NAND; even a “fixed” drive is <strong>not trustworthy for sole-copy important data</strong>.</p>
+</blockquote>
+<h3 id="d1-determine-physical-usb-controller">D1. Determine physical USB controller</h3>
+<p><strong>Windows Device Manager</strong> → <strong>Disk drives</strong> → USB device → <strong>Properties → Details → Parent</strong>. Look for <code>USB\VID_XXXX&amp;PID_YYYY\...</code>. If you only see <code>USBSTOR\Disk...</code> under Hardware IDs, that may be the <strong>disk interface</strong>, not the parent USB hardware ID. Choose Parent or use <strong>View → Devices by connection</strong> to inspect the USB Mass Storage Device’s Hardware IDs.</p>
+<p><img src="../../assets/real-case/02-device-parent.webp" alt="Actual USB Parent value used in this repair (VID 24A9 PID 205A)" /></p>
+<p>For exact controller and NAND, optionally run <strong>ChipGenius</strong> from a reputable source, after checking security provenance. ChipGenius is a <strong>third-party binary</strong>, not an OS-native utility.</p>
+<p><img src="../../assets/real-case/03-chipgenius.webp" alt="ChipGenius identifying Innostor IS918M_GA and Samsung Flash ID; serial number hidden" /></p>
+<h3 id="d2-real-world-exact-match-example-not-for-other-pendrives">D2. Real-world exact-match example — not for other pendrives</h3>
+<table tabindex="0" aria-label="Scrollable reference table">
+<thead>
+<tr>
+  <th>Field</th>
+  <th>User’s successful 128 GB repair</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>USB VID/PID</td>
+  <td><code>24A9 / 205A</code></td>
+</tr>
+<tr>
+  <td>Controller</td>
+  <td><strong>Innostor IS918M_GA</strong></td>
+</tr>
+<tr>
+  <td>Firmware string</td>
+  <td><code>13008SO3K_4G6003</code> (observed)</td>
+</tr>
+<tr>
+  <td>Flash ID</td>
+  <td><strong><code>EC5E98AF84CD</code></strong> (Samsung TLC)</td>
+</tr>
+<tr>
+  <td>Correct utility</td>
+  <td><strong><code>IS918MPTool_GA_230908C</code></strong></td>
+</tr>
+<tr>
+  <td>Executable</td>
+  <td><code>IS918MPTool.exe</code></td>
+</tr>
+<tr>
+  <td>Other program tested</td>
+  <td><strong>APTools 2018-11-12 — WRONG</strong>, slots empty, do not use</td>
+</tr>
+</tbody>
+</table>
+<p><strong><a href="../../software/README.html">📥 Software download sources and verification</a></strong> · <a href="https://www.usbdev.ru/?wpfb_dl=10274">Direct community USBDev download endpoint (NOT verified live)</a> · <a href="https://flashboot.ru/iflash/innostor/">FlashBoot controller/tool matching database</a>.</p>
+<p><strong>Important:</strong> a matching VID/PID alone is insufficient; same controller family and NAND information must agree. The downloaded binary is <strong>not bundled</strong> because redistribution permission is unverified. Avoid paywall traps, redirect chains and unknown executables. <a href="../../software/README.html">Software guidance</a>.</p>
+<p><strong>Hardware-profile discrepancy to double-check:</strong> ChipGenius displayed raw flash ID <code>EC5E98AF84CD</code>, while the MPTool setting screenshot displayed a chip profile ending <code>EC1E98AF84CD</code>. They are <strong>not textually identical</strong>. The recovered example does not prove those labels are interchangeable on other devices. Do <strong>not</strong> manually force the pictured profile when your NAND differs; confirm the mapping with the correct vendor documentation or a knowledgeable technician.</p>
+<h3 id="d3-what-actually-fixed-the-drive-with-screenshots">D3. What actually fixed the drive (with screenshots)</h3>
+<ol>
+<li>Extract independently verified <code>IS918MPTool_GA_230908C</code> archive. Expected: <code>IS918MPTool.exe</code>, <code>IS918MPTrigger.exe</code>, <code>Configuration/</code>, <code>DGBin/</code>, <code>FormatAgent.exe</code>.</li>
+<li>Disconnect <strong>other external storage</strong>. Open <code>IS918MPTool.exe</code> as Administrator; select <strong>Semi-Finished Product</strong> (if prompted). <code>确定</code> means OK. <strong>Not</strong> <code>Test Stand</code>.</li>
+<li>Confirm the pendrive appears in <strong>one slot</strong> and controller/NAND/capacity is plausible. <strong>No populated slot? STOP.</strong></li>
+</ol>
+<p><img src="../../assets/real-case/04-inno-detected.webp" alt="Correct IS918MPTool application detecting the compatible USB" /></p>
+<ol start="4">
+<li><code>MP Mode</code>; keep <strong>Auto MP unchecked</strong>. Preserve a screenshot of default values. <strong>Do not change VID/PID, ECC, Manual Flash, capacity, Flash profile, firmware paths</strong>, or force modes without controller documentation.</li>
+<li>The first <strong>High Level Format</strong> run showed time and bad blocks, but <strong>did not independently unlock</strong> the drive. Time/counters alone are <strong>not proof of PASS</strong>.</li>
+</ol>
+<p><img src="../../assets/real-case/06-first-run.webp" alt="First high-level run, not independent proof of success" /></p>
+<ol start="6">
+<li>For <strong>this exact controller/NAND case</strong>, in <strong>Setting → Flash Setting</strong>, the reported-success configuration was:</li>
+</ol>
+<table tabindex="0" aria-label="Scrollable reference table">
+<thead>
+<tr>
+  <th>Option</th>
+  <th>Selection</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>Optimize</strong></td>
+  <td><code>Speed Optimize</code></td>
+</tr>
+<tr>
+  <td><strong>Scan Mode</strong></td>
+  <td><code>Low Level Format</code></td>
+</tr>
+<tr>
+  <td><strong>LLF Check</strong></td>
+  <td><code>Normal Detection</code> (if available)</td>
+</tr>
+<tr>
+  <td><strong>Scan Level</strong></td>
+  <td><code>Full Scan 1</code></td>
+</tr>
+<tr>
+  <td><strong>ECC</strong></td>
+  <td><code>Default</code></td>
+</tr>
+<tr>
+  <td><strong>SLC Mode</strong></td>
+  <td><strong>unchecked</strong></td>
+</tr>
+<tr>
+  <td><strong>Quick Sort</strong></td>
+  <td><strong>unchecked</strong></td>
+</tr>
+<tr>
+  <td><strong>Only Detect OBB</strong></td>
+  <td><strong>unchecked</strong></td>
+</tr>
+<tr>
+  <td><strong>Manual Flash</strong></td>
+  <td><strong>unchecked</strong></td>
+</tr>
+</tbody>
+</table>
+<p><img src="../../assets/real-case/05-low-level-settings.webp" alt="Real MPTool settings screenshot showing Speed Optimize; later scan-level selection was reported in conversation, not shown here" /></p>
+<ol start="7">
+<li>Save settings. Confirm the correct USB slot again. Start MP <strong>only if the compatibility evidence is strong and destructive risk accepted</strong>. Wait for completed status; don't unplug. A red FAIL/code means <strong>STOP</strong> and document the error; don't repeatedly flash.</li>
+<li>Once explicitly complete, close MPTool → unplug → reconnect. Check DiskPart flags and <strong>real write/read/delete</strong> tests. The owner reported <strong>the pendrive was fixed after this low-level MP run</strong>. We do not have a separate post-repair diagnostic screenshot. The tool result alone must <strong>not</strong> be represented as proof of long-term NAND health.</li>
+</ol>
+<h3 id="d4-what-about-another-controller">D4. What about another controller?</h3>
+<p><strong>Do not use Innostor’s tool on Phison, SMI/Silicon Motion, Alcor, Chipsbank or unknown controllers.</strong> First identify compatible controller + NAND and obtain a matching factory tool from a defensible source; if none is verifiable, replace the USB. There is <strong>no universal “remove write protection” firmware</strong>.</p>
+<h2 id="stage-e-after-recovery-confirm-it-really-writes">Stage E — After recovery, confirm it REALLY writes</h2>
+<ol>
+<li>Windows <code>diskpart</code> → <code>list disk</code> → <code>select disk N</code> → <code>attributes disk</code> should no longer show a persistent read-only state. Check <strong>the current disk identity again</strong>.</li>
+<li>Copy a disposable file, read it, delete it. Unplug safely and repeat. Repeat on another host.</li>
+<li>On an empty writable USB, do a proper <strong>full-capacity write/read verification</strong> if appropriate. Do not overwrite valuable data during testing. Check controller health and intermittent failures.</li>
+<li><strong>Do not entrust irreplaceable data to a previously controller-locked USB.</strong> Repeat failures → retire/replace.</li>
+</ol>
+<h2 id="for-beginners-where-to-go-next">For beginners: where to go next?</h2>
+<ul>
+<li><a href="../../write-protection.html">▶ Interactive write-protection wizard (all stages, choose ‘fixed / not fixed’)</a></li>
+<li><a href="../05-innostor-is918m-ga-case-study.html">Full real Innostor case report</a></li>
+<li><a href="../../software/README.html">Verified source and software licensing notes</a></li>
+<li><a href="../01-windows.html">Windows complete commands</a> · <a href="../02-macos.html">macOS</a> · <a href="../03-linux.html">Linux</a></li>
+<li><a href="../08-validation.html">Validate after repair</a></li>
+</ul>
+</article><footer>Check disk identity before any repair. Only use advanced tools for the exact matching controller. <a href="../../SECURITY.md">Security</a> · <a href="../../docs/10-sources.html">Sources</a>.</footer></main></body></html>

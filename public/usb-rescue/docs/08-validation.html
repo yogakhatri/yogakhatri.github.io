@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="theme-color" content="#0b1220"/><title>08 — Validation and realistic limits · USB Rescue</title><link rel="stylesheet" href="../assets/docs.css"/><link rel="stylesheet" href="../assets/portfolio.css"></head><body><nav class="portfolio-bar" aria-label="Portfolio navigation"><a href="/guides/usb-troubleshooting/">← Yogesh Khatri / USB guide</a><a href="/guides/">All guides ↗</a></nav><a class="skip" href="#content">Skip to content</a><header><nav><a class="brand" href="../index.html">◈ USB Rescue</a><span>FREE · OPEN SOURCE</span></nav></header><main id="content"><div class="breadcrumbs"><a href="../index.html">← Guided wizard</a> <a href="../README.html">All issues</a></div><article><h1 id="08-validation-and-realistic-limits">08 — Validation and realistic limits</h1>
+<p>A pen drive that accepts writes <strong>once</strong> is not automatically healthy. Especially after a controller-enforced read-only event, treat it as suspect.</p>
+<h2 id="minimum-post-recovery-test">Minimum post-recovery test</h2>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Eject/unplug/reinsert cleanly.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Confirm its <strong>identity and actual size</strong> are still correct.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Confirm Windows <code>Get-Disk</code>/DiskPart, Linux <code>blockdev --getro</code>, or macOS Disk Utility no longer reports media-level read-only.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Create a small file, read it, rename it, and delete it.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Copy several large files <strong>from a trusted source to the USB</strong>, then read back and hash-compare the copied files.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Safely eject; reconnect; read and hash-compare again.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Repeat on another operating system/computer if possible.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Monitor for I/O errors, stalls, capacity changes or the drive becoming read-only again.</li>
+</ul>
+<h3 id="compare-sha-256-checksums-of-your-test-data">Compare SHA-256 checksums of your test data</h3>
+<p>PowerShell:</p>
+<pre tabindex="0" aria-label="Command example"><code class="language-powershell">Get-FileHash 'C:\path\original.bin' -Algorithm SHA256
+Get-FileHash 'G:\original.bin' -Algorithm SHA256
+</code></pre>
+<p>Linux:</p>
+<pre tabindex="0" aria-label="Command example"><code class="language-bash">sha256sum /path/to/original.bin /media/USER/USB/original.bin
+</code></pre>
+<p>macOS:</p>
+<pre tabindex="0" aria-label="Command example"><code class="language-bash">shasum -a 256 /path/to/original.bin /Volumes/USB/original.bin
+</code></pre>
+<p><strong>Don't accidentally compare different files or modify them between hashing.</strong> Check hashes again after reconnecting.</p>
+<h2 id="optional-full-capacity-validation">Optional full-capacity validation</h2>
+<p>After backing up and erasing the USB, a trustworthy capacity/flash test such as <strong>F3</strong> (<code>f3write</code>/<code>f3read</code> on a mounted blank volume) can test many/all free blocks. It writes test files and can be slow; it is <strong>not a hardware repair</strong>. Follow the official project guidance and verify device selection. A failing test, size mismatch or disappearing data suggests unsafe/counterfeit/degraded storage.</p>
+<p>Project: <a href="https://github.com/AltraMayor/f3">https://github.com/AltraMayor/f3</a></p>
+<h2 id="what-constitutes-an-acceptable-result">What constitutes an acceptable result?</h2>
+<ul>
+<li><strong>Functional recovery:</strong> read-only restriction no longer blocks ordinary creation/deletion, and readback survives reconnect.</li>
+<li><strong>Basic data-integrity confidence:</strong> large file readback hashes match after reconnect.</li>
+<li><strong>Capacity confidence:</strong> full-space tests pass for the available capacity.</li>
+<li><strong>Long-term reliability:</strong> <strong>cannot be established</strong> by a single MPTool PASS or a short test.</li>
+</ul>
+<h2 id="when-to-retire-it">When to retire it</h2>
+<ul>
+<li>The read-only condition reappears.</li>
+<li>Bad blocks grow, file hashes mismatch, the disk disconnects, or I/O errors recur.</li>
+<li>Controller reinitialization repeatedly fails or requires unknown firmware tricks.</li>
+<li>Capacity changes unexpectedly and cannot be explained/documented.</li>
+<li>Data is important, sensitive, or difficult to replace.</li>
+</ul>
+<p><strong>Practical recommendation:</strong> after this sort of rescue, use the device only for disposable, reproducible data — and preferably replace it.</p>
+</article><footer>Check disk identity before any repair. Only use advanced tools for the exact matching controller. <a href="../SECURITY.md">Security</a> · <a href="../docs/10-sources.html">Sources</a>.</footer></main></body></html>

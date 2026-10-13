@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="theme-color" content="#0b1220"/><title>USB keeps disconnecting or vanishing while copying · USB Rescue</title><link rel="stylesheet" href="../../assets/docs.css"/><link rel="stylesheet" href="../../assets/portfolio.css"></head><body><nav class="portfolio-bar" aria-label="Portfolio navigation"><a href="/guides/usb-troubleshooting/">← Yogesh Khatri / USB guide</a><a href="/guides/">All guides ↗</a></nav><a class="skip" href="#content">Skip to content</a><header><nav><a class="brand" href="../../index.html">◈ USB Rescue</a><span>FREE · OPEN SOURCE</span></nav></header><main id="content"><div class="breadcrumbs"><a href="../../index.html">← Guided wizard</a> <a href="../../README.html">All issues</a></div><article><h1 id="usb-keeps-disconnecting-or-vanishing-while-copying">USB keeps disconnecting or vanishing while copying</h1>
+<blockquote>
+<p><strong>Safety first:</strong> 🟢 Inspect before changing anything · 🟠 Filesystem repairs can modify metadata · 🔴 Format/partition resets erase files · ⚫ Factory tools can permanently damage a drive. If important files are unbacked, stop before any write/repair step.</p>
+</blockquote>
+<h2 id="what-this-symptom-means">What this symptom means</h2>
+<p>Unstable connectors, low USB power, USB-C adapters, bad cables or failing storage are more likely than a simple filesystem read-only flag.</p>
+<h2 id="quick-checks-no-formatting">⚡ Quick checks — no formatting</h2>
+<ol>
+<li>Back up readable files in small batches if stable enough.</li>
+<li>Try a direct port, alternate data cable or reader.</li>
+<li>Compare behavior on a second computer; note heat and error timing.</li>
+</ol>
+<h2 id="windows">🪟 Windows</h2>
+<p>Device Manager → USB controllers and Disk drives; check whether connection disappears on insertion movement. Disable nothing blindly; use proper powered ports for external HDD.</p>
+<h2 id="macos">🍎 macOS</h2>
+<p>System Report and Disk Utility show whether the physical device vanishes entirely. Try a certified cable and direct connection.</p>
+<h2 id="linux">🐧 Linux</h2>
+<p><code>lsusb</code>, <code>lsblk</code>, <code>journalctl -k -n 80</code> can distinguish USB reset loops from mount errors. Stop repeated copying if drive repeatedly vanishes.</p>
+<h2 id="if-not-fixed-what-next">If not fixed, what next?</h2>
+<p>For recurring disconnects, especially with click/heat/I/O errors, stop and seek replacement or data recovery.</p>
+<h2 id="do-not-do-this">Do <strong>not</strong> do this</h2>
+<p>Never run long formatting or MPTool sequences on a device with unstable power/connection.</p>
+<hr />
+<p><strong>Related:</strong> <a href="../../README.html#find-your-exact-symptom">⬅ All symptoms</a> · <a href="../../index.html">Interactive step-by-step guide</a> · <a href="../00-before-you-start.html">Before you start</a> · <a href="../08-validation.html">Validate your USB</a></p>
+</article><footer>Check disk identity before any repair. Only use advanced tools for the exact matching controller. <a href="../../SECURITY.md">Security</a> · <a href="../../docs/10-sources.html">Sources</a>.</footer></main></body></html>

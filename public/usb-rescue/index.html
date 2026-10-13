@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Free open-source interactive guide to USB, pendrive, SD-card, and external-drive troubleshooting on Windows, macOS and Linux. Safe, step-by-step." />
+  <meta name="theme-color" content="#0e1726" />
+  <title>USB Rescue · Open-source step-by-step repair guide</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+  <script src="assets/wizard.js" defer></script>
+<link rel="stylesheet" href="assets/portfolio.css"></head>
+<body><nav class="portfolio-bar" aria-label="Portfolio navigation"><a href="/guides/usb-troubleshooting/">← Yogesh Khatri / USB guide</a><a href="/guides/">All guides ↗</a></nav>
+  <a class="skip-link" href="#main">Skip to guide</a>
+  <header class="site-header">
+    <div class="shell head-inner">
+      <a class="brand" href="index.html" aria-label="USB Rescue home"><span class="brand-mark" aria-hidden="true">◈</span> USB <b>Rescue</b><span class="brand-tag">OPEN SOURCE</span></a>
+      <div class="header-actions">
+        <a class="small-link" href="README.html">Documentation</a>
+        <button id="language" type="button" class="lang" aria-label="Switch language">हिंदी</button>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="shell">
+    <section class="primary-repair" aria-label="Primary repair guide"><div><span class="repair-tag" data-i18n="primaryTag">MAIN PURPOSE · MOST REQUESTED FIX</span><h2 data-i18n="primaryTitle">🔒 USB says “The disk is write protected”?</h2><p data-i18n="primaryText">Follow every step we used: Disk Management → DiskPart → PowerShell → policies → controller identification → exact Innostor MPTool. Includes real screenshots, commands and download sources.</p><a class="primary-link" href="write-protection.html" data-i18n="primaryCta">Fix Write Protection step by step →</a><a class="primary-repair-secondary" href="docs/issues/write-protected.html" data-i18n="primaryMore">Read all commands & screenshots ↗</a></div></section>
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="eyebrow" data-i18n="eyebrow">FREE · OFFLINE · WINDOWS / MAC / LINUX</p>
+      <h1 id="hero-title" data-i18n="heroTitle">Your USB isn't working.<br><span>Find the right fix.</span></h1>
+      <p class="hero-sub" data-i18n="heroSub">Not sure what the problem is? Answer simple questions to find a safe next step—no technical knowledge needed.</p>
+      <div class="top-actions"><a class="primary-link" href="#wizard" data-i18n="start">Start guided troubleshooting ↓</a><a class="subtle-link" href="docs/quick-start.html" data-i18n="fast">⚡ 2-minute quick guide</a></div>
+      <p class="hero-note" data-i18n="introWarning">⚠️ Important files? Don't format. The guide checks data safety first.</p>
+    </section>
+    <section id="wizard" class="wizard" aria-labelledby="wizard-title">
+      <div class="wizard-top"><div><p class="eyebrow" data-i18n="wizardEyebrow">INTERACTIVE DECISION GUIDE</p><h2 id="wizard-title" data-i18n="wizardTitle">Let's diagnose your USB</h2></div><button type="button" class="text-button" id="reset" data-i18n="restart">↺ Start over</button></div>
+      <div class="progress-caption"><span id="phase" aria-live="polite">Step 1 of 3</span><span id="progressPercent" aria-hidden="true">25%</span></div>
+      <div class="progress-track" aria-hidden="true"><div id="progressFill"></div></div>
+      <div id="step" class="step" aria-live="polite"></div>
+      <noscript><p>JavaScript is disabled. Use the <a href="docs/quick-start.html">quick guide</a> and <a href="docs/decision-tree.html">decision tree</a> instead.</p></noscript>
+    </section>
+    <section class="bottom-area" aria-label="Further documentation"><h2 data-i18n="deepTitle">Need the detailed explanation?</h2><p data-i18n="deepText">Every issue has a full guide, including what the result means and when to stop.</p>
+      <div class="info-grid"><a href="docs/decision-tree.html"><span>01</span><strong data-i18n="decision">Complete diagnosis map</strong><small data-i18n="decisionDetail">See every branch, cause and risk</small></a><a href="docs/01-windows.html"><span>02</span><strong>Windows / DiskPart</strong><small data-i18n="winDetail">GUI, CMD, PowerShell, policies</small></a><a href="docs/02-macos.html"><span>03</span><strong>macOS</strong><small data-i18n="macDetail">Disk Utility and Terminal</small></a><a href="docs/03-linux.html"><span>04</span><strong>Linux</strong><small>GNOME Disks, lsblk, mount</small></a><a href="write-protection.html"><span>05</span><strong>Write Protection repair</strong><small>Full real repair path, screenshots, MPTool</small></a><a href="docs/05-innostor-is918m-ga-case-study.html"><span>06</span><strong data-i18n="lastResort">Real repaired USB case</strong><small>Innostor IS918M_GA · 128 GB</small></a><a href="software/README.html"><span>07</span><strong data-i18n="download">Software &amp; trusted links</strong><small data-i18n="downloadDetail">Source checks, licenses, controller tools</small></a></div>
+    </section>
+  </main>
+  <footer class="footer shell"><p>Built for people, not for risky one-click fixes. No tracking, no external JS, no disk access.</p><p><a href="SECURITY.html">Security</a> · <a href="CONTRIBUTING.html">Contribute</a> · <a href="LICENSE">MIT License</a></p></footer>
+</body>
+</html>

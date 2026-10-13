@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="theme-color" content="#0b1220"/><title>Contributing · USB Rescue</title><link rel="stylesheet" href="assets/docs.css"/><link rel="stylesheet" href="assets/portfolio.css"></head><body><nav class="portfolio-bar" aria-label="Portfolio navigation"><a href="/guides/usb-troubleshooting/">← Yogesh Khatri / USB guide</a><a href="/guides/">All guides ↗</a></nav><a class="skip" href="#content">Skip to content</a><header><nav><a class="brand" href="index.html">◈ USB Rescue</a><span>FREE · OPEN SOURCE</span></nav></header><main id="content"><div class="breadcrumbs"><a href="index.html">← Guided wizard</a> <a href="README.html">All issues</a></div><article><h1 id="contributing">Contributing</h1>
+<p>Contributions are welcome: corrections, verified device IDs, updated official references, translations, and <strong>non-destructive</strong> diagnostic scripts.</p>
+<h2 id="documentation-quality">Documentation quality</h2>
+<ul>
+<li>Put preservation and backup before erase/format steps.</li>
+<li>Name the <em>actual OS shell</em>: DiskPart, CMD, Windows PowerShell, macOS Terminal, or Linux.</li>
+<li>Use device <strong>placeholders</strong>, never unsafe hardcoded target identifiers.</li>
+<li>Mark command risk: read-only, changes attributes, or destructive.</li>
+<li>For factory tools, require <strong>controller model + firmware/revision if available + NAND ID</strong>, not merely VID/PID.</li>
+<li>Distinguish <strong>observed test result</strong> from <strong>inference</strong> and <strong>user-reported success</strong>.</li>
+<li>Prefer official technical documentation; include access dates if reporting volatile download links.</li>
+<li>Don't publish personal serials, usernames, USB file listings, phone numbers, or other identifying data in screenshots.</li>
+<li>Do not contribute binaries without redistribution permission and provenance check.</li>
+</ul>
+<h2 id="proposed-case-report-format">Proposed case report format</h2>
+<pre tabindex="0" aria-label="Command example"><code class="language-text">Model/advertised capacity:
+Actual size:
+OS and version:
+Problem and exact error:
+Current read-only / disk attribute values:
+Second-host result:
+Controller vendor and model:
+USB VID/PID:
+NAND / Flash ID:
+Firmware (if known):
+Tools + precise version:
+Non-destructive steps tried:
+Destructive steps (if authorized, after backup):
+Observed result (with readback test):
+Follow-up reliability observation:
+References:
+</code></pre>
+<p>Open an issue first if submitting an untested firmware method or advice affecting external systems. Run <code>bash -n</code> on shell scripts, verify Markdown links, and check that no proprietary binaries or identifying screenshots accidentally enter the change.</p>
+<h2 id="add-a-new-symptom-to-the-guided-website">Add a new symptom to the guided website</h2>
+<ol>
+<li>First add a reproducible, cautious walkthrough at <code>docs/issues/my-issue.md</code> covering meaning, safest checks, Windows, macOS, Linux, escalation and actions to avoid.</li>
+<li>Add a corresponding entry in the README symptom index and in <code>assets/wizard.js</code> (<code>issues</code> + reusable <code>steps</code>). Prefer <strong>reuse</strong> of existing safe step types instead of duplicate commands.</li>
+<li>Preserve data safety: non-destructive inspections first, marked risk level for each step, and never show a destructive step as an automatic action.</li>
+<li>Keep both English and Hindi wizard labels/descriptions up to date. Ask reviewers to verify details of all three OSes.</li>
+<li>Regenerate the static HTML pages with <code>python3 tests/build_pages.py</code> and run <code>python3 tests/check_repo.py</code>.</li>
+<li>Cite vendor or upstream documentation for new risky recommendations; attach redacted command outputs only. Unverified tools go in <em>research</em>, not as a verified download link.</li>
+</ol>
+</article><footer>Check disk identity before any repair. Only use advanced tools for the exact matching controller. <a href="SECURITY.md">Security</a> · <a href="docs/10-sources.html">Sources</a>.</footer></main></body></html>

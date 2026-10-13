@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="theme-color" content="#0b1220"/><title>Innostor MPTool — download, identify, and use safely · USB Rescue</title><link rel="stylesheet" href="../assets/docs.css"/><link rel="stylesheet" href="../assets/portfolio.css"></head><body><nav class="portfolio-bar" aria-label="Portfolio navigation"><a href="/guides/usb-troubleshooting/">← Yogesh Khatri / USB guide</a><a href="/guides/">All guides ↗</a></nav><a class="skip" href="#content">Skip to content</a><header><nav><a class="brand" href="../index.html">◈ USB Rescue</a><span>FREE · OPEN SOURCE</span></nav></header><main id="content"><div class="breadcrumbs"><a href="../index.html">← Guided wizard</a> <a href="../README.html">All issues</a></div><article><h1 id="innostor-mptool-download-identify-and-use-safely">Innostor MPTool — download, identify, and use safely</h1>
+<blockquote>
+<p><strong>Important:</strong> This repository does <strong>not</strong> include third-party executable firmware / MP software. Hosting a free download on the web is not proof of permission to redistribute. Verify the publisher's terms before uploading a binary to GitHub Releases.</p>
+</blockquote>
+<p><strong><a href="../write-protection.html">▶ Full interactive Write Protection Fix (step-by-step)</a></strong> · <strong><a href="../docs/issues/write-protected.html#d3-what-actually-fixed-the-drive-with-screenshots">Actual tested procedure with screenshots</a></strong></p>
+<blockquote>
+<p><strong>This is not a universal one-click write-protection remover.</strong> Do not use it unless controller AND flash/NAND evidence independently match.</p>
+</blockquote>
+<h2 id="for-the-usb-recovered-in-this-case">For the USB recovered in this case</h2>
+<table tabindex="0" aria-label="Scrollable reference table">
+<thead>
+<tr>
+  <th>Item</th>
+  <th>Details</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Tool</td>
+  <td><strong><code>IS918MPTool_GA_230908C</code></strong></td>
+</tr>
+<tr>
+  <td>Controller</td>
+  <td>Innostor <code>IS918M_GA</code></td>
+</tr>
+<tr>
+  <td>VID / PID</td>
+  <td><code>24A9 / 205A</code></td>
+</tr>
+<tr>
+  <td>Observed NAND</td>
+  <td>Samsung <code>EC5E98AF84CD</code></td>
+</tr>
+<tr>
+  <td>Executable after extraction</td>
+  <td><code>IS918MPTool.exe</code></td>
+</tr>
+<tr>
+  <td>Windows only</td>
+  <td>Yes — the controller vendor utility is not a macOS/Linux application</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sources-and-links">Sources and links</h3>
+<ol>
+<li><strong><a href="https://www.usbdev.ru/?wpfb_dl=10274">USBDev.ru direct community download endpoint</a></strong> — a community-documented download link for <code>IS918MPTool_GA_230908C</code>. <strong>Live download availability, archive integrity, and safety have NOT been independently verified</strong>; check before trusting it.</li>
+<li><strong><a href="https://flashboot.ru/iflash/innostor/">FlashBoot Innostor identification database</a></strong> — reference matches for controller/NAND/tool combinations; not the binary itself.</li>
+<li><strong><a href="https://flash.itho.cn/MPTool/Innostor/IS918/IS918MPTool_GA_230908C">ITHO package inventory</a></strong> — shows contents of <code>IS918MPTool_GA_230908C.7z</code>; currently a <strong>paywall</strong>, not a free download recommendation.</li>
+<li><strong><a href="https://www.mydigit.cn/forum.php?mod=viewthread&amp;tid=451926">MyDigit release discussion</a></strong> — community discussion of this tool; attachments may require account access/payment.</li>
+</ol>
+<p>A historical archive catalogue lists <code>IS918MPTool_GA_230908C.7z</code>, ~3.9 MB, with <strong>MD5 <code>18105293425b6ef36a0a8cef0bc4f24c</code></strong>. This hash identifies that <em>one</em> catalogued archive only, and is <strong>not a malware/security guarantee</strong>; different legitimate repacks may have different hashes. We have not verified a downloaded archive against this value.</p>
+<h3 id="contents-to-verify-before-running">Contents to verify before running</h3>
+<pre tabindex="0" aria-label="Command example"><code class="language-text">IS918MPTool.exe
+IS918MPTrigger.exe
+Configuration/
+DGBin/
+FormatAgent.exe
+</code></pre>
+<p><strong>Do not use <code>APTools 2018-11-12</code> as a substitute</strong>; in the case study it showed empty device slots and failed to repair the USB.</p>
+<h3 id="if-you-already-have-the-7z-rar-file">If you already have the <code>.7z</code> / <code>.rar</code> file</h3>
+<ol>
+<li><p>Confirm the files above; <strong>do not run unknown archives or bypass antivirus alerts</strong>.</p>
+</li>
+<li><p>Record its SHA-256:</p>
+<pre tabindex="0" aria-label="Command example"><code class="language-powershell">Get-FileHash -Algorithm SHA256 -Path 'C:\path\IS918MPTool_GA_230908C.7z'
+</code></pre>
+</li>
+<li><p>Scan it and verify the source / licensing. Never assume the same VID/PID is sufficient evidence of compatibility.</p>
+</li>
+<li><p><strong>If you have documented redistribution permission</strong>, upload the <em>unchanged</em> archive as a GitHub Release asset (not as MIT-licensed source code), preserve its original license, and publish the SHA-256 and controller/NAND restrictions next to it.</p>
+</li>
+<li><p>Otherwise, link to an independently checked original source instead of mirroring the proprietary binary.</p>
+</li>
+</ol>
+<p><strong>Before using any MPTool:</strong> backup all readable data, confirm controller and NAND identity, and understand it can erase or permanently disable the USB. See <a href="../docs/05-innostor-is918m-ga-case-study.html">exact recovery procedure</a>.</p>
+</article><footer>Check disk identity before any repair. Only use advanced tools for the exact matching controller. <a href="../SECURITY.md">Security</a> · <a href="../docs/10-sources.html">Sources</a>.</footer></main></body></html>

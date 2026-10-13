@@ -1,0 +1,46 @@
+[
+  {
+    "name": "USB Rescue",
+    "category": "Troubleshooting",
+    "platform": "Windows / macOS / Linux",
+    "stack": [
+      "JavaScript",
+      "Markdown"
+    ],
+    "status": "Interactive guide",
+    "description": "USB diagnosis plus a dedicated English/Hindi write-protection wizard, illustrated repair guide and coverage audit.",
+    "href": "/usb-rescue/",
+    "action": "Start diagnosis",
+    "secondary": {
+      "label": "Write-protection guide",
+      "href": "/guides/usb-write-protection/"
+    }
+  },
+  {
+    "name": "NSE Research Engine",
+    "category": "Data & research",
+    "platform": "Python 3.11+",
+    "stack": [
+      "Python",
+      "Streamlit"
+    ],
+    "status": "Research tool",
+    "description": "Peer-relative scoring with risk gates and a documented offline demo. Outputs require manual research.",
+    "href": "https://github.com/yogakhatri/nse_screener",
+    "action": "View repository"
+  },
+  {
+    "name": "Upstox OAuth Utility",
+    "category": "Automation",
+    "platform": "Python / Chrome",
+    "stack": [
+      "Python",
+      "Selenium",
+      "OAuth 2.0"
+    ],
+    "status": "Documentation needs review",
+    "description": "Browser-assisted authorization-code exchange for the Upstox API. The repository README still contains setup placeholders; review the source before use.",
+    "href": "https://github.com/yogakhatri/upstox-token-generator",
+    "action": "View source"
+  }
+]

@@ -1,0 +1,5 @@
+.portfolio-bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding:10px max(20px,calc((100% - 1080px)/2));background:#111827;color:#e2e8f0;border-bottom:1px solid #334155;font:12px/1.6 system-ui,sans-serif}.portfolio-bar a{color:#93c5fd;text-decoration:underline;text-underline-offset:3px}.portfolio-bar a:focus-visible{outline:3px solid #93c5fd;outline-offset:3px}
+
+pre:focus-visible{outline:3px solid #2563eb;outline-offset:3px}
+
+table:focus-visible{outline:3px solid #2563eb;outline-offset:3px}

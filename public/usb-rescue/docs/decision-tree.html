@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="theme-color" content="#0b1220"/><title>📍 Complete decision map / हर यूज़र के लिए सही रास्ता · USB Rescue</title><link rel="stylesheet" href="../assets/docs.css"/><link rel="stylesheet" href="../assets/portfolio.css"></head><body><nav class="portfolio-bar" aria-label="Portfolio navigation"><a href="/guides/usb-troubleshooting/">← Yogesh Khatri / USB guide</a><a href="/guides/">All guides ↗</a></nav><a class="skip" href="#content">Skip to content</a><header><nav><a class="brand" href="../index.html">◈ USB Rescue</a><span>FREE · OPEN SOURCE</span></nav></header><main id="content"><div class="breadcrumbs"><a href="../index.html">← Guided wizard</a> <a href="../README.html">All issues</a></div><article><h1 id="complete-decision-map-हर-यजर-क-लए-सह-रसत">📍 Complete decision map / हर यूज़र के लिए सही रास्ता</h1>
+<p><strong>Use this when you want to understand <em>why</em> each branch exists, rather than trying random commands.</strong></p>
+<p><strong>Can’t name your issue?</strong> Follow the <a href="diagnose-unknown-usb.html">observation-first yes/no/unsure diagnostic path</a>. The web wizard asks what you see before selecting a possible troubleshooting guide.</p>
+<pre tabindex="0" aria-label="Command example"><code class="language-mermaid">flowchart TD
+  A[Start - USB has a problem] --&gt; B{Important data not backed up?}
+  B --&gt;|Yes| S[STOP destructive steps. Back up / professional recovery]
+  B --&gt;|No or safely backed up| C[Check lock switch, port, cable, another computer]
+  C --&gt; D{Physical USB device detected?}
+  D --&gt;|No| E[Detection path: Device Manager / Disk Utility / lsusb]
+  E --&gt; F{Visible on another port or computer?}
+  F --&gt;|No| G[Likely hardware or bridge fault; repair/replace]
+  F --&gt;|Yes| H[Host / driver / adapter issue]
+  D --&gt;|Yes| I{Volume visible in Files / Finder?}
+  I --&gt;|No| J[Drive letter, mount, partition, unsupported filesystem]
+  I --&gt;|Yes| K{Can make and read a small file?}
+  K --&gt;|Yes| L{Actual problem?}
+  L --&gt; M[Speed, corruption, size, large files, malware, bootable, compatibility]
+  K --&gt;|No| N{Specific error?}
+  N --&gt;|Write protected| O[Disk / volume readonly / policy / filesystem / device state]
+  N --&gt;|RAW or format prompt| P[Filesystem damage / wrong format]
+  N --&gt;|Access denied| Q[Permissions, encryption, policies]
+  O --&gt; R{Works on another computer?}
+  R --&gt;|Yes| U[Fix local OS / format compatibility]
+  R --&gt;|No| V[Hardware or controller investigation - final resort]
+  J --&gt; W[Resolve volume without formatting if data matters]
+  P --&gt; W
+  Q --&gt; W
+  M --&gt; X[Verify write/read + persistence + real capacity]
+  U --&gt; X
+  W --&gt; X
+  V --&gt; Y{Exact controller/NAND tool and acceptable risk?}
+  Y --&gt;|No| G
+  Y --&gt;|Yes| Z[Advanced factory reset, destructive, no guarantee]
+  Z --&gt; X
+  X --&gt; AA{Tests pass?}
+  AA --&gt;|Yes| AB[Use cautiously; do not trust formerly failed media]
+  AA --&gt;|No| G
+</code></pre>
+<h2 id="risk-and-correct-sequence">Risk and correct sequence</h2>
+<table tabindex="0" aria-label="Scrollable reference table">
+<thead>
+<tr>
+  <th>Level</th>
+  <th>Examples</th>
+  <th>Data impact</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>🟢 Inspect</td>
+  <td>Disk Management, Device Manager, <code>lsblk</code>, <code>diskutil list</code>, status query</td>
+  <td>No intentional changes</td>
+</tr>
+<tr>
+  <td>🟡 Change</td>
+  <td>Assign drive letter, clear software read-only flag, remount, fix permissions</td>
+  <td>Usually reversible; may still affect access</td>
+</tr>
+<tr>
+  <td>🟠 Repair</td>
+  <td><code>chkdsk /f</code>, <code>fsck</code>, Disk Utility First Aid</td>
+  <td>Metadata may be modified; <strong>backup first</strong></td>
+</tr>
+<tr>
+  <td>🔴 Erase</td>
+  <td>Format, partition reset, DiskPart <code>clean</code>, <code>diskutil eraseDisk</code>, <code>mkfs</code></td>
+  <td>Removes partition/filesystem data</td>
+</tr>
+<tr>
+  <td>⚫ Factory</td>
+  <td>Innostor/Phison/SMI/Alcor/other manufacturer MP tools</td>
+  <td>Firmware/NAND changes, may <strong>brick</strong> device</td>
+</tr>
+</tbody>
+</table>
+<h2 id="key-diagnoses-often-confused">Key diagnoses often confused</h2>
+<ul>
+<li><strong>Unallocated</strong> ≠ <strong>No Media</strong>. Unallocated often means no partition; No Media can mean controller sees no usable storage.</li>
+<li><strong>RAW</strong> ≠ <strong>blank</strong>. It may hold recoverable data and should not be formatted before data recovery.</li>
+<li><strong>Read-only mount</strong> ≠ <strong>read-only flash controller</strong>. Examine both host flags and cross-machine behavior.</li>
+<li><strong>NTFS on macOS</strong> can be intentionally nonwritable without any hardware failure.</li>
+<li><strong>Fake capacity</strong> ≠ <strong>normal advertised-size difference</strong>. 128 GB decimal typically displays around 119 GiB; that alone isn't fraud.</li>
+<li><strong>Bootable USB showing multiple partitions</strong> isn't automatically broken; it may be the deliberate boot layout.</li>
+<li><strong>Error 43</strong> isn't proof of a NAND fault; it can be a cable, USB-port, enumeration or device issue.</li>
+<li><strong>USB SSD/HDD</strong> recovery differs from plain flash sticks; do <strong>not</strong> apply stick-specific MPTool blindly.</li>
+</ul>
+<h2 id="exit-conditions">Exit conditions</h2>
+<p>If tests show growing read errors, repeated disconnections, changed capacity, uncorrectable faults or recurring write protection, <strong>retire the hardware</strong>. The guide aims for safe diagnosis, not false repair guarantees.</p>
+<p><a href="../index.html">Start interactive wizard</a> · <a href="../README.html#find-your-exact-symptom">All symptoms</a></p>
+</article><footer>Check disk identity before any repair. Only use advanced tools for the exact matching controller. <a href="../SECURITY.md">Security</a> · <a href="../docs/10-sources.html">Sources</a>.</footer></main></body></html>

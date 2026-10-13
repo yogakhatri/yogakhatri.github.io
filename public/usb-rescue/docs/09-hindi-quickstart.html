@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="theme-color" content="#0b1220"/><title>USB / Pendrive की पूरी गाइड — हिंदी · USB Rescue</title><link rel="stylesheet" href="../assets/docs.css"/><link rel="stylesheet" href="../assets/portfolio.css"></head><body><nav class="portfolio-bar" aria-label="Portfolio navigation"><a href="/guides/usb-troubleshooting/">← Yogesh Khatri / USB guide</a><a href="/guides/">All guides ↗</a></nav><a class="skip" href="#content">Skip to content</a><header><nav><a class="brand" href="../index.html">◈ USB Rescue</a><span>FREE · OPEN SOURCE</span></nav></header><main id="content"><div class="breadcrumbs"><a href="../index.html">← Guided wizard</a> <a href="../README.html">All issues</a></div><article><blockquote>
+<p><strong>नई मुख्य गाइड:</strong> <a href="../write-protection.html">Write Protected Pendrive — पूरी इंटरैक्टिव मरम्मत</a> · <a href="issues/write-protected.html">पूरे Windows commands व असली Software screenshots</a></p>
+</blockquote>
+<h1 id="usb-pendrive-क-पर-गइड-हद">USB / Pendrive की पूरी गाइड — हिंदी</h1>
+<p><strong>बिना अंदाज़े के अपना सही समाधान चुनें।</strong> जल्दी हो तो <a href="quick-start.html">2-minute guide</a> या <a href="../index.html">guided website</a> खोलें। विस्तार से सीखना हो तो <a href="decision-tree.html">पूरा flowchart</a> पढ़ें।</p>
+<blockquote>
+<p><strong>सबसे जरूरी नियम:</strong> USB में ज़रूरी डेटा है और backup नहीं है तो <strong>Format, Clean, Erase, Low Level Format या MPTool न चलाएँ</strong>। पहले डेटा बचाएँ। गलत डिस्क चुनने से PC की सिस्टम डिस्क भी मिट सकती है।</p>
+</blockquote>
+<h2 id="समसय-पहचन-नह-प-रह">समस्या पहचान नहीं पा रहे?</h2>
+<p><strong>कोई बात नहीं।</strong> <a href="../index.html">ऑटो-डायग्नोसिस गाइड</a> खोलें → अपना OS चुनें → डेटा का Backup बताएँ → <strong>“समस्या समझ नहीं आ रही — मुझे गाइड करें”</strong> चुनें। सिर्फ जो दिखाई दे वही जवाब दें। <strong>“पता नहीं”</strong> विकल्प हमेशा उपलब्ध है।</p>
+<p><a href="diagnose-unknown-usb.html">बिना समस्या का नाम जाने USB की जाँच</a> में स्क्रीन-आधारित निर्देश और कब रोकना है, विस्तार से बताए गए हैं।</p>
+<h2 id="1-आपक-समसय-कन-स-ह">1. आपकी समस्या कौन-सी है?</h2>
+<table tabindex="0" aria-label="Scrollable reference table">
+<thead>
+<tr>
+  <th>USB में क्या हो रहा है?</th>
+  <th>सीधे इस गाइड पर जाएँ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>USB लगती ही नहीं / Detect नहीं होती</td>
+  <td><a href="issues/not-detected.html">Detect नहीं होती</a></td>
+</tr>
+<tr>
+  <td>Disk Management में दिखती है, This PC में नहीं</td>
+  <td><a href="issues/not-showing.html">Drive Letter / Partition</a></td>
+</tr>
+<tr>
+  <td>Write Protected, Delete/Copy नहीं होता</td>
+  <td><a href="issues/write-protected.html">Write Protection</a></td>
+</tr>
+<tr>
+  <td>RAW दिखती है या Format माँगती है</td>
+  <td><a href="issues/raw-unformatted.html">RAW / Corrupted Filesystem</a></td>
+</tr>
+<tr>
+  <td>Format करते समय error</td>
+  <td><a href="issues/cannot-format.html">Cannot Format</a></td>
+</tr>
+<tr>
+  <td>No Media / 0 bytes</td>
+  <td><a href="issues/zero-capacity.html">0 B समस्या</a></td>
+</tr>
+<tr>
+  <td>गलत Size या Fake Capacity</td>
+  <td><a href="issues/fake-capacity.html">Fake Capacity</a></td>
+</tr>
+<tr>
+  <td>Files गायब या corrupt</td>
+  <td><a href="issues/lost-files.html">Data Recovery</a></td>
+</tr>
+<tr>
+  <td>Shortcut Virus, folders hidden</td>
+  <td><a href="issues/hidden-files-malware.html">Malware / Hidden Files</a></td>
+</tr>
+<tr>
+  <td>बहुत Slow / बार-बार hang</td>
+  <td><a href="issues/slow-usb.html">Slow USB</a></td>
+</tr>
+<tr>
+  <td>बार-बार Disconnect</td>
+  <td><a href="issues/disconnecting.html">Disconnecting</a></td>
+</tr>
+<tr>
+  <td>4GB से बड़ी file नहीं जा रही</td>
+  <td><a href="issues/large-files.html">FAT32 4GiB Limit</a></td>
+</tr>
+<tr>
+  <td>Windows में चलती है, Mac में नहीं</td>
+  <td><a href="issues/compatibility.html">Compatibility</a></td>
+</tr>
+<tr>
+  <td>Bootable USB में कई Partitions</td>
+  <td><a href="issues/bootable-usb.html">Bootable USB</a></td>
+</tr>
+<tr>
+  <td>Password / BitLocker / Access Denied</td>
+  <td><a href="issues/encrypted-access.html">Encryption</a></td>
+</tr>
+<tr>
+  <td>External Hard Disk / SSD</td>
+  <td><a href="issues/external-hdd-ssd.html">External HDD/SSD</a></td>
+</tr>
+<tr>
+  <td>गर्म / टूटी / पानी से खराब</td>
+  <td><a href="issues/hardware-damage.html">Hardware Damage</a></td>
+</tr>
+<tr>
+  <td>Device Manager में Error 43</td>
+  <td><a href="issues/error-codes.html">USB Error 43</a></td>
+</tr>
+<tr>
+  <td>Phone/TV में USB नहीं चलती</td>
+  <td><a href="issues/phone-tv-otg.html">OTG / TV Compatibility</a></td>
+</tr>
+<tr>
+  <td>&quot;Safely Eject&quot; नहीं हो रहा</td>
+  <td><a href="issues/cannot-eject.html">Eject समस्या</a></td>
+</tr>
+<tr>
+  <td>Bootable USB बूट नहीं हो रही</td>
+  <td><a href="issues/usb-boot-failure.html">Boot Menu / UEFI</a></td>
+</tr>
+<tr>
+  <td>बार-बार Scan and fix माँगती है</td>
+  <td><a href="issues/recurring-repair.html">Filesystem repair warning</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-सभ-समसयओ-क-पहल-4-सरकषत-जच">2. सभी समस्याओं की पहली 4 सुरक्षित जाँच</h2>
+<ol>
+<li>Pendrive या SD adapter पर <strong>LOCK switch</strong> है तो Unlock करें।</li>
+<li>USB Hub हटाकर <strong>दूसरा USB port</strong> इस्तेमाल करें।</li>
+<li><strong>दूसरे कंप्यूटर</strong> पर टेस्ट करें।</li>
+<li>ज़रूरी Files की <strong>दूसरी जगह Backup copy बनाकर खोलकर देखें</strong>।</li>
+</ol>
+<p>अगर दूसरा PC ठीक चला रहा है, तो पहले PC में OS settings / filesystem की समस्या ज्यादा संभावित है। हर PC पर खराब है तो hardware/controller भी कारण हो सकता है, लेकिन पहले USB port/adapter/cable को अलग से जाँचें।</p>
+<h2 id="3-windows-सबस-आसन-disk-management">3. Windows: सबसे आसान — Disk Management</h2>
+<ol>
+<li>Keyboard पर <strong>Win + R</strong> दबाएँ।</li>
+<li><code>diskmgmt.msc</code> लिखकर Enter दबाएँ।</li>
+<li>USB की <strong>capacity</strong> और <strong>Disk Number</strong> देखकर सही Disk पहचानें।</li>
+<li>आगे जैसा दिखे, वैसा चुनें:<ul>
+<li><strong>Healthy, मगर Drive Letter नहीं:</strong> USB partition → <strong>Change Drive Letter and Paths → Add</strong>।</li>
+<li><strong>RAW / Unallocated:</strong> डेटा जरूरी हो तो <strong>Format न करें</strong>।</li>
+<li><strong>No Media / 0 B:</strong> <a href="issues/zero-capacity.html">Hardware diagnosis</a>।</li>
+<li><strong>Write Protected:</strong> नीचे DiskPart वाला step करें।</li>
+</ul>
+</li>
+</ol>
+<h2 id="4-windows-cmd-स-read-only-जच">4. Windows: CMD से Read-only जाँच</h2>
+<p>Administrator Command Prompt खोलें (PowerShell और CMD अलग हैं):</p>
+<pre tabindex="0" aria-label="Command example"><code class="language-cmd">diskpart
+list disk
+select disk N
+detail disk
+attributes disk
+</code></pre>
+<p><strong><code>N</code> आपकी USB का सही नंबर है।</strong> अपनी USB का Size और Model चेक करें। Disk 1 हमेशा USB नहीं है।</p>
+<p>अगर <code>Read-only: Yes</code> है, तो उसी सही disk पर:</p>
+<pre tabindex="0" aria-label="Command example"><code class="language-cmd">attributes disk clear readonly
+attributes disk
+exit
+</code></pre>
+<p>अगर यह भी काम नहीं करता, तो Windows <strong>PowerShell (Administrator)</strong> में:</p>
+<pre tabindex="0" aria-label="Command example"><code class="language-powershell">Get-Disk
+Set-Disk -Number N -IsReadOnly $false
+Get-Disk -Number N
+</code></pre>
+<p>फिर USB निकालकर लगाएँ। <code>Current Read-only State: Yes</code> और <code>Read-only: No</code> का मतलब simple Windows flag हटा है, लेकिन <strong>दूसरी layer अभी read-only बता रही है</strong>। इससे अकेले NAND खराब होने का proof नहीं मिलता। पूरा <a href="01-windows.html">Windows guide</a> पढ़ें।</p>
+<h2 id="5-macos-और-linux">5. macOS और Linux</h2>
+<p><strong>Mac:</strong> Disk Utility → <strong>View → Show All Devices</strong> → USB जाँचें। NTFS फॉर्मेट वाली USB Mac पर read हो सकती है लेकिन सामान्यतः write नहीं। Terminal में:</p>
+<pre tabindex="0" aria-label="Command example"><code class="language-bash">diskutil list external physical
+diskutil info /dev/diskN
+</code></pre>
+<p><code>diskN</code> को अपनी सही USB से बदलें। <a href="02-macos.html">macOS की पूरी गाइड</a>।</p>
+<p><strong>Linux:</strong> GNOME Disks GUI या Terminal:</p>
+<pre tabindex="0" aria-label="Command example"><code class="language-bash">lsblk -e7 -o NAME,PATH,SIZE,MODEL,TRAN,RO,FSTYPE,MOUNTPOINTS
+findmnt -o SOURCE,TARGET,FSTYPE,OPTIONS
+</code></pre>
+<p><code>RO=1</code> और mount में <code>ro</code> दो अलग चीजें हैं। कारण समझकर ही बदलें। <a href="03-linux.html">Linux की पूरी गाइड</a>।</p>
+<h2 id="6-last-resort-हमर-असल-ठक-हआ-innostor-pendrive-कस">6. Last resort: हमारा असली ठीक हुआ Innostor Pendrive केस</h2>
+<p>उस USB में <strong>Innostor IS918M_GA</strong>, <code>VID_24A9&amp;PID_205A</code>, Samsung Flash ID <code>EC5E98AF84CD</code> था। DiskPart / PowerShell से ठीक नहीं हुआ। सही <code>IS918MPTool_GA_230908C</code> में low-level-format प्रक्रिया के बाद owner ने USB ठीक होने की पुष्टि की। <strong>यह तरीका बाकी ब्रांड की USB पर कॉपी न करें।</strong></p>
+<ul>
+<li><a href="04-controller-recovery.html">सही Controller पहचानने की advanced guide</a></li>
+<li><a href="05-innostor-is918m-ga-case-study.html">असली Step-by-step Innostor Case Study</a></li>
+<li><a href="../software/README.html">MPTool की पहचान और उपलब्ध डाउनलोड लिंक</a> — third-party executable repository में शामिल नहीं है क्योंकि redistribution अनुमति सत्यापित नहीं है।</li>
+</ul>
+<h2 id="7-ठक-हन-क-बद-कय-कर">7. ठीक होने के बाद क्या करें?</h2>
+<ol>
+<li>USB में नई text file बनाएँ, खोलें और delete करें।</li>
+<li>USB safely eject करके दोबारा लगाएँ; फाइल फिर सही पढ़ती है या नहीं जाँचें।</li>
+<li>बड़े data की copies और capacity test करें (<a href="08-validation.html">पूरी validation गाइड</a>)।</li>
+<li>जिस USB का controller पहले lock हो चुका हो, उस पर महत्वपूर्ण डेटा की <strong>एकमात्र copy न रखें</strong>।</li>
+</ol>
+</article><footer>Check disk identity before any repair. Only use advanced tools for the exact matching controller. <a href="../SECURITY.md">Security</a> · <a href="../docs/10-sources.html">Sources</a>.</footer></main></body></html>

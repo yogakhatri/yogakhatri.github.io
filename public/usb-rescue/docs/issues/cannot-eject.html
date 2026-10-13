@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="theme-color" content="#0b1220"/><title>&quot;This device is currently in use&quot; / Can&#x27;t safely eject USB · USB Rescue</title><link rel="stylesheet" href="../../assets/docs.css"/><link rel="stylesheet" href="../../assets/portfolio.css"></head><body><nav class="portfolio-bar" aria-label="Portfolio navigation"><a href="/guides/usb-troubleshooting/">← Yogesh Khatri / USB guide</a><a href="/guides/">All guides ↗</a></nav><a class="skip" href="#content">Skip to content</a><header><nav><a class="brand" href="../../index.html">◈ USB Rescue</a><span>FREE · OPEN SOURCE</span></nav></header><main id="content"><div class="breadcrumbs"><a href="../../index.html">← Guided wizard</a> <a href="../../README.html">All issues</a></div><article><h1 id="this-device-is-currently-in-use-cant-safely-eject-usb">&quot;This device is currently in use&quot; / Can't safely eject USB</h1>
+<blockquote>
+<p>A busy-drive warning does <strong>not</strong> mean write protection or damaged NAND. Remove it safely to prevent filesystem corruption.</p>
+</blockquote>
+<h2 id="try-the-simplest-solution">Try the simplest solution</h2>
+<ol>
+<li>Close documents, media players, antivirus/manual scans, editors, terminals and File Explorer/Finder windows using the USB.</li>
+<li>Wait until copying/syncing finishes and the activity LED stops flashing.</li>
+<li>Use the operating system's standard <strong>Eject / Safely Remove</strong> feature again.</li>
+<li>If it remains busy, save work and restart the computer, then eject before reopening programs.</li>
+</ol>
+<h2 id="windows">🪟 Windows</h2>
+<p>Use the <strong>Safely Remove Hardware</strong> system-tray icon or File Explorer → right-click USB → <strong>Eject</strong>. If unavailable, find applications that hold files open. Avoid forcing offline/format commands while a program is writing.</p>
+<h2 id="macos">🍎 macOS</h2>
+<p>Finder sidebar → <strong>Eject</strong>. Quit apps that are using the drive. You may inspect mounts with <code>diskutil list external physical</code>; do not perform a force unmount while data is being written.</p>
+<h2 id="linux">🐧 Linux</h2>
+<p>GNOME Files / Disks → <strong>Eject / Safely Remove</strong>. <code>findmnt</code> shows mounts. For advanced users, a non-force <code>umount</code> on the correctly identified, idle mount may be appropriate; it fails if the device is busy, which is protective.</p>
+<p><strong>Never:</strong> unplug during writing, disable write caching blindly, or use <code>diskpart clean</code> to solve an eject warning. Repeated &quot;Scan and fix&quot; prompts after unsafe removal go to <a href="recurring-repair.html">recurring repairs</a>.</p>
+<p><a href="../../README.html#find-your-exact-symptom">← Back to all problems</a> · <a href="../../index.html">Interactive wizard</a></p>
+<h2 id="if-not-fixed">If not fixed</h2>
+<p>If ordinary OS checks do not explain the problem, review the device condition and exact error. Do not force repeated write/repair attempts on unstable storage. See <a href="../decision-tree.html">the full decision tree</a>.</p>
+<h2 id="do-not-do-this">Do <strong>not</strong> do this</h2>
+<p>Never apply random flash-manufacturing tools or erase unique files without a verified backup.</p>
+</article><footer>Check disk identity before any repair. Only use advanced tools for the exact matching controller. <a href="../../SECURITY.md">Security</a> · <a href="../../docs/10-sources.html">Sources</a>.</footer></main></body></html>

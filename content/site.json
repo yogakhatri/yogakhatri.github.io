@@ -1,0 +1,74 @@
+{
+  "name": "Yogesh Khatri",
+  "url": "https://yogakhatri.github.io",
+  "email": "thebotnet@duck.com",
+  "github": "https://github.com/yogakhatri",
+  "linkedin": "https://www.linkedin.com/in/yogakhatri",
+  "role": "Full-Stack Developer · Independent Product Builder · Automation Engineer",
+  "headline": "I build fast, useful digital products.",
+  "description": "From full-stack web applications to automation systems and open-source tools, I turn practical problems into reliable software.",
+  "skills": [
+    {
+      "title": "Frontend",
+      "items": [
+        "Angular",
+        "TypeScript",
+        "JavaScript",
+        "Astro",
+        "Responsive UI"
+      ],
+      "project": "travelmore"
+    },
+    {
+      "title": "Backend",
+      "items": [
+        "Node.js",
+        "NestJS",
+        "Express",
+        "REST APIs",
+        "Go"
+      ],
+      "project": "expenseflow"
+    },
+    {
+      "title": "Data systems",
+      "items": [
+        "MongoDB",
+        "SQLite",
+        "Cloudflare D1",
+        "Data validation"
+      ],
+      "project": "applianceadda"
+    },
+    {
+      "title": "Automation & AI",
+      "items": [
+        "Python",
+        "Selenium",
+        "API workflows",
+        "Ollama"
+      ],
+      "project": "nse-research"
+    },
+    {
+      "title": "Delivery",
+      "items": [
+        "Docker",
+        "GitHub",
+        "Vercel",
+        "Cloudflare"
+      ],
+      "project": "expenseflow"
+    },
+    {
+      "title": "Engineering",
+      "items": [
+        "Performance",
+        "SEO",
+        "Accessibility",
+        "Maintainability"
+      ],
+      "project": "usb-rescue"
+    }
+  ]
+}

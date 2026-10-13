@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="theme-color" content="#0b1220"/><title>BitLocker, password prompts or &quot;Access denied&quot; · USB Rescue</title><link rel="stylesheet" href="../../assets/docs.css"/><link rel="stylesheet" href="../../assets/portfolio.css"></head><body><nav class="portfolio-bar" aria-label="Portfolio navigation"><a href="/guides/usb-troubleshooting/">← Yogesh Khatri / USB guide</a><a href="/guides/">All guides ↗</a></nav><a class="skip" href="#content">Skip to content</a><header><nav><a class="brand" href="../../index.html">◈ USB Rescue</a><span>FREE · OPEN SOURCE</span></nav></header><main id="content"><div class="breadcrumbs"><a href="../../index.html">← Guided wizard</a> <a href="../../README.html">All issues</a></div><article><h1 id="bitlocker-password-prompts-or-access-denied">BitLocker, password prompts or &quot;Access denied&quot;</h1>
+<blockquote>
+<p><strong>Safety first:</strong> 🟢 Inspect before changing anything · 🟠 Filesystem repairs can modify metadata · 🔴 Format/partition resets erase files · ⚫ Factory tools can permanently damage a drive. If important files are unbacked, stop before any write/repair step.</p>
+</blockquote>
+<h2 id="what-this-symptom-means">What this symptom means</h2>
+<p>Encryption and permissions can prevent access even when the USB hardware is healthy. Reformatting never reconstructs a missing encryption key.</p>
+<h2 id="quick-checks-no-formatting">⚡ Quick checks — no formatting</h2>
+<ol>
+<li>Determine whether it is <strong>encrypted</strong> or merely <strong>permission-restricted</strong>.</li>
+<li>Find the legitimate password/recovery key or authorized administrator.</li>
+<li>If on managed/school/work equipment, follow organization policy.</li>
+</ol>
+<h2 id="windows">🪟 Windows</h2>
+<p>Check BitLocker status and authorized recovery options; an unlock error is not cured by <code>attributes disk clear readonly</code>. File/folder ACL issues differ from full-disk BitLocker.</p>
+<h2 id="macos">🍎 macOS</h2>
+<p>Check if the drive is encrypted with FileVault/APFS or another format; use original credentials. Finder → Get Info can show ownership for unencrypted supported volumes.</p>
+<h2 id="linux">🐧 Linux</h2>
+<p><code>lsblk -f</code> may reveal <code>crypto_LUKS</code>. Use legitimate <code>cryptsetup</code> unlock on the right device only if you have the key; don’t attempt <code>fsck</code> directly on the encrypted raw container.</p>
+<h2 id="if-not-fixed-what-next">If not fixed, what next?</h2>
+<p>If no key exists, do not try software that guarantees decryption. A formatted drive may be reusable but encrypted files will be lost.</p>
+<h2 id="do-not-do-this">Do <strong>not</strong> do this</h2>
+<p>Never publish passwords/recovery keys in GitHub issues or logs.</p>
+<hr />
+<p><strong>Related:</strong> <a href="../../README.html#find-your-exact-symptom">⬅ All symptoms</a> · <a href="../../index.html">Interactive step-by-step guide</a> · <a href="../00-before-you-start.html">Before you start</a> · <a href="../08-validation.html">Validate your USB</a></p>
+</article><footer>Check disk identity before any repair. Only use advanced tools for the exact matching controller. <a href="../../SECURITY.md">Security</a> · <a href="../../docs/10-sources.html">Sources</a>.</footer></main></body></html>

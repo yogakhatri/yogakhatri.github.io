@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="theme-color" content="#0b1220"/><title>03 — Linux: distinguish mount protection from hardware read-only · USB Rescue</title><link rel="stylesheet" href="../assets/docs.css"/><link rel="stylesheet" href="../assets/portfolio.css"></head><body><nav class="portfolio-bar" aria-label="Portfolio navigation"><a href="/guides/usb-troubleshooting/">← Yogesh Khatri / USB guide</a><a href="/guides/">All guides ↗</a></nav><a class="skip" href="#content">Skip to content</a><header><nav><a class="brand" href="../index.html">◈ USB Rescue</a><span>FREE · OPEN SOURCE</span></nav></header><main id="content"><div class="breadcrumbs"><a href="../index.html">← Guided wizard</a> <a href="../README.html">All issues</a></div><article><h1 id="03-linux-distinguish-mount-protection-from-hardware-read-only">03 — Linux: distinguish mount protection from hardware read-only</h1>
+<p>The commands here assume a typical Linux distribution with <code>util-linux</code>. Device names in examples (<code>/dev/sdX</code>, <code>/dev/sdX1</code>) are <strong>placeholders</strong>. An NVMe or mmc device uses different partition naming. Never blindly copy them.</p>
+<h2 id="l1-identify-the-exact-drive-and-back-up">L1. Identify the exact drive and back up</h2>
+<pre tabindex="0" aria-label="Command example"><code class="language-bash">lsblk -e7 -o NAME,PATH,SIZE,MODEL,TRAN,RM,RO,FSTYPE,MOUNTPOINTS
+lsusb
+</code></pre>
+<p>Unplug/replug once and compare which device appeared. <code>lsusb</code> shows VID:PID; it <strong>does not prove controller or NAND compatibility</strong>. If needed inspect USB events:</p>
+<pre tabindex="0" aria-label="Command example"><code class="language-bash">sudo dmesg | tail -n 80
+# or: journalctl -k -n 100 --no-pager
+</code></pre>
+<p>Check for <code>Write Protect is on</code>, <code>read-only</code>, I/O errors, disconnections or filesystem errors. Back up first if readable.</p>
+<h2 id="l2-inspect-disk-versus-filesystem-read-only">L2. Inspect disk versus filesystem (read-only)</h2>
+<pre tabindex="0" aria-label="Command example"><code class="language-bash">lsblk -o NAME,PATH,RO,FSTYPE,MOUNTPOINTS
+sudo blockdev --getro /dev/sdX
+findmnt -o SOURCE,TARGET,FSTYPE,OPTIONS
+</code></pre>
+<ul>
+<li><code>blockdev --getro</code> returns <strong>1</strong> = Linux kernel block device is read-only; <strong>0</strong> = Linux kernel sees it writable.</li>
+<li><code>findmnt</code> options containing <code>ro</code> mean the <strong>filesystem is mounted read-only</strong>, which may be a separate problem.</li>
+<li>A filesystem may remount itself <code>ro</code> after I/O errors. Read kernel logs before making repairs.</li>
+</ul>
+<h2 id="l3-if-block-device-reports-writable-but-filesystem-is-mounted-ro">L3. If block device reports writable but filesystem is mounted <code>ro</code></h2>
+<ol>
+<li>Confirm backup and investigate cause (filesystem health, filesystem compatibility, permissions, automounter settings).</li>
+<li>For a temporary <code>ro</code> mount caused by mount options, a remount may work <strong>only after the underlying cause is resolved</strong>:</li>
+</ol>
+<pre tabindex="0" aria-label="Command example"><code class="language-bash"># Only for a verified mount point; may fail when the filesystem is damaged
+sudo mount -o remount,rw /media/USER/USB
+</code></pre>
+<p>Do not force a damaged filesystem to remain writable. Unmount it and run the <strong>filesystem-specific</strong> checker after understanding the consequences. Examples:</p>
+<pre tabindex="0" aria-label="Command example"><code class="language-bash">sudo umount /dev/sdX1
+# For FAT32 if fsck.fat is installed:
+sudo fsck.fat -n /dev/sdX1
+# For exFAT if exfatprogs is installed:
+sudo fsck.exfat -n /dev/sdX1
+# For ext4, non-modifying inspection:
+sudo e2fsck -n /dev/sdX1
+</code></pre>
+<p><code>-n</code> checks without intentionally repairing and may have tool-specific limitations. Never run a repair on a mounted read-write filesystem. NTFS requires its own tooling, and Linux NTFS issues may be caused by unclean Windows shutdown/hibernation. Fix at the right source where possible.</p>
+<h2 id="l4-if-kernel-block-device-itself-is-read-only">L4. If kernel block device itself is read-only (⚠️)</h2>
+<pre tabindex="0" aria-label="Command example"><code class="language-bash">sudo blockdev --getro /dev/sdX
+# Only after verifying the USB and backing up; changes a kernel flag, not NAND state:
+sudo blockdev --setrw /dev/sdX
+sudo blockdev --getro /dev/sdX
+</code></pre>
+<p>Some USB devices refuse this operation or revert to <code>1</code>. <strong>This does not bypass true controller-level protection.</strong> Check <code>dmesg</code> afterward and test on another PC. Avoid <code>hdparm</code> or vendor-specific commands unless you know the exact transport and documented effect.</p>
+<h2 id="l5-rebuild-an-ordinary-usb-partition-destructive">L5. Rebuild an ordinary USB partition (🔥 destructive)</h2>
+<p><strong>Only if the raw device is actually writable, data is backed up, and identity is verified repeatedly.</strong> The following creates one exFAT partition. Depending on your distro, install <code>parted</code> and <code>exfatprogs</code> using the normal package manager <strong>before</strong> starting.</p>
+<pre tabindex="0" aria-label="Command example"><code class="language-bash">lsblk -e7 -o NAME,PATH,SIZE,MODEL,TRAN,RM,RO,FSTYPE,MOUNTPOINTS
+sudo umount /dev/sdX1  # repeat for each mounted partition on this USB
+# CHECK DEVICE AGAIN; COMMANDS BELOW DESTROY ITS PARTITION TABLE
+sudo parted -s /dev/sdX mklabel gpt
+sudo parted -s /dev/sdX mkpart primary 1MiB 100%
+sudo partprobe /dev/sdX
+lsblk /dev/sdX
+sudo mkfs.exfat -n USBRECOVER /dev/sdX1
+</code></pre>
+<p>For removable boot media or legacy electronics, use a compatible partition scheme/filesystem instead. <code>parted</code>/<code>mkfs</code> won't repair a physically read-only device and may return I/O/write-protection errors.</p>
+<h2 id="l6-controller-recovery">L6. Controller recovery</h2>
+<p>If Linux and another system both refuse raw writes, inspect controller and flash identity. Linux <code>lsusb</code> and <code>udevadm info --query=property --name=/dev/sdX</code> can assist identification, but controller-specific MPTools may require a <strong>native Windows system</strong>; do not assume Wine or a VM safely passes through vendor-specific USB commands.</p>
+<p>Go to <a href="04-controller-recovery.html">controller diagnosis</a>, and <a href="08-validation.html">validation</a> after any recovery.</p>
+<p><strong>Reference:</strong> <a href="https://man7.org/linux/man-pages/man8/blockdev.8.html"><code>blockdev</code> manual</a>.</p>
+</article><footer>Check disk identity before any repair. Only use advanced tools for the exact matching controller. <a href="../SECURITY.md">Security</a> · <a href="../docs/10-sources.html">Sources</a>.</footer></main></body></html>

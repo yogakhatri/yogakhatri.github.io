@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="theme-color" content="#0b1220"/><title>Write Protection Repair — completeness audit · USB Rescue</title><link rel="stylesheet" href="../assets/docs.css"/><link rel="stylesheet" href="../assets/portfolio.css"></head><body><nav class="portfolio-bar" aria-label="Portfolio navigation"><a href="/guides/usb-troubleshooting/">← Yogesh Khatri / USB guide</a><a href="/guides/">All guides ↗</a></nav><a class="skip" href="#content">Skip to content</a><header><nav><a class="brand" href="../index.html">◈ USB Rescue</a><span>FREE · OPEN SOURCE</span></nav></header><main id="content"><div class="breadcrumbs"><a href="../index.html">← Guided wizard</a> <a href="../README.html">All issues</a></div><article><h1 id="write-protection-repair-completeness-audit">Write Protection Repair — completeness audit</h1>
+<p><strong>Primary interactive guide:</strong> <a href="../write-protection.html">Fix Write Protection</a> · <strong>All technical instructions:</strong> <a href="issues/write-protected.html">Full issue guide</a> · <strong>Original device case:</strong> <a href="05-innostor-is918m-ga-case-study.html">Innostor IS918M_GA</a></p>
+<p>This table reconciles <strong>the actual conversation</strong> against the published repair path. <strong>Suggested</strong> does not mean the user actually tried a method. Only the user-reported final success is recorded as a reported outcome; the last MPTool settings screen was not independently captured after the run.</p>
+<table tabindex="0" aria-label="Scrollable reference table">
+<thead>
+<tr>
+  <th>Original discussion / evidence</th>
+  <th>Historical outcome</th>
+  <th>In current guide</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Disk Management: format/delete/shrink greyed out</td>
+  <td><strong>Observed</strong></td>
+  <td>Stage A, quick path</td>
+</tr>
+<tr>
+  <td><code>G:</code> exFAT ~118 GiB visible</td>
+  <td><strong>Observed</strong></td>
+  <td>Stage A</td>
+</tr>
+<tr>
+  <td>Windows Error Checking: “disk is write protected”</td>
+  <td><strong>Observed</strong></td>
+  <td>Stage B7</td>
+</tr>
+<tr>
+  <td><code>diskpart</code> <code>list disk</code>, <code>select disk</code>, <code>attributes disk</code></td>
+  <td><strong>Tried</strong></td>
+  <td>Stage B1</td>
+</tr>
+<tr>
+  <td><code>Current Read-only State: Yes</code>, <code>Read-only: No</code></td>
+  <td><strong>Observed</strong></td>
+  <td>Stage B1 + screenshot</td>
+</tr>
+<tr>
+  <td><code>attributes disk clear readonly</code></td>
+  <td><strong>Tried; still read-only</strong></td>
+  <td>Stage B2</td>
+</tr>
+<tr>
+  <td>Volume <code>attributes volume clear readonly</code></td>
+  <td><strong>Suggested; not separately proven</strong></td>
+  <td>Stage B3</td>
+</tr>
+<tr>
+  <td>Admin PowerShell vs CMD distinction</td>
+  <td><strong>Confused first; resolved</strong></td>
+  <td>Stage B4</td>
+</tr>
+<tr>
+  <td><code>Get-Disk</code> USB <code>IsReadOnly: True</code></td>
+  <td><strong>Observed</strong></td>
+  <td>Stage B4</td>
+</tr>
+<tr>
+  <td><code>Set-Disk -Number N -IsReadOnly $false</code></td>
+  <td><strong>Tried; still read-only</strong></td>
+  <td>Stage B4</td>
+</tr>
+<tr>
+  <td><code>Get-CimInstance ...</code> → <code>Invalid class</code></td>
+  <td><strong>Observed</strong></td>
+  <td>Stage B4 WMI fallback</td>
+</tr>
+<tr>
+  <td><code>Get-PnpDevice</code> → <code>Invalid class</code></td>
+  <td><strong>Observed</strong></td>
+  <td>Stage B4 Device Manager fallback</td>
+</tr>
+<tr>
+  <td>StorageDevicePolicies registry <code>WriteProtect</code></td>
+  <td><strong>Suggested; use only if key exists</strong></td>
+  <td>Stage B6</td>
+</tr>
+<tr>
+  <td>Group Policy / removable USB deny write</td>
+  <td><strong>Additional potential cause</strong></td>
+  <td>Stage B5</td>
+</tr>
+<tr>
+  <td>Another USB port/computer/LOCK switch</td>
+  <td><strong>Recommended; not confirmed tested</strong></td>
+  <td>Quick path</td>
+</tr>
+<tr>
+  <td>Device Manager → Disk drives → Hardware IDs generic</td>
+  <td><strong>Observed</strong></td>
+  <td>Stage D1</td>
+</tr>
+<tr>
+  <td>Device Manager → Details → Parent</td>
+  <td><strong>Observed; VID/PID found</strong></td>
+  <td>Stage D1 + screenshot</td>
+</tr>
+<tr>
+  <td>ChipGenius 4.21.0701</td>
+  <td><strong>Tried; identified</strong></td>
+  <td>Stage D1 + screenshot</td>
+</tr>
+<tr>
+  <td>Innostor IS918M_GA / Samsung Flash ID</td>
+  <td><strong>Observed</strong></td>
+  <td>Stage D2</td>
+</tr>
+<tr>
+  <td>Wrong <code>APTools 2018-11-12</code> opened; Start clicked</td>
+  <td><strong>Tried; no repair</strong></td>
+  <td>Stage D3: explicitly prohibited for this case</td>
+</tr>
+<tr>
+  <td>Correct <code>IS918MPTool_GA_230908C</code></td>
+  <td><strong>Obtained and detected USB</strong></td>
+  <td>Stage D2–D3 and software links</td>
+</tr>
+<tr>
+  <td><code>Semi-Finished Product</code>, not <code>Test Stand</code></td>
+  <td><strong>Shown in conversation</strong></td>
+  <td>Stage D3</td>
+</tr>
+<tr>
+  <td>First <code>High Level Format</code> run</td>
+  <td><strong>Did not independently fix lock</strong></td>
+  <td>Stage D3 + screenshot</td>
+</tr>
+<tr>
+  <td><code>Bad Block: 14/29165</code>, elapsed <code>00:01:14</code></td>
+  <td><strong>Shown; not PASS proof</strong></td>
+  <td>Stage D3</td>
+</tr>
+<tr>
+  <td><code>Speed Optimize</code></td>
+  <td><strong>Shown in settings</strong></td>
+  <td>Stage D3 + screenshot</td>
+</tr>
+<tr>
+  <td><code>Low Level Format</code>, <code>Normal Detection</code>, <code>Full Scan 1</code></td>
+  <td><strong>Settings instructed before reported success</strong></td>
+  <td>Stage D3</td>
+</tr>
+<tr>
+  <td>Later USB became writable again</td>
+  <td><strong>User-reported success</strong></td>
+  <td>Stage D3 / case report</td>
+</tr>
+<tr>
+  <td>Complete long-term NAND reliability test</td>
+  <td><strong>Not documented</strong></td>
+  <td>Stage E: recommended validation</td>
+</tr>
+<tr>
+  <td>macOS NTFS / Linux mounted vs device read-only</td>
+  <td><strong>Newly added scenarios</strong></td>
+  <td>Stage C and OS-specific guides</td>
+</tr>
+<tr>
+  <td><code>clean</code>, reformat and repartition</td>
+  <td><strong>Offered conditionally; not observed as attempted</strong></td>
+  <td>Stage B7; destructive warning</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-is-known-and-not-known">What is known and not known</h2>
+<ul>
+<li>Known: physical USB was reported successfully writable after final controller-specific recovery; the backup was already completed.</li>
+<li>Known: ChipGenius raw flash ID was <code>EC5E98AF84CD</code>; a tool profile screenshot displayed <code>EC1E98AF84CD</code>. <strong>Do not assume equivalence</strong> without controller-vendor confirmation.</li>
+<li>Not known: what exact firmware or internal NAND mapping the factory tool wrote; whether original bad-block tables were fully regenerated; post-repair life expectancy.</li>
+<li>Therefore: <strong>never generalize the Innostor MPTool to all write-protected USB devices.</strong></li>
+</ul>
+<h2 id="prioritization-by-safety">Prioritization by safety</h2>
+<ol>
+<li>Inspect / backup / cross-host test.</li>
+<li>Reversible disk, volume or system configuration changes when justified.</li>
+<li>Filesystem repairs only when backed up and appropriate.</li>
+<li>Erase/repartition only on positively identified writable USB, with verified backup.</li>
+<li>Controller MPTool only with exact verified controller and compatible NAND, backup, accepted risk.</li>
+</ol>
+<hr />
+<p><strong>The project publishes the step-by-step instructions and redacted original screenshots, not proprietary controller executables.</strong> See <a href="../software/README.html">download policy</a>.</p>
+</article><footer>Check disk identity before any repair. Only use advanced tools for the exact matching controller. <a href="../SECURITY.md">Security</a> · <a href="../docs/10-sources.html">Sources</a>.</footer></main></body></html>

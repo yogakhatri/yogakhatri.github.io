@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="theme-color" content="#0b1220"/><title>USB capacity looks fake or changes unexpectedly · USB Rescue</title><link rel="stylesheet" href="../../assets/docs.css"/><link rel="stylesheet" href="../../assets/portfolio.css"></head><body><nav class="portfolio-bar" aria-label="Portfolio navigation"><a href="/guides/usb-troubleshooting/">← Yogesh Khatri / USB guide</a><a href="/guides/">All guides ↗</a></nav><a class="skip" href="#content">Skip to content</a><header><nav><a class="brand" href="../../index.html">◈ USB Rescue</a><span>FREE · OPEN SOURCE</span></nav></header><main id="content"><div class="breadcrumbs"><a href="../../index.html">← Guided wizard</a> <a href="../../README.html">All issues</a></div><article><h1 id="usb-capacity-looks-fake-or-changes-unexpectedly">USB capacity looks fake or changes unexpectedly</h1>
+<blockquote>
+<p><strong>Safety first:</strong> 🟢 Inspect before changing anything · 🟠 Filesystem repairs can modify metadata · 🔴 Format/partition resets erase files · ⚫ Factory tools can permanently damage a drive. If important files are unbacked, stop before any write/repair step.</p>
+</blockquote>
+<h2 id="what-this-symptom-means">What this symptom means</h2>
+<p>Difference between decimal GB and binary GiB is normal (128 GB ≈119 GiB). A 128 GB label reporting 16 GB physically, or overwriting old files after filling, is not.</p>
+<h2 id="quick-checks-no-formatting">⚡ Quick checks — no formatting</h2>
+<ol>
+<li>Check the <strong>physical size</strong>, not just partition size.</li>
+<li>Compare advertised GB, filesystem GiB and partition sizes.</li>
+<li>Back up before capacity stress tests.</li>
+</ol>
+<h2 id="windows">🪟 Windows</h2>
+<p>Use Disk Management for partition-versus-disk comparison. For full fake-flash testing, choose a reputable full-capacity tester (e.g. H2testw with verified source); avoid partial tests for a definitive conclusion.</p>
+<h2 id="macos">🍎 macOS</h2>
+<p>Disk Utility → select physical device → Info. Use <a href="https://github.com/AltraMayor/f3">F3</a> (<code>f3write</code>/<code>f3read</code>) on a verified mounted, disposable volume.</p>
+<h2 id="linux">🐧 Linux</h2>
+<p><code>lsblk -b</code> reports physical bytes; <a href="https://github.com/AltraMayor/f3">F3</a> offers <code>f3write</code>/<code>f3read</code> and destructive <code>f3probe</code>. Read its official warnings.</p>
+<h2 id="if-not-fixed-what-next">If not fixed, what next?</h2>
+<p>If a drive fails the full-space verification, <strong>do not store important files</strong>. Prefer refund/replacement; controller reprogramming does not make counterfeit NAND become larger.</p>
+<h2 id="do-not-do-this">Do <strong>not</strong> do this</h2>
+<p><code>f3probe --destructive</code> <strong>erases data</strong>. Do not use it merely to check advertised size.</p>
+<hr />
+<p><strong>Related:</strong> <a href="../../README.html#find-your-exact-symptom">⬅ All symptoms</a> · <a href="../../index.html">Interactive step-by-step guide</a> · <a href="../00-before-you-start.html">Before you start</a> · <a href="../08-validation.html">Validate your USB</a></p>
+</article><footer>Check disk identity before any repair. Only use advanced tools for the exact matching controller. <a href="../../SECURITY.md">Security</a> · <a href="../../docs/10-sources.html">Sources</a>.</footer></main></body></html>

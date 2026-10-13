@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="theme-color" content="#0b1220"/><title>Cannot copy a file larger than 4 GB · USB Rescue</title><link rel="stylesheet" href="../../assets/docs.css"/><link rel="stylesheet" href="../../assets/portfolio.css"></head><body><nav class="portfolio-bar" aria-label="Portfolio navigation"><a href="/guides/usb-troubleshooting/">← Yogesh Khatri / USB guide</a><a href="/guides/">All guides ↗</a></nav><a class="skip" href="#content">Skip to content</a><header><nav><a class="brand" href="../../index.html">◈ USB Rescue</a><span>FREE · OPEN SOURCE</span></nav></header><main id="content"><div class="breadcrumbs"><a href="../../index.html">← Guided wizard</a> <a href="../../README.html">All issues</a></div><article><h1 id="cannot-copy-a-file-larger-than-4-gb">Cannot copy a file larger than 4 GB</h1>
+<blockquote>
+<p><strong>Safety first:</strong> 🟢 Inspect before changing anything · 🟠 Filesystem repairs can modify metadata · 🔴 Format/partition resets erase files · ⚫ Factory tools can permanently damage a drive. If important files are unbacked, stop before any write/repair step.</p>
+</blockquote>
+<h2 id="what-this-symptom-means">What this symptom means</h2>
+<p>FAT32 limits one file to less than 4 GiB even if free space is enormous. This is a format limitation, not flash wear.</p>
+<h2 id="quick-checks-no-formatting">⚡ Quick checks — no formatting</h2>
+<ol>
+<li>Check the <strong>exact file size</strong> and filesystem format.</li>
+<li>If FAT32, consider splitting the file without formatting or switching after backup.</li>
+<li>Confirm target device (TV/car/console/boot firmware) supports exFAT before changing.</li>
+</ol>
+<h2 id="windows">🪟 Windows</h2>
+<p>File Explorer → USB → Properties → File System. Back up, then use the <strong>Format → exFAT</strong> option if all target devices support it.</p>
+<h2 id="macos">🍎 macOS</h2>
+<p>Disk Utility → Info: inspect filesystem. Backup then erase to <strong>exFAT</strong> only if compatible.</p>
+<h2 id="linux">🐧 Linux</h2>
+<p><code>lsblk -f</code> then check FAT32/vfat. After backup, use GUI Disks for exFAT (formatting erases the selected volume).</p>
+<h2 id="if-not-fixed-what-next">If not fixed, what next?</h2>
+<p>If FAT32 is mandatory, split archives/media or use a supported alternative transfer method. No controller-level repair needed.</p>
+<h2 id="do-not-do-this">Do <strong>not</strong> do this</h2>
+<p>Do not choose <code>clean</code> or a factory MPTool to fix a 4 GiB limit.</p>
+<hr />
+<p><strong>Related:</strong> <a href="../../README.html#find-your-exact-symptom">⬅ All symptoms</a> · <a href="../../index.html">Interactive step-by-step guide</a> · <a href="../00-before-you-start.html">Before you start</a> · <a href="../08-validation.html">Validate your USB</a></p>
+</article><footer>Check disk identity before any repair. Only use advanced tools for the exact matching controller. <a href="../../SECURITY.md">Security</a> · <a href="../../docs/10-sources.html">Sources</a>.</footer></main></body></html>

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="theme-color" content="#0b1220"/><title>07 — Third-party tools, safety, licensing and redistribution · USB Rescue</title><link rel="stylesheet" href="../assets/docs.css"/><link rel="stylesheet" href="../assets/portfolio.css"></head><body><nav class="portfolio-bar" aria-label="Portfolio navigation"><a href="/guides/usb-troubleshooting/">← Yogesh Khatri / USB guide</a><a href="/guides/">All guides ↗</a></nav><a class="skip" href="#content">Skip to content</a><header><nav><a class="brand" href="../index.html">◈ USB Rescue</a><span>FREE · OPEN SOURCE</span></nav></header><main id="content"><div class="breadcrumbs"><a href="../index.html">← Guided wizard</a> <a href="../README.html">All issues</a></div><article><h1 id="07-third-party-tools-safety-licensing-and-redistribution">07 — Third-party tools, safety, licensing and redistribution</h1>
+<h2 id="what-this-repository-may-legally-and-safely-publish">What this repository may legally and safely publish</h2>
+<table tabindex="0" aria-label="Scrollable reference table">
+<thead>
+<tr>
+  <th>Content</th>
+  <th>Include in GitHub?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Original instructions/decision trees</td>
+  <td><strong>Yes</strong> (MIT in this repo)</td>
+</tr>
+<tr>
+  <td>Original, non-destructive diagnostic scripts</td>
+  <td><strong>Yes</strong> (MIT)</td>
+</tr>
+<tr>
+  <td>Your own screenshots (redacted)</td>
+  <td>Yes, with consent and any applicable license notice</td>
+</tr>
+<tr>
+  <td>ChipGenius executable / database</td>
+  <td><strong>Not without confirmed distribution rights</strong></td>
+</tr>
+<tr>
+  <td>Innostor MPTool executable / firmware / DLLs</td>
+  <td><strong>Not without confirmed distribution rights</strong></td>
+</tr>
+<tr>
+  <td>Other vendors' MPTools or commercial utilities</td>
+  <td>Same: permission/license + checks required</td>
+</tr>
+<tr>
+  <td>Link to legitimate publisher/documentation</td>
+  <td>Yes, subject to verifying the destination</td>
+</tr>
+</tbody>
+</table>
+<p>A tool being freely downloadable <strong>does not automatically make it open-source or redistributable</strong>. MIT licensing <em>your own repository</em> does not relicense files written by third parties. Hosting old unsigned firmware utilities for the public can also spread trojans or bricked-device recipes.</p>
+<h2 id="requested-software-identities-not-endorsements-of-arbitrary-mirrors">Requested software identities — <strong>not endorsements of arbitrary mirrors</strong></h2>
+<h3 id="chipgenius">ChipGenius</h3>
+<ul>
+<li>Used for USB device identity/controller/NAND inspection.</li>
+<li>Documented case used <strong>ChipGenius v4.21.0701</strong>.</li>
+<li>Potential historical information source: <a href="https://flashboot.ru/">FlashBoot</a>; check publisher identity, file content, antivirus results and licensing before download.</li>
+<li>This repository cannot guarantee authenticity or licensing for third-party mirrors.</li>
+</ul>
+<h3 id="innostor-is918-mptool-ga-230908c">Innostor IS918 MPTool GA 230908C</h3>
+<ul>
+<li>Specific case software identity: <code>IS918MPTool_GA_230908C</code> (not <code>APTools_20181112</code>).</li>
+<li>Expected main executable: <code>IS918MPTool.exe</code>.</li>
+<li>Historical catalogue entry: <a href="https://flash.itho.cn/MPTool/Innostor/IS918/IS918MPTool_GA_230908C">package description</a> (may require payment).</li>
+<li>Community firmware metadata: <a href="https://flashboot.ru/iflash/innostor/">FlashBoot Innostor index</a>.</li>
+<li>Historical reference MD5 <code>18105293425b6ef36a0a8cef0bc4f24c</code> was printed in the linked package catalogue, but was <strong>not verified against a safely obtained local archive during writing</strong>.</li>
+<li><a href="https://www.usbdev.ru/?wpfb_dl=10274">USBDev.ru community-linked download endpoint</a> is a candidate for this exact build, but <strong>has not been verified as a live, accessible download or scanned binary</strong>. Links may expire or be blocked; do not present this as an authenticated, guaranteed-free download.</li>
+</ul>
+<h2 id="how-to-publish-vendor-software-if-you-get-explicit-permission">How to publish vendor software <em>if</em> you get explicit permission</h2>
+<ol>
+<li>Obtain a written redistribution authorization or license from the rights holder (ideally include the license in the vendor's binary directory).</li>
+<li>Scan and vet provenance: avoid installer wrappers, tampered archives, malware, or unwanted network behavior.</li>
+<li>Record tool name/version, controller match, source URL, original publisher, acquisition date, license and cryptographic <strong>SHA-256</strong>.</li>
+<li>Preserve the file without modifying it; put binaries in <strong>GitHub Releases</strong> (not the source tree) or a vetted separately hosted distribution if allowed. GitHub's policies and hosting limitations still apply.</li>
+<li>Include original license, warnings, <strong>controller/NAND compatibility</strong>, hashes and sample validation method on the release page.</li>
+<li>If rights cannot be demonstrated, share documentation, names/hashes and official links <strong>only</strong>.</li>
+</ol>
+<p>Compute locally on Windows:</p>
+<pre tabindex="0" aria-label="Command example"><code class="language-powershell">Get-FileHash -Path 'C:\path\tool.7z' -Algorithm SHA256
+</code></pre>
+<p>On macOS or Linux:</p>
+<pre tabindex="0" aria-label="Command example"><code class="language-bash">shasum -a 256 /path/to/tool.7z    # macOS (and some Linux)
+sha256sum /path/to/tool.7z        # standard GNU/Linux
+</code></pre>
+<p><strong>A hash verifies equality to another known copy only if the reference hash is trustworthy.</strong> Uploads to online malware scanning services may disclose a confidential binary.</p>
+<h2 id="suggested-vendor-manifest-entry">Suggested vendor manifest entry</h2>
+<p>See <a href="../software/manifest.example.json"><code>software/manifest.example.json</code></a> with <code>download_url: null</code> unless verified, <code>license_verified: false</code>, <code>redistribution_allowed: false</code> and a deliberately empty SHA-256 field. Update these only after actual verification; never fabricate hashes or licenses.</p>
+<h2 id="security-policy">Security policy</h2>
+<p>See <a href="../SECURITY.html">SECURITY.md</a>. Report tampered links, binaries, or dangerous instructions responsibly. Our scripts only inspect systems; the project does not intentionally execute firmware writes automatically.</p>
+</article><footer>Check disk identity before any repair. Only use advanced tools for the exact matching controller. <a href="../SECURITY.md">Security</a> · <a href="../docs/10-sources.html">Sources</a>.</footer></main></body></html>
