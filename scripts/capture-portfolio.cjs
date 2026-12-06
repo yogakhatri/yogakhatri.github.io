@@ -7,7 +7,7 @@ const phase = process.argv[2] || 'after';
 assert.match(phase, /^[a-z0-9-]+$/, 'Use a simple capture label');
 const destination = path.resolve(__dirname, '../artifacts/redesign', phase);
 const base = process.env.BASE_URL || 'http://127.0.0.1:4173';
-const routes = ['/', '/services/', '/services/workflow-automation/', '/projects/', '/about/', '/contact/', '/guides/', '/tools/',
+const routes = ['/', '/services/', '/broker-api-trading-apps/', '/chrome-extensions/', '/fast-seo-websites/', '/travel-cms-automation/', '/projects/', '/about/', '/contact/', '/guides/', '/tools/',
   '/projects/inboxfoundry/', '/projects/travelmore-trips/', '/projects/shoonya-analyst/', '/projects/expenseflow/',
   '/projects/applianceadda/', '/projects/travelwithyk/', '/projects/nse-research/', '/projects/usb-rescue/', '/guides/usb-troubleshooting/'];
 const sizes = [[360, 800], [390, 844], [768, 1024], [1440, 900], [1920, 1080]];

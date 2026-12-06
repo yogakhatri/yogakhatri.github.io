@@ -14,7 +14,7 @@ const base=process.env.BASE_URL || 'http://127.0.0.1:4173';
  }
  const errors=[];page.on('pageerror',error=>errors.push(error.message));
  const failed=[];page.on('response',r=>{if(r.status()>=400 && new URL(r.url()).pathname!=='/this-page-does-not-exist/')failed.push(`${r.status()} ${r.url()}`)});
- const paths=['/','/services/','/services/workflow-automation/','/services/static-business-sites/','/services/travel-software/','/services/trading-fintech-tools/','/projects/','/projects/inboxfoundry/','/projects/travelmore-trips/','/projects/shoonya-analyst/','/projects/expenseflow/','/projects/applianceadda/','/projects/travelwithyk/','/projects/wealthaxis-template/','/projects/ios-safe-share/','/projects/nse-research/','/projects/usb-rescue/','/guides/','/guides/export-gmail-emails-attachments-safely/','/guides/usb-troubleshooting/','/tools/','/about/','/contact/','/usb-rescue/','/usb-rescue/write-protection.html'];
+ const paths=['/','/services/','/broker-api-trading-apps/','/chrome-extensions/','/fast-seo-websites/','/travel-cms-automation/','/projects/','/projects/inboxfoundry/','/projects/travelmore-trips/','/projects/shoonya-analyst/','/projects/expenseflow/','/projects/applianceadda/','/projects/travelwithyk/','/projects/wealthaxis-template/','/projects/ios-safe-share/','/projects/nse-research/','/projects/usb-rescue/','/guides/','/guides/export-gmail-emails-attachments-safely/','/guides/usb-troubleshooting/','/tools/','/about/','/contact/','/privacy/','/usb-rescue/','/usb-rescue/write-protection.html'];
  for(const width of [360,390,768,1440,1920]){
   await page.setViewportSize({width,height:900});
   for(const path of paths){
@@ -54,7 +54,7 @@ const base=process.env.BASE_URL || 'http://127.0.0.1:4173';
  assert.match(await page.evaluate(()=>navigator.clipboard.readText()),/diskutil list external physical/);
  console.log('PASS command copy');
  await page.goto(base+'/contact/?service=travel-software');
- assert.equal(await page.locator('[data-brief-service]').inputValue(),'travel-software');
+ assert.equal(await page.locator('[data-brief-service]').inputValue(),'travel-cms-automation');
  await page.locator('[data-copy-email]').click();
  assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),await page.locator('[data-copy-email]').getAttribute('data-copy-email'));
  assert.equal(await page.locator('#copy-status').innerText(),'Email address copied.');
@@ -63,10 +63,10 @@ const base=process.env.BASE_URL || 'http://127.0.0.1:4173';
  assert.equal(await page.locator('[data-project-grid] .project-card:visible').count(),2);
  await page.goto(base+'/');
  assert.equal(await page.locator('main > section').count(),3);
- assert.equal(await page.locator('[data-intent-tab]').count(),7);
- await page.locator('[data-intent-tab="trading-fintech-tools"]').click();
- assert.equal(await page.locator('[data-intent-panel="trading-fintech-tools"]').isVisible(),true);
- assert.equal(await page.locator('[data-brief-service]').first().inputValue(),'trading-fintech-tools');
+ assert.equal(await page.locator('[data-intent-tab]').count(),3);
+ await page.locator('[data-intent-tab="broker-api-trading-apps"]').click();
+ assert.equal(await page.locator('[data-intent-panel="broker-api-trading-apps"]').isVisible(),true);
+ assert.equal(await page.locator('[data-brief-service]').first().inputValue(),'broker-api-trading-apps');
  assert.ok(await page.locator('.intent-tabs').evaluate(el=>el.getBoundingClientRect().bottom<innerHeight+80));
  for(const hash of ['hero','about','skills','projects','contact','main','navbar','testimonials','guides','tools'])assert.equal(await page.locator('#'+hash).count(),1);
  const missing=await page.goto(base+'/this-page-does-not-exist/');assert.equal(missing.status(),404);

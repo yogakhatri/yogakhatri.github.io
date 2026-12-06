@@ -3,65 +3,75 @@
   "alternateName": "yogakhatri",
   "url": "https://yogakhatri.github.io",
   "email": "khatriyoga@gmail.com",
+  "whatsapp": "",
+  "bookingUrl": "",
+  "leadEndpoint": "",
+  "turnstileSiteKey": "",
+  "web3formsKey": "",
+  "clarityId": "",
+  "googleVerification": "",
+  "headshot": null,
+  "walkthroughVideo": null,
+  "resume": null,
+  "noindex": false,
+  "excludeLegacyUsbFromSitemap": false,
   "github": "https://github.com/yogakhatri",
   "linkedin": "https://www.linkedin.com/in/yogakhatri",
   "role": "Independent Software & Automation Engineer",
-  "availability": "Available for select client projects",
-  "location": "Global Remote · US / UK / EU / APAC / India",
+  "availability": "Open for select client projects",
+  "location": "India · Remote (US / UK / EU / APAC / IN)",
   "regions": "India · Working remotely with US, UK, EU, APAC & Indian clients",
-  "headline": "Custom software, extensions & web platforms — shipped end-to-end.",
-  "description": "Chrome extensions, SEO sites, responsive business websites, custom CMS platforms, broker API trading apps, optional-AI web apps, and native iOS utilities.",
-  "googleVerification": "",
-  "web3formsKey": "",
-  "bookingUrl": "",
+  "headline": "Reliable custom software, broker APIs & web systems — built to run safely.",
+  "description": "Custom trading tools, Chrome extensions, fast websites, and operations CMS—or fix and harden existing codebases with full source ownership.",
+  "paymentNote": "International USD, GBP & EUR via Xflow / PayGlocal / Wise Business; Indian INR via UPI or bank transfer.",
   "trustSignals": [
     {
-      "kicker": "01 / AI SPEED + HUMAN SUPERVISION",
-      "label": "Built Fast, Supervised Line-by-Line",
-      "detail": "I use AI-assisted tooling to ship faster, while personally supervising architecture, edge cases, security checks, and final QA."
+      "kicker": "01 / SAFE FAILURE MODES",
+      "label": "Guardrails Before Execution",
+      "detail": "Hard risk limits and paper-vs-live locks on trading apps, input validation on backends, and explicit user review before saving data."
     },
     {
-      "kicker": "02 / SECURITY & PRIVACY BY DESIGN",
-      "label": "Verified Guardrails on Every App",
-      "detail": "Local-first browser extensions, offline iOS processing, server-side input validation, and hard trading risk limits—zero shortcuts."
+      "kicker": "02 / LOCAL-FIRST PRIVACY",
+      "label": "Minimal Data Exposure",
+      "detail": "Browser extensions that run inside your local Chrome session, offline native iOS utilities, and clean server boundaries without tracking bloat."
     },
     {
-      "kicker": "03 / INTERNATIONAL TIMEZONE OVERLAP",
-      "label": "US, UK, EU & APAC Remote Overlap",
-      "detail": "Based in IST (UTC+5:30) with 4–5 hours daily live overlap for UK/EU mornings and overnight sprint progress for US teams."
+      "kicker": "03 / REAL BUSINESS MATH",
+      "label": "Engineered Around Your Workflow",
+      "detail": "Systems built for real operations—separating customer receivables from vendor payouts, static-IP broker routing, and maintainable code."
     },
     {
-      "kicker": "04 / COMPLETE HANDOVER",
-      "label": "100% Source Code & IP Ownership",
-      "detail": "Delivered cleanly in your Git repository, deployed to your Vercel, Cloudflare, or cloud account with clear documentation."
+      "kicker": "04 / FIX OR BUILD FROM SCRATCH",
+      "label": "Full Code & Account Ownership",
+      "detail": "Build clean from your spec or rescue an unstable prototype. Everything is delivered in your own Git repo and deployed on your cloud account."
     }
   ],
   "processSteps": [
     {
       "step": "01",
-      "title": "Clarify requirements",
-      "text": "Send a short brief or API spec in plain English. We align on user goals, security boundaries, and realistic milestones."
+      "title": "Share what you need",
+      "text": "Send a short 3-field note. We agree on the exact scope, safety boundaries, and estimated third-party costs before starting."
     },
     {
       "step": "02",
-      "title": "Build under supervision",
-      "text": "Rapid AI-accelerated execution combined with strict human code review, safety validation, and iterative live previews."
+      "title": "Build or harden carefully",
+      "text": "Clean architecture written and reviewed line by line, with input checks, test cases, and staging previews you can inspect."
     },
     {
       "step": "03",
       "title": "Verify & hand over",
-      "text": "Automated checks, deployment on your own infrastructure, documentation, and full repository ownership."
+      "text": "Automated test checks, deployment on your own server or Cloudflare account, setup documentation, and full repository ownership."
     }
   ],
   "skills": [
     {
-      "title": "Web & Static Sites",
+      "title": "Web & Fast Sites",
       "items": [
-        "Next.js",
         "Astro",
+        "Next.js",
         "Angular",
         "TypeScript",
-        "Responsive SEO UI"
+        "Technical SEO"
       ]
     },
     {
@@ -75,32 +85,33 @@
       ]
     },
     {
-      "title": "Extensions, Trading & AI",
+      "title": "Broker APIs & Extensions",
       "items": [
-        "Chrome / Browser Extensions",
-        "Broker APIs (Shoonya, Upstox & Global)",
-        "Optional Supervised AI (Ollama / LLMs)",
-        "Price & Data Pipelines"
+        "Chrome Extensions (MV3)",
+        "Shoonya & Upstox APIs",
+        "Static-IP Server Setups",
+        "Data Pipelines"
       ]
     },
     {
-      "title": "Mobile & Databases",
+      "title": "Mobile, Storage & Optional AI",
       "items": [
         "Native iOS (Swift / SwiftUI / PDFKit)",
         "SQLite",
         "Cloudflare D1",
-        "MongoDB"
+        "MongoDB",
+        "Supervised Optional AI (Ollama / LLMs)"
       ]
     },
     {
-      "title": "Cloud & Security",
+      "title": "Cloud & Operations",
       "items": [
-        "Cloudflare Workers",
+        "Cloudflare Pages & Workers",
+        "Cloudflare Turnstile",
         "Vercel",
         "GitHub Actions",
         "Docker"
       ]
     }
-  ],
-  "resume": null
+  ]
 }

@@ -1,0 +1,190 @@
+[
+  {
+    "slug": "broker-api-trading-apps",
+    "navLabel": "Broker API Trading Apps",
+    "eyebrow": "Static-IP Ready · Built to Your Rules",
+    "title": "Broker API Trading Apps & Desks",
+    "seoTitle": "Broker API & Static-IP Trading App Developer",
+    "seoDescription": "Custom trading desks, scanners, and broker API tools on Shoonya, Upstox, and global APIs—with static-IP readiness, rate caps, and paper/live locks.",
+    "summary": "You provide your trading rules and broker API credentials. I engineer a dependable workstation, scanner, or execution tool around them—structured for dedicated static-IP deployment, daily session recovery, and hard capital limits.",
+    "disclaimer": "Engineering software only: no trading strategies, tips, or financial advice are offered. Any broker registration, static-IP whitelisting, or exchange algo approval remains between you and your broker.",
+    "whoFor": "Systematic traders, desk researchers, and fintech builders with defined rules who want safe, maintainable software rather than fragile scripts.",
+    "architecture": [
+      {
+        "title": "Static-IP Server & Session Architecture",
+        "detail": "Structured to deploy on your own dedicated static-IP VPS for broker IP whitelisting, with automated daily OAuth/TOTP session handling and order-rate throttling."
+      },
+      {
+        "title": "Hard Risk Gates Above Order Routing",
+        "detail": "Enforces per-trade risk sizing, daily/monthly loss caps, max open trades, sector caps, and consecutive-loss pauses before orders route."
+      },
+      {
+        "title": "Explicit Paper vs Live Isolation",
+        "detail": "Prominent PAPER mode and REAL ORDERS LOCKED controls let you inspect live streams, indicators, and logs safely before enabling live execution."
+      },
+      {
+        "title": "Multi-Broker API Experience",
+        "detail": "Built around Shoonya, Upstox, and NSE research pipelines, and adaptable to other Indian or global REST/WebSocket broker APIs within your plan's rate limits."
+      }
+    ],
+    "deliverables": [
+      "Live watchlist desk, VWAP/level charts, custom scanner & Day P&L log",
+      "Static-IP VPS deployment runbook, reconnect recovery & audit logging",
+      "Full Python/TypeScript codebase in your Git repo with offline fixture tests"
+    ],
+    "proofSlugs": ["shoonya-analyst", "nse-research"],
+    "ogImage": "/images/shoonya-analyst.jpg",
+    "faqs": [
+      {
+        "q": "How does static-IP and broker API setup work?",
+        "a": "I structure the application to run from a dedicated static-IP VPS under your cloud account so you can register that IP with your broker. Any required broker or exchange algo approvals stay directly with you and your broker."
+      },
+      {
+        "q": "Do I need to share my broker password or live capital during development?",
+        "a": "No. Core logic and automated tests run against offline sample fixtures and Paper Mode. Live API keys are configured directly on your own server at handover."
+      },
+      {
+        "q": "Do you sell trading strategies or provide investment advice?",
+        "a": "No. I build software tools strictly around the technical rules and risk limits you specify."
+      }
+    ]
+  },
+  {
+    "slug": "chrome-extensions",
+    "navLabel": "Chrome Extensions",
+    "eyebrow": "Manifest V3 · Local-First Privacy",
+    "title": "Custom Chrome & Browser Extensions",
+    "seoTitle": "Custom Chrome Extension Developer (Local-First)",
+    "seoDescription": "Hire an engineer for Manifest V3 Chrome extensions, local-first Gmail & workspace exporters, CRM tools, and reliable browser automation.",
+    "summary": "Custom Chrome, Edge, and Brave extensions that automate repetitive browser work or export structured workspace/Gmail data—built to run locally in your session without sending sensitive records to external servers.",
+    "disclaimer": "Minimal permissions: extensions request only the Manifest V3 permissions needed for your workflow, with clear review-before-save checkpoints.",
+    "whoFor": "Operations teams, agencies, and finance teams losing hours weekly to manual inbox exports, portal copy-pasting, or disconnected SaaS tabs.",
+    "architecture": [
+      {
+        "title": "Local-First, Zero-Server Option",
+        "detail": "Privacy-sensitive workflows like InboxFoundry run entirely in your active browser session with no external backend, tracking, or cloud AI exposure."
+      },
+      {
+        "title": "Review-Before-Save & Resumable State",
+        "detail": "Live progress counters track matched, opened, skipped, and saved items so users verify records before downloading clean CSV, JSON, or file batches."
+      },
+      {
+        "title": "Manifest V3 Packaging",
+        "detail": "Built cleanly to modern Chrome Manifest V3 rules for private team installation or Chrome Web Store submission (store review decisions remain with Google)."
+      }
+    ],
+    "deliverables": [
+      "Custom Manifest V3 popup, side-panel, or content-script extension",
+      "Resumable filtering, status counters & clean CSV/JSON/attachment export",
+      "Complete source repository, installation steps & permission notes"
+    ],
+    "proofSlugs": ["inboxfoundry", "usb-rescue"],
+    "ogImage": "/images/inboxfoundry-desktop.png",
+    "faqs": [
+      {
+        "q": "Can a Chrome extension run without any external server?",
+        "a": "Yes. InboxFoundry runs 100% locally inside your Chrome session with zero external servers or analytics, keeping account data on your own machine."
+      },
+      {
+        "q": "Can my team use the extension privately without public Store listing?",
+        "a": "Yes. It can be packaged for internal/enterprise installation or prepared for unlisted Chrome Web Store distribution."
+      },
+      {
+        "q": "Do I own the source code after delivery?",
+        "a": "Yes. You receive the complete repository and build instructions so your team can audit and maintain it independently."
+      }
+    ]
+  },
+  {
+    "slug": "fast-seo-websites",
+    "navLabel": "Fast SEO Websites",
+    "eyebrow": "Static Edge Speed · Clean Technical SEO",
+    "title": "Fast SEO & Static Business Websites",
+    "seoTitle": "Fast SEO & Static Business Website Developer",
+    "seoDescription": "Lightweight Astro, Next.js, and static websites engineered for clean search indexing, fast mobile loading, and reliable lead capture.",
+    "summary": "Fast, clean websites built with Astro, Next.js, or pure static HTML/CSS—engineered for quick mobile loading, valid structured data, and zero WordPress plugin maintenance.",
+    "disclaimer": "Clean technical foundation: fast Core Web Vitals architecture, accurate canonicals, and honest copy—no guaranteed search rankings or spam tactics.",
+    "whoFor": "Founders, comparison sites, financial advisors, and B2B firms replacing sluggish, plugin-heavy templates with dependable static edge sites.",
+    "architecture": [
+      {
+        "title": "Lightweight Static Edge Delivery",
+        "detail": "Pre-rendered HTML served via Cloudflare Pages or Vercel with sized WebP media and minimal JavaScript—avoiding heavy theme bloat or database latency."
+      },
+      {
+        "title": "Technical SEO & Indexing Hygiene",
+        "detail": "Clean semantic headings, valid canonicals, XML sitemaps, JSON-LD entities, and automated build checks that catch broken links or metadata errors."
+      },
+      {
+        "title": "API-Ready Without CMS Bloat",
+        "detail": "Connect Turnstile-protected D1 lead forms, interactive calculators, or external REST APIs cleanly without database security upkeep."
+      }
+    ],
+    "deliverables": [
+      "Responsive layout verified across mobile (360px) through desktop (1920px)",
+      "Technical SEO metadata, XML sitemap, JSON-LD & automated link checks",
+      "Turnstile lead capture + deployment on your Cloudflare Pages or Vercel account"
+    ],
+    "proofSlugs": ["applianceadda", "travelwithyk", "wealthaxis-template"],
+    "ogImage": "/images/applianceadda.webp",
+    "faqs": [
+      {
+        "q": "Why choose Astro, Next.js, or static HTML over WordPress?",
+        "a": "Static edge builds remove database upkeep and vulnerable third-party plugins, load fast globally, and often run within Cloudflare Pages free tiers."
+      },
+      {
+        "q": "Can static sites handle contact forms, calculators, or live APIs?",
+        "a": "Yes. Forms, D1 lead capture, calculators, and external API integrations run cleanly via lightweight Cloudflare Workers or Pages Functions."
+      },
+      {
+        "q": "How will my team edit pages later?",
+        "a": "Copy and entries live cleanly in structured JSON or Markdown files—or a connected CMS—so content edits never break layout or SEO tags."
+      }
+    ]
+  },
+  {
+    "slug": "travel-cms-automation",
+    "navLabel": "Travel & Ops CMS",
+    "eyebrow": "Real Ops Math · Desktop + Mobile",
+    "title": "Travel CMS & Custom Operations Systems",
+    "seoTitle": "Travel & Custom Operations CMS Developer",
+    "seoDescription": "Custom travel agency and service operations CMS: trip pipelines, customer receivables, vendor payouts, catalogs, and mobile field dashboards.",
+    "summary": "Custom operations management systems built around your actual workflow—tracking inquiries, reusable catalogs, customer installment receivables, supplier payables, and mobile field views without spreadsheet errors.",
+    "disclaimer": "Built privately behind role-based login on your own Cloudflare or cloud account around the exact fields your team uses.",
+    "whoFor": "Travel agencies, tour operators, rentals, clinics, and service businesses outgrowing spreadsheets and rigid generic CRMs.",
+    "architecture": [
+      {
+        "title": "Clear Receivables vs Payables Math",
+        "detail": "Models real business accounting—separating staged customer installments from hotel, cab, or supplier payables and confirmed net margin."
+      },
+      {
+        "title": "Reusable Catalog & Itinerary Library",
+        "detail": "Maintains structured directories of hotels, routes, cabs, or inventory items so staff assemble accurate plans and invoices fast."
+      },
+      {
+        "title": "Desktop + Mobile Field Parity",
+        "detail": "Dedicated thumb-friendly mobile navigation lets coordinators check balances, reminders, and active bookings away from the office."
+      }
+    ],
+    "deliverables": [
+      "Login-protected web + mobile operations CMS on Cloudflare Workers / D1 or SQL",
+      "Catalog library, booking pipeline, payment ledger & task reminders",
+      "Optional integration with your public quote website for direct inquiry intake"
+    ],
+    "proofSlugs": ["travelmore-trips", "travelwithyk"],
+    "ogImage": "/images/travelmore-trips.jpg",
+    "faqs": [
+      {
+        "q": "Can this CMS pattern work for businesses outside travel?",
+        "a": "Yes. Any service team tracking client bookings, staged payments, multi-vendor payouts, and reusable catalogs—such as rentals, events, or agencies—fits this architecture."
+      },
+      {
+        "q": "Can it connect to our public website?",
+        "a": "Yes. Public quote sites like TravelWithYK capture inquiries cleanly while the private CMS manages internal bookings and ledgers behind authentication."
+      },
+      {
+        "q": "Does it support INR, USD, GBP, or multi-staff logins?",
+        "a": "Yes. Currencies, tax fields, and staff role permissions are tailored directly to your requirements."
+      }
+    ]
+  }
+]

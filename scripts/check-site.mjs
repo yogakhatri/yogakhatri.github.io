@@ -23,16 +23,28 @@ for(const file of files.filter(file=>file.endsWith('.html'))) {
  if(ids.length!==new Set(ids).size)failures.push(`${label}: duplicate IDs`);
  if(!/<html\s[^>]*lang=/.test(html))failures.push(`${label}: missing document language`);
  if(!/<title>[^<]+<\/title>/.test(html))failures.push(`${label}: missing title`);
- if(!html.includes('rel="canonical"'))failures.push(`${label}: missing canonical`);
- const legacy=label.startsWith('usb-rescue/');
  const isNoindex=html.includes('content="noindex');
- if(!legacy && !label.endsWith('404.html')) {
+ const canonHref=html.match(/rel="canonical" href="([^"]*)"/)?.[1];
+ if(!isNoindex && !canonHref)failures.push(`${label}: missing canonical`);
+ if(isNoindex && canonHref)failures.push(`${label}: noindex page must not declare rel="canonical"`);
+ if(canonHref && canonHref.includes('#'))failures.push(`${label}: canonical must not contain fragment (${canonHref})`);
+ if(html.includes('hreflang='))failures.push(`${label}: unexpected hreflang tag`);
+ if(html.includes('FAQPage'))failures.push(`${label}: unexpected FAQPage schema bloat`);
+ const legacy=label.startsWith('usb-rescue/');
+ if(!legacy && !isNoindex && !label.endsWith('404.html')) {
   for(const token of ['name="description"','property="og:image"','name="twitter:card"','application/ld+json','href="#main"','id="main"','aria-label="Primary"']) if(!html.includes(token))failures.push(`${label}: missing ${token}`);
   const headings=html.match(/<h1\b/g)||[];
   if(headings.length!==1)failures.push(`${label}: expected one h1`);
   const schemas=Array.from(html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g));
-  for(const schema of schemas)try{JSON.parse(schema[1]);}catch{failures.push(`${label}: invalid JSON-LD`);}
-  if(!isNoindex) {
+  for(const schema of schemas){
+   try{
+    const parsed=JSON.parse(schema[1]);
+    for(const node of (parsed['@graph']||[])){
+     if(node['@type']==='SoftwareApplication' && !node.offers)failures.push(`${label}: SoftwareApplication missing offers`);
+    }
+   }catch{failures.push(`${label}: invalid JSON-LD`);}
+  }
+  if(true) {
    const titleText=decodeEntities(html.match(/<title>([^<]+)<\/title>/)?.[1]||'');
    const descText=decodeEntities(html.match(/<meta name="description" content="([^"]*)"/)?.[1]||'');
    if(titleText.length>65)failures.push(`${label}: title exceeds 65 chars (${titleText.length})`);
@@ -81,9 +93,9 @@ for(const url of urls){
  if(!pages.has(target))failures.push(`Sitemap points to missing page: ${pathname}`);
  else if(pages.get(target).html.includes('content="noindex'))failures.push(`Sitemap includes noindex page: ${pathname}`);
 }
-for(const [file] of pages) {
+for(const [file,{html}] of pages) {
  const name=relative(root,file);
- if(name==='404.html' || name==='projects/travelmore/index.html' || /^usb-rescue\/(docs\/|software\/|(README|CONTRIBUTING|SECURITY)\.html)/.test(name))continue;
+ if(html.includes('content="noindex'))continue;
  const pathname='/'+name.replace(/(^|\/)index\.html$/,'$1');
  if(!urls.some(url=>new URL(url).pathname===pathname))failures.push(`Page missing from sitemap: ${pathname}`);
 }

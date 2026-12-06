@@ -15,29 +15,88 @@ npm run serve
 
 Open `http://localhost:4173`. `npm run dev` builds once and starts the preview; rebuild after editing content, then refresh the browser. The preview serves only `dist/`, not the repository or private source files.
 
+## What Is Pending From Your Side (Owner Action Checklist)
+
+All codebase changes, pages, 2-step form, Cloudflare backend function (`functions/api/lead.js`), privacy page, SEO/schema fixes, and redirects are built. Complete the manual setup items below in order to go live on your own `.com` domain:
+
+### Step 1: Personal Assets & Direct Contact Channels
+- [ ] **Portrait headshot:** Add a crisp portrait photo under `public/images/headshot.webp` (recommended `400×400` or square WebP), then set `"headshot"` in `content/site.json`:
+  ```json
+  "headshot": { "src": "/images/headshot.webp", "alt": "Portrait of Yogesh Khatri", "width": 400, "height": 400 }
+  ```
+- [ ] **60–90s product walkthrough video (optional):** Record a quick screen+voice walkthrough of `Shoonya Analyst`, `TravelMore Trips CMS`, and `InboxFoundry`, upload to YouTube (Unlisted/Public) or `public/videos/`, and set `"walkthroughVideo"` in `content/site.json`.
+- [ ] **Cal.com 15-min booking link:** Create a free 15-minute event on Cal.com and paste the URL into `content/site.json` (`"bookingUrl"`).
+- [ ] **Business WhatsApp number:** Paste your number with country code into `content/site.json` (`"whatsapp": "+9198XXXXXXXX"`).
+
+### Step 2: Domain, Branded Email & Payment Accounts
+- [ ] **Register `.com` domain:** Purchase your `.com` domain on Cloudflare Registrar (wholesale cost, free WHOIS privacy).
+- [ ] **Set up Zoho Mail:** Configure custom domain email (e.g. `yogesh@yourdomain.com`) with SPF/DKIM/DMARC DNS records on Cloudflare, then update `"email"` in `content/site.json`.
+- [ ] **Move demo worker subdomains (optional cleanup):** Map custom subdomains (e.g. `travelmore.yourdomain.com`, `wealthaxis.yourdomain.com`) instead of `*.khatriyoga.workers.dev` and update those two `live` URLs in `content/projects.json`.
+- [ ] **Verify receiving payment accounts:** Complete KYC on Xflow / PayGlocal / Wise Business / Infinity for international USD/GBP/EUR invoices and confirm domestic INR UPI/bank details.
+
+### Step 3: Cloudflare Pages, D1 Lead Database, Turnstile & Resend
+- [ ] **Create Cloudflare Pages project:** Connect your GitHub repository with build command `npm run build && npm run check`, build output directory `dist`, and Node.js version `24`.
+- [ ] **Create Cloudflare D1 database:** Create a D1 database (e.g. `portfolio-leads`), run `functions/schema.sql` against it (`wrangler d1 execute portfolio-leads --remote --file=functions/schema.sql`), and bind it in **Pages → Settings → Functions → Bindings** as variable name **`DB`**.
+- [ ] **Set up Resend:** Verify your `.com` domain in Resend and create an API key.
+- [ ] **Create Cloudflare Turnstile widget:** Create a Managed/Invisible Turnstile widget for your `.com` domain (plus `localhost` for local testing).
+- [ ] **Add Cloudflare Pages environment secrets:**
+  - `RESEND_API_KEY` = your Resend key
+  - `RESEND_FROM` = `Yogesh Khatri <hello@yourdomain.com>` (verified domain sender)
+  - `NOTIFY_EMAIL` = your Zoho Mail address (where new leads arrive)
+  - `TURNSTILE_SECRET_KEY` = Turnstile secret key
+  - `ALLOWED_ORIGIN` = `https://yourdomain.com` (optional extra origin lock)
+- [ ] **Enable backend in `content/site.json`:** Set `"leadEndpoint": "/api/lead"` and `"turnstileSiteKey": "<your-public-sitekey>"`.
+
+### Step 4: `.com` Launch, Redirects & Google Search Console
+- [ ] **Set primary origin & clean commercial sitemap:** In `content/site.json`, update `"url": "https://yourdomain.com"` and set `"excludeLegacyUsbFromSitemap": true` (keeps `/usb-rescue/` live for users without diluting your commercial software sitemap).
+- [ ] **Test live end-to-end before announcing:** Submit Step 1 and Step 2 on `/contact/`, verify D1 row insertion + Resend notification + Turnstile check, and confirm mobile usability.
+- [ ] **Redirect old `vercel.app` host:** In `vercel.json`, replace legacy route redirects with a 1:1 catch-all `301` redirect to `https://yourdomain.com/:path*` (`"permanent": true`), then submit **Change of Address** for `vercel.app` in Google Search Console (only if `vercel.app` was indexed).
+- [ ] **Update `yogakhatri.github.io` mirror:** Because GitHub Pages does not support HTTP `301` redirects on `*.github.io`, deploy `github.io` with `SITE_URL=https://yourdomain.com` and `SITE_NOINDEX=1` (do **not** run Search Console Change of Address from `github.io`).
+- [ ] **Verify Google Indexing & Analytics:**
+  - Paste your Search Console verification token into `"googleVerification"` in `content/site.json`.
+  - Submit `https://yourdomain.com/sitemap.xml` in Google Search Console and run **URL Inspection** + **Rich Results Test** on `/`, `/services/`, `/broker-api-trading-apps/`, `/chrome-extensions/`, `/fast-seo-websites/`, `/travel-cms-automation/`, `/about/`, `/contact/`, and `/privacy/`.
+  - Optionally add `"clarityId"` in `content/site.json` for Microsoft Clarity heatmaps/recordings (automatically skips visitors with DNT/GPC enabled).
+  - Run PageSpeed Insights against live URLs to confirm field Core Web Vitals.
+
 ## Structure
 
-- `content/site.json` — identity, canonical origin, email, social links, optional résumé URL and skills.
+- `content/site.json` — identity, canonical origin, optional add-later integrations (WhatsApp, Cal.com, Cloudflare `/api/lead`, Turnstile, headshot, walkthrough video, Clarity, Search Console), and skills.
+- `content/services.json` — 3 homepage solution pillars.
+- `content/verticals.json` — 4 dedicated vertical landing pages (`/broker-api-trading-apps/`, `/chrome-extensions/`, `/fast-seo-websites/`, `/travel-cms-automation/`).
+- `content/pricing.json` — INR/USD 3-tier pricing and third-party running cost breakdown.
 - `content/projects.json` — project cards and case studies.
 - `content/tools.json` — curated tool listings.
 - `content/archive.json` — earlier work.
 - `content/guides/*.md` — guides with publication metadata.
+- `functions/api/lead.js` & `functions/schema.sql` — Cloudflare Pages Function + D1 schema for 2-step Save-First / Enrich-Second lead capture with Turnstile & Resend.
 - `assets/` — shared design, theme and progressive enhancement scripts.
-- `public/` — screenshots, favicon and the imported USB Rescue project. Contributor tests and package metadata are excluded from `dist/`.
+- `public/` — screenshots, favicon, `_headers`, `_redirects`, and the imported USB Rescue project. Contributor tests and package metadata are excluded from `dist/`.
 - `scripts/build.mjs` — static generation; `dist/` is disposable build output.
 - `vendor/marked/` — licensed Marked 17.0.5 parser, used only at build time.
 - `docs/content-inventory.md` — evidence, omitted claims and hosting decisions.
 - `docs/validation.md` — local verification results and remaining release checks.
 
-## Portfolio presentation
+## Portfolio presentation & add-later config (`content/site.json`)
 
-The homepage has three focused sections: a compact hero with an interactive 7-capability solution explorer, an AI-speed + human-supervision trust and process section, and an inline project brief builder. Primary navigation is Solutions, Work, About and Contact; Guides and Open Source remain discoverable in the footer, home quick-links, and Work directory. Existing page URLs and legacy home anchors are preserved.
+The homepage has three focused sections: a compact hero with an interactive 3-pillar solution explorer (including code rescue for existing apps), a production-reliability trust section with a concise pricing teaser linking to `/services/#pricing`, and a 2-step project brief form with a `/privacy/` notice. Primary navigation is Solutions, Work, About and Contact; four dedicated vertical pages (`/broker-api-trading-apps/`, `/chrome-extensions/`, `/fast-seo-websites/`, `/travel-cms-automation/`), Privacy, Guides and Open Source remain discoverable in Solutions and the footer.
 
-Dark mode is the default for a new visitor. The theme control cycles through system, light and dark, preserving an explicit preference. Design and spacing tokens live in `assets/style.css`; no external font or animation library is loaded. Project cards show up to three technologies; case studies include desktop/mobile or companion views, technical decisions, and explicit security/supervision notes.
+Dark mode is the default for a new visitor. The theme control cycles through system, light and dark, preserving an explicit preference. Design and spacing tokens live in `assets/style.css`; no external font or animation library is loaded.
 
-Update contact details, optional Google Search Console `googleVerification`, optional `web3formsKey`, and optional `bookingUrl` in `content/site.json`. Set `resume` to a verified public URL to expose résumé links on About; leave it `null` otherwise.
+### Optional fields in `content/site.json` (ready to fill in anytime)
 
-The redesign audit and current measurements are in `docs/redesign-audit.md` and `docs/redesign-validation.md`. Historical checks in `docs/validation.md` predate the redesign.
+- `url` — Primary origin (override with `SITE_URL=https://yourdomain.com` at build time when migrating).
+- `email` — Update from Gmail to your Zoho Mail `.com` address once ready.
+- `whatsapp` — International number (e.g. `"+9198XXXXXXXX"`) to reveal pre-filled WhatsApp CTAs.
+- `bookingUrl` — Your 15-minute Cal.com booking URL.
+- `leadEndpoint` — Set to `"/api/lead"` when deploying to Cloudflare Pages with `functions/api/lead.js` + D1 + Resend (`RESEND_API_KEY`, `RESEND_FROM`, `NOTIFY_EMAIL`, `TURNSTILE_SECRET_KEY`).
+- `turnstileSiteKey` — Cloudflare Turnstile public site key for the 2-step form.
+- `headshot` — `null`, or `{ "src": "/images/headshot.webp", "alt": "Portrait of Yogesh Khatri", "width": 400, "height": 400 }` (also populates `Person.image` JSON-LD).
+- `walkthroughVideo` — `null`, or `{ "url": "https://www.youtube.com/watch?v=...", "poster": "/images/shoonya-analyst.jpg", "title": "Product walkthrough", "duration": "75s" }` (renders a zero-LCP click-to-play facade).
+- `clarityId` — Microsoft Clarity project ID (loads deferred after page load).
+- `googleVerification` — Google Search Console verification token.
+- `excludeLegacyUsbFromSitemap` — Set `true` on your commercial `.com` build to keep `/usb-rescue/` live (`noindex`) without diluting commercial sitemap focus.
+- `noindex` — Set `true` (or `SITE_NOINDEX=1`) on legacy mirror deployments such as `github.io` while pointing `SITE_URL` cross-domain canonicals to `.com`.
+- `resume` — Public résumé URL or `null`.
 
 ## Publish a guide
 

@@ -1,0 +1,12 @@
+# Copy to wrangler.toml when deploying Cloudflare Pages + D1 locally or via Wrangler CLI.
+# In Cloudflare Pages Dashboard: Settings -> Functions -> Bindings -> add D1 database as "DB"
+# and set environment secrets: RESEND_API_KEY, RESEND_FROM, NOTIFY_EMAIL, TURNSTILE_SECRET_KEY.
+
+name = "yogakhatri-portfolio"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-10-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "portfolio-leads"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"

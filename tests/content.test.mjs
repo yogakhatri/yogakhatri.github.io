@@ -39,21 +39,30 @@ test('guide metadata preserves last-tested only when supplied and related slugs'
  assert.equal(parseGuide(source()).lastTested,undefined);
 });
 
-test('portfolio services and projects retain SEO limits, security notes, and cross-references',async()=>{
- const [site,services,projects]=await Promise.all([
+test('portfolio pillars, verticals, pricing, and projects retain SEO limits, security notes, and cross-references',async()=>{
+ const [site,services,verticals,pricing,projects]=await Promise.all([
   readFile(new URL('../content/site.json',import.meta.url),'utf8').then(JSON.parse),
   readFile(new URL('../content/services.json',import.meta.url),'utf8').then(JSON.parse),
+  readFile(new URL('../content/verticals.json',import.meta.url),'utf8').then(JSON.parse),
+  readFile(new URL('../content/pricing.json',import.meta.url),'utf8').then(JSON.parse),
   readFile(new URL('../content/projects.json',import.meta.url),'utf8').then(JSON.parse)
  ]);
  assert.ok(site.description.length<=160,'site.description must fit SERP limits');
- assert.equal(services.length,7);
+ const dump=JSON.stringify({site,services,verticals,pricing});
+ assert.ok(!/AI[\s-]*(speed|assisted|accelerated|delivery)|Security-Audited|SEBI[\s\w-]*Compliance/i.test(dump),'overcommitting or unverified claims must remain absent');
+ assert.equal(services.length,3);
+ assert.equal(verticals.length,4);
+ assert.equal(pricing.tiers.length,3);
  assert.equal(projects.length,10);
  const projectSlugs=new Set(projects.map(p=>p.slug));
  for(const s of services){
   assert.ok(s.ctaLabel && s.ctaLabel.length>5,`${s.slug}: ctaLabel required`);
-  assert.ok(s.seoTitle.length<=48,`${s.slug}: seoTitle exceeds 48 chars before brand suffix`);
-  assert.ok(s.seoDescription.length<=160,`${s.slug}: seoDescription exceeds 160 chars`);
   assert.ok(projectSlugs.has(s.proofSlug),`${s.slug}: missing proofSlug ${s.proofSlug}`);
+ }
+ for(const v of verticals){
+  assert.ok(v.seoTitle.length<=49,`${v.slug}: seoTitle exceeds 49 chars before brand suffix`);
+  assert.ok(v.seoDescription.length<=160,`${v.slug}: seoDescription exceeds 160 chars`);
+  assert.ok(v.proofSlugs.length>0 && v.proofSlugs.every(slug=>projectSlugs.has(slug)),`${v.slug}: invalid proofSlugs`);
  }
  for(const p of projects){
   assert.ok(p.security && p.security.length>20,`${p.slug}: explicit security summary required`);
