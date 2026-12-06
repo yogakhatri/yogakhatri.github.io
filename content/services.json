@@ -1,0 +1,296 @@
+[
+  {
+    "slug": "workflow-automation",
+    "tabLabel": "Automation & Extensions",
+    "ctaLabel": "Scope an automation or extension",
+    "name": "Automation & Chrome / Browser Extensions",
+    "eyebrow": "Zero manual ops · Local-first",
+    "seoTitle": "Chrome Extension & Automation Developer",
+    "seoDescription": "Hire an engineer for custom Chrome/browser extensions, full Google account & Gmail export workflows, API syncs, and reliable local automation.",
+    "summary": "Custom Chrome and browser extensions, full Google/Gmail export workflows, and automated scripts—built without unnecessary servers or third-party AI exposure.",
+    "deliverables": [
+      "Custom Chrome & browser extensions running locally in your session",
+      "Bulk Google/Gmail email & attachment exports with review-before-save",
+      "Automated CSV, spreadsheet, and multi-API workflow pipelines"
+    ],
+    "whoFor": "Operations teams, agencies, founders, and finance teams losing hours every week to manual inbox exports, browser repetition, or disconnected tools.",
+    "howItWorks": [
+      "Map your repetitive browser or API steps and define clear safety & resume states.",
+      "Build a local-first Chrome extension (zero external servers or AI) or an automated Python/Node pipeline.",
+      "Add progress counters, manual review previews, and clean CSV, JSON, or folder outputs."
+    ],
+    "proofSlug": "inboxfoundry",
+    "relatedSlugs": ["inboxfoundry", "usb-rescue"],
+    "ogImage": "/images/inboxfoundry-desktop.png",
+    "faqs": [
+      {
+        "q": "Can Chrome extensions and Gmail exporters run with zero external servers or AI?",
+        "a": "Yes. InboxFoundry runs 100% locally inside your browser session with zero AI, zero external servers, and zero analytics—so your Google account data stays on your machine."
+      },
+      {
+        "q": "Can an extension export an entire Google/Gmail view or filter specific threads?",
+        "a": "Yes. InboxFoundry can either capture everything visible in a Gmail view (All Mail, Sent, labels) or filter by From, To, Subject, attachments, or emails before you review and save."
+      },
+      {
+        "q": "Can you also build custom API integrations or replace expensive Zapier flows?",
+        "a": "Yes. Alongside browser extensions, I build Python, Node.js, Go, and Cloudflare Worker automations with proper retries, logging, and predictable hosting costs."
+      },
+      {
+        "q": "Do I own the source code after delivery?",
+        "a": "Yes. You receive the full repository, setup instructions, and ownership so your team can inspect, audit, and maintain it independently."
+      }
+    ]
+  },
+  {
+    "slug": "custom-web-apps",
+    "tabLabel": "Web & SEO",
+    "ctaLabel": "Scope a web or SEO platform",
+    "name": "Web & SEO Websites",
+    "eyebrow": "Built to rank & convert globally",
+    "seoTitle": "Web & Technical SEO Platform Developer",
+    "seoDescription": "High-speed Next.js and Astro websites built for organic Google search, price-drop comparison platforms, destination SEO hubs, and lead conversion.",
+    "summary": "Fast, search-engineered web platforms built with Astro and Next.js—from price-history comparison sites to multi-region travel SEO funnels.",
+    "deliverables": [
+      "Technical SEO architecture, JSON-LD schema, sitemaps & fast Core Web Vitals",
+      "Automated price-history tracking, comparison filters & methodology pages",
+      "Multi-region landing hubs designed for high organic lead conversion"
+    ],
+    "whoFor": "Founders, comparison/media builders, and service businesses targeting organic Google traffic and conversions without bloated WordPress plugins.",
+    "howItWorks": [
+      "Structure pages around high-intent search queries—category hubs, comparison criteria, and above-the-fold CTAs.",
+      "Separate data preparation pipelines from public rendering using Astro or Next.js for instant mobile loading.",
+      "Verify canonical tags, sitemaps, structured data, and accessibility with automated build checks."
+    ],
+    "proofSlug": "applianceadda",
+    "relatedSlugs": ["applianceadda", "travelwithyk"],
+    "ogImage": "/images/applianceadda.webp",
+    "faqs": [
+      {
+        "q": "How do you build websites that perform well in Google Search?",
+        "a": "Speed, clean semantic HTML, crawlable static/SSR routes, structured JSON-LD metadata, accurate canonicals, and helpful comparison or methodology pages built from the ground up."
+      },
+      {
+        "q": "Can you connect product databases or price-tracking pipelines?",
+        "a": "Yes. ApplianceAdda separates upstream price-history & verification pipelines from fast static Astro comparison pages across ACs, Refrigerators, Washing Machines, and TVs."
+      },
+      {
+        "q": "Can you optimize lead conversion as well as search rankings?",
+        "a": "Yes. TravelWithYK pairs dedicated regional SEO landing pages with an above-the-fold quote selector and WhatsApp conversion workflow."
+      },
+      {
+        "q": "Will my team be able to update pages and content easily?",
+        "a": "Yes. Content is stored cleanly in structured JSON/Markdown files or connected to your CMS so updates never break page layout or SEO tags."
+      }
+    ]
+  },
+  {
+    "slug": "static-business-sites",
+    "tabLabel": "Business Websites",
+    "ctaLabel": "Scope a static business website",
+    "name": "Responsive Static Business Websites",
+    "eyebrow": "Fast, trustworthy & API-extensible",
+    "seoTitle": "Responsive Static Business Website Developer",
+    "seoDescription": "Fast, responsive static websites for financial advisors, firms, and global businesses—deployed on Cloudflare/Vercel with optional custom API integrations.",
+    "summary": "Clean, professional, mobile-responsive static websites that make your business look trustworthy—easily connected to custom APIs whenever you need dynamic tools.",
+    "deliverables": [
+      "Crisp, high-trust responsive UI crafted for desktop and mobile visitors",
+      "Zero-CMS static edge hosting on Cloudflare Workers or Vercel (near-zero maintenance)",
+      "Optional API integrations (calculators, CRM forms, calendars, or live data feeds)"
+    ],
+    "whoFor": "Consultancies, financial advisors, SaaS startups, agencies, and B2B firms wanting a polished, credible website that loads instantaneously worldwide.",
+    "howItWorks": [
+      "Organize services, trust disclosures, proof points, and contact paths into a distraction-free responsive layout.",
+      "Ship clean semantic HTML/CSS/JS with zero bloated themes or vulnerable plugins.",
+      "Wire any custom APIs you specify—such as lead webhooks, booking tools, or financial calculators."
+    ],
+    "proofSlug": "wealthaxis-template",
+    "relatedSlugs": ["wealthaxis-template", "travelwithyk"],
+    "ogImage": "/images/wealthaxis.jpg",
+    "faqs": [
+      {
+        "q": "Why choose a custom static website over WordPress or heavy page builders?",
+        "a": "Custom static sites load far faster globally, have no plugin security vulnerabilities or database upkeep, and cost almost nothing to host on Cloudflare or Vercel."
+      },
+      {
+        "q": "Can you add dynamic features or APIs to a static business website?",
+        "a": "Yes. We can integrate contact forms, CRM webhooks, booking calendars, interactive calculators, or external REST APIs seamlessly while keeping pages fast."
+      },
+      {
+        "q": "Can the design reflect regulated industries like finance, legal, or healthcare?",
+        "a": "Yes. WealthAxis demonstrates dedicated advisory service routes, planning calculators, and transparent regulatory disclosure pages built for institutional trust."
+      },
+      {
+        "q": "How quickly can a responsive business website go live?",
+        "a": "Most focused multi-page business websites launch in 1–2 weeks including responsive QA, SEO metadata, and deployment on your domain."
+      }
+    ]
+  },
+  {
+    "slug": "travel-software",
+    "tabLabel": "Travel & CMS",
+    "ctaLabel": "Scope a travel or custom CMS",
+    "name": "Travel & Custom Management Systems (CMS)",
+    "eyebrow": "End-to-end trip & ops management",
+    "seoTitle": "Travel & Custom Management System Developer",
+    "seoDescription": "End-to-end travel agency and business management systems (CMS): trip pipelines, customer receivables, vendor payouts, catalogs, and mobile dashboards.",
+    "summary": "End-to-end Content and Operations Management Systems (CMS) built around real business math—from managing complete trips, hotels, cabs, and payments to tailored internal systems.",
+    "deliverables": [
+      "End-to-end workflow management (bookings, receivables, payouts & net profit)",
+      "Reusable CMS catalogs for hotels, cabs, places, sightseeing, or inventory",
+      "Role-authenticated desktop and thumb-friendly mobile operations views"
+    ],
+    "whoFor": "Travel agencies, tour operators, DMCs, and service businesses outgrowing spreadsheets that need a custom CMS/CRM built for how their team actually works.",
+    "howItWorks": [
+      "Model your real operational entities—customers, multi-vendor suppliers, installments, and reusable libraries.",
+      "Build a responsive desktop + mobile management system protected behind authentication and edge workers.",
+      "Pair cleanly with your public lead/quote website so inquiries and active operations stay aligned."
+    ],
+    "proofSlug": "travelmore-trips",
+    "relatedSlugs": ["travelmore-trips", "travelwithyk"],
+    "ogImage": "/images/travelmore-trips.jpg",
+    "faqs": [
+      {
+        "q": "Can you build custom management systems beyond travel agencies?",
+        "a": "Yes. TravelMore Trips CMS shows end-to-end entity, catalog, payment, and mobile ledger management—the exact same architecture adapts to agencies, logistics, rentals, or clinics."
+      },
+      {
+        "q": "Does the management system work cleanly on mobile phones?",
+        "a": "Yes. TravelMore Trips includes a dedicated mobile layout and bottom navigation bar so staff can check trips, reminders, and balances away from their desk."
+      },
+      {
+        "q": "Can it support USD, GBP, EUR, or multi-currency workflows?",
+        "a": "Yes. Currencies, tax fields, vendor workflows, and authentication roles are configured around your region and team requirements."
+      },
+      {
+        "q": "Is the internal system kept private behind login?",
+        "a": "Yes. The live TravelMore Trips deployment sits behind authentication while public websites like TravelWithYK handle open visitor discovery and quotes."
+      }
+    ]
+  },
+  {
+    "slug": "trading-fintech-tools",
+    "tabLabel": "Trading & Broker APIs",
+    "ctaLabel": "Scope a broker API application",
+    "name": "Trading & Broker API Applications",
+    "eyebrow": "Built to your spec · Free & paid APIs",
+    "seoTitle": "Trading & Broker API Application Developer",
+    "seoDescription": "Custom trading apps, scanners, and dashboards built on Shoonya, Upstox, and global free or paid broker APIs—with strict risk limits and paper mode.",
+    "summary": "We integrate directly with your broker's API—supporting Shoonya, Upstox, and other free or paid broker APIs—to build the exact trading desk, screener, or execution tool you describe.",
+    "deliverables": [
+      "Custom apps built on Shoonya, Upstox & global free or paid broker APIs",
+      "Live streaming watchlists, VWAP/level charts, scanners & OAuth automation",
+      "Strict risk-per-trade, daily/monthly loss caps, and paper-vs-live locks"
+    ],
+    "whoFor": "Active traders, quant researchers, and fintech builders who have clear trading rules and want a custom, reliable application built around their broker's API.",
+    "howItWorks": [
+      "Review your broker API capabilities (free tier vs paid data/order limits) and document your exact rules.",
+      "Engineer resilient WebSocket/REST streams, automated session/OAuth handling, and offline fixture tests.",
+      "Enforce explicit risk limits and Paper Mode isolation before any live order routing is ever enabled."
+    ],
+    "proofSlug": "shoonya-analyst",
+    "relatedSlugs": ["shoonya-analyst", "nse-research"],
+    "ogImage": "/images/shoonya-analyst.jpg",
+    "faqs": [
+      {
+        "q": "Which broker APIs can you build applications around?",
+        "a": "Experience includes Shoonya, Upstox (free/OAuth workflows), and NSE research pipelines, and the same Python/WebSocket/REST architecture adapts to global brokers like Alpaca or Interactive Brokers."
+      },
+      {
+        "q": "Can we build with free broker APIs or limited paid API tiers?",
+        "a": "Yes. Many brokers like Shoonya and Upstox offer free or low-cost API access, and paid APIs work cleanly within their rate and historical data limits."
+      },
+      {
+        "q": "How do you prevent accidental live orders or runaway losses?",
+        "a": "Shoonya Analyst includes hard per-trade risk limits, daily/monthly loss cutoffs, sector & open-trade limits, and an explicit Paper vs Live lock switch."
+      },
+      {
+        "q": "Do you provide trading strategies or investment advice?",
+        "a": "No. I build the engineering software, broker integrations, data checks, and risk controls around the rules you specify."
+      }
+    ]
+  },
+  {
+    "slug": "ai-finance-apps",
+    "tabLabel": "Web Apps & AI",
+    "ctaLabel": "Scope a web app or AI workflow",
+    "name": "Web Applications with Optional AI",
+    "eyebrow": "Clean core app · Optional supervised AI",
+    "seoTitle": "Custom Web App & Optional AI Developer",
+    "seoDescription": "Simple, reliable web applications like ExpenseFlow where core tracking works cleanly without AI—and optional LLM assistance stays under human review.",
+    "summary": "Simple, fast web applications for expense tracking, finance, and operations that work cleanly on their own—with the option to enable AI parsing under human supervision.",
+    "deliverables": [
+      "Clean desktop & mobile web apps with budgets, charts, and CSV exports",
+      "Optional AI assistant (local Ollama or cloud API) with editable previews",
+      "Server-side validation and SQLite / Cloudflare D1 persistence"
+    ],
+    "whoFor": "Founders and teams wanting practical software that stays fast and dependable without AI—while offering optional AI convenience with human review before saving.",
+    "howItWorks": [
+      "Build a rock-solid core web app (Go + SQLite or Cloudflare Workers + D1) where manual workflows are effortless.",
+      "Add optional AI extraction that creates a structured draft preview rather than writing blind mutations.",
+      "Validate every field server-side so numbers, categories, and balances remain 100% accurate."
+    ],
+    "proofSlug": "expenseflow",
+    "relatedSlugs": ["expenseflow", "applianceadda"],
+    "ogImage": "/images/expenseflow-desktop.png",
+    "faqs": [
+      {
+        "q": "Does ExpenseFlow require AI to work?",
+        "a": "No. ExpenseFlow is a complete, fast expense and budget manager on its own—AI parsing is completely optional and never required for daily use."
+      },
+      {
+        "q": "How do you stop optional AI features from corrupting financial numbers?",
+        "a": "AI outputs only a proposed draft preview that the user reviews and edits before saving, followed by strict server-side validation."
+      },
+      {
+        "q": "Can the optional AI run locally without paying external cloud AI APIs?",
+        "a": "Yes. ExpenseFlow supports local Ollama models for private self-hosted deployments as well as optional cloud LLM endpoints."
+      },
+      {
+        "q": "Does the app work nicely across both desktop and phone?",
+        "a": "Yes. ExpenseFlow shares a single responsive interface across desktop dashboards and mobile PWA screens."
+      }
+    ]
+  },
+  {
+    "slug": "ios-privacy-apps",
+    "tabLabel": "iOS Apps",
+    "ctaLabel": "Scope a custom iOS application",
+    "name": "Custom Native iOS Applications",
+    "eyebrow": "Built to your requirements · Native Swift",
+    "seoTitle": "Custom Native iOS Swift App Developer",
+    "seoDescription": "Hire a native Swift iOS developer to build focused iPhone apps to your exact requirements—including offline privacy tools like SafeShare.",
+    "summary": "Native iPhone applications crafted in Swift and SwiftUI to your exact specifications—like SafeShare, an offline utility for safely redacting photos and PDFs before sharing.",
+    "deliverables": [
+      "Native Swift & SwiftUI iPhone apps engineered to your requirements",
+      "Offline on-device processing (PDFKit, CoreGraphics, ImageIO) with zero cloud",
+      "Clear user safety flows, manual page review, and native iOS Share Sheet"
+    ],
+    "whoFor": "Founders, privacy-focused teams, and businesses needing clean, trustworthy native iOS applications without bloated cross-platform dependencies.",
+    "howItWorks": [
+      "Define your exact iPhone user flow, offline or API requirements, and data-privacy guarantees.",
+      "Build directly with Apple native frameworks (SwiftUI, PDFKit, CoreGraphics, ImageIO) for speed and reliability.",
+      "Test edge cases thoroughly—including review prompts, untouched originals, and clean Share Sheet export."
+    ],
+    "proofSlug": "ios-safe-share",
+    "relatedSlugs": ["ios-safe-share"],
+    "ogImage": "/images/safeshare-og.png",
+    "faqs": [
+      {
+        "q": "Can you build a custom iOS app tailored to our specific workflow?",
+        "a": "Yes. Whether you need an offline document/media utility like SafeShare or an iOS companion app for your web platform or API, apps are built cleanly in native Swift."
+      },
+      {
+        "q": "Does SafeShare send user files to any server or cloud AI?",
+        "a": "Never. SafeShare works offline with no cloud upload and no account required—using Apple on-device frameworks only."
+      },
+      {
+        "q": "How does SafeShare handle potential detection misses?",
+        "a": "It includes a dedicated manual zoom & review step on every page plus an explicit warning banner reminding users to verify exported previews before sharing."
+      },
+      {
+        "q": "Are original photos and PDFs modified?",
+        "a": "No. SafeShare saves or shares a newly protected copy while leaving your original file completely untouched."
+      }
+    ]
+  }
+]

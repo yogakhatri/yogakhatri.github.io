@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-labelledby="ios-title ios-desc">
+  <title id="ios-title">On-Device iOS PDF and Image Privacy Redaction Architecture</title>
+  <desc id="ios-desc">Offline iPhone utility pipeline: Select PDF or photo, redact sensitive blocks locally with PDFKit and CoreGraphics, strip hidden EXIF and document metadata with ImageIO, and export a clean file with zero network or AI calls.</desc>
+  <rect width="1200" height="750" fill="#0b0f14"/>
+  <rect x="44" y="44" width="1112" height="662" rx="20" fill="#111823" stroke="#253042" stroke-width="2"/>
+  <text x="88" y="106" fill="#70b8ea" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" font-weight="600" letter-spacing="2">NATIVE IOS UTILITY · 100% ON-DEVICE · ZERO NETWORK</text>
+  <text x="88" y="154" fill="#edf2f7" font-family="system-ui, -apple-system, sans-serif" font-size="36" font-weight="700">Safe PDF &amp; Image Redaction Pipeline</text>
+  <text x="88" y="190" fill="#a7b0be" font-family="system-ui, -apple-system, sans-serif" font-size="20">Only Apple native frameworks (PDFKit, CoreGraphics, ImageIO) — no servers, tracking, or cloud AI.</text>
+
+  <!-- Step 1 -->
+  <rect x="88" y="246" width="308" height="284" rx="16" fill="#17212e" stroke="#253042" stroke-width="2"/>
+  <text x="116" y="290" fill="#70b8ea" font-family="ui-monospace, monospace" font-size="15" font-weight="700">01 / IMPORT LOCALLY</text>
+  <text x="116" y="330" fill="#edf2f7" font-family="system-ui, sans-serif" font-size="24" font-weight="650">PDFs &amp; Photos</text>
+  <text x="116" y="372" fill="#a7b0be" font-family="system-ui, sans-serif" font-size="17">• ID cards, invoices, statements</text>
+  <text x="116" y="404" fill="#a7b0be" font-family="system-ui, sans-serif" font-size="17">• Files &amp; Photos picker access</text>
+  <text x="116" y="436" fill="#a7b0be" font-family="system-ui, sans-serif" font-size="17">• Zero background uploads</text>
+  <rect x="116" y="468" width="168" height="34" rx="8" fill="#152b3b"/>
+  <text x="132" y="490" fill="#70b8ea" font-family="ui-monospace, monospace" font-size="14">UIDocumentPicker</text>
+
+  <path d="M408 388h32m-10-10 12 10-12 10" stroke="#70b8ea" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Step 2 -->
+  <rect x="448" y="246" width="308" height="284" rx="16" fill="#17212e" stroke="#70b8ea" stroke-width="2"/>
+  <text x="476" y="290" fill="#70b8ea" font-family="ui-monospace, monospace" font-size="15" font-weight="700">02 / REDACT &amp; FLATTEN</text>
+  <text x="476" y="330" fill="#edf2f7" font-family="system-ui, sans-serif" font-size="24" font-weight="650">Strip Sensitive Data</text>
+  <text x="476" y="372" fill="#a7b0be" font-family="system-ui, sans-serif" font-size="16">• Permanent black-box burn-in</text>
+  <text x="476" y="404" fill="#a7b0be" font-family="system-ui, sans-serif" font-size="16">• Remove GPS, EXIF &amp; author tags</text>
+  <text x="476" y="436" fill="#a7b0be" font-family="system-ui, sans-serif" font-size="16">• Flatten pages &amp; erase text layers</text>
+  <rect x="476" y="468" width="218" height="34" rx="8" fill="#152b3b"/>
+  <text x="492" y="490" fill="#70b8ea" font-family="ui-monospace, monospace" font-size="14">PDFKit · CoreGraphics</text>
+
+  <path d="M768 388h32m-10-10 12 10-12 10" stroke="#70b8ea" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Step 3 -->
+  <rect x="808" y="246" width="308" height="284" rx="16" fill="#17212e" stroke="#253042" stroke-width="2"/>
+  <text x="836" y="290" fill="#70b8ea" font-family="ui-monospace, monospace" font-size="15" font-weight="700">03 / SAFE EXPORT</text>
+  <text x="836" y="330" fill="#edf2f7" font-family="system-ui, sans-serif" font-size="24" font-weight="650">Ready to Share</text>
+  <text x="836" y="372" fill="#a7b0be" font-family="system-ui, sans-serif" font-size="17">• Clean copy via iOS Share Sheet</text>
+  <text x="836" y="404" fill="#a7b0be" font-family="system-ui, sans-serif" font-size="17">• Originals untouched on device</text>
+  <text x="836" y="436" fill="#a7b0be" font-family="system-ui, sans-serif" font-size="17">• Works in Airplane Mode</text>
+  <rect x="836" y="468" width="174" height="34" rx="8" fill="#152b3b"/>
+  <text x="852" y="490" fill="#70b8ea" font-family="ui-monospace, monospace" font-size="14">ImageIO · ShareKit</text>
+
+  <!-- Bottom Guarantee Bar -->
+  <rect x="88" y="566" width="1028" height="92" rx="14" fill="#0b0f14" stroke="#253042" stroke-width="1.5"/>
+  <text x="116" y="606" fill="#edf2f7" font-family="system-ui, sans-serif" font-size="18" font-weight="600">Privacy Architecture Overview (Diagram — No AI, No Cloud Processing, No Analytics)</text>
+  <text x="116" y="636" fill="#a7b0be" font-family="system-ui, sans-serif" font-size="16">Built with Swift &amp; SwiftUI using native iPhone hardware rendering so sensitive documents never leave your device.</text>
+</svg>

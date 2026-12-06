@@ -1,45 +1,91 @@
 [
   {
+    "name": "InboxFoundry",
+    "category": "Chrome Extension · Local-First",
+    "platform": "Chrome / Chromium Extension",
+    "stack": [
+      "JavaScript",
+      "Local Storage",
+      "Zero AI"
+    ],
+    "status": "Product v0.1.0",
+    "description": "Exports your active Gmail view or filtered emails and attachments locally in Chrome with zero AI, zero external servers, and review before saving.",
+    "href": "/projects/inboxfoundry/",
+    "action": "View case study"
+  },
+  {
+    "name": "Shoonya Analyst",
+    "category": "Trading & Broker APIs",
+    "platform": "Python / Web Desk",
+    "stack": [
+      "Python",
+      "Shoonya API",
+      "Risk Controls"
+    ],
+    "status": "Workstation",
+    "description": "Intraday scanner, VWAP/level charting, and automated paper/live order engine built on Shoonya's broker API with enforceable daily loss limits.",
+    "href": "/projects/shoonya-analyst/",
+    "action": "View case study"
+  },
+  {
+    "name": "SafeShare (iOS)",
+    "category": "Custom iOS App",
+    "platform": "iPhone (Native Swift)",
+    "stack": [
+      "Swift",
+      "PDFKit",
+      "ImageIO"
+    ],
+    "status": "Offline On-Device Utility",
+    "description": "Hides private details from photos, images, and PDFs completely offline—no cloud upload, no account, and page-by-page review before sharing.",
+    "href": "/projects/ios-safe-share/",
+    "action": "View case study"
+  },
+  {
+    "name": "NSE Research Engine",
+    "category": "Quantitative Screener",
+    "platform": "Python 3.11+",
+    "stack": [
+      "Python",
+      "Streamlit"
+    ],
+    "status": "Open Source",
+    "description": "Peer-relative equity scoring with strict data-completeness gates and an offline sample fixture. Outputs require manual due diligence.",
+    "href": "https://github.com/yogakhatri/nse_screener",
+    "action": "View repository",
+    "secondary": {
+      "label": "Case study",
+      "href": "/projects/nse-research/"
+    }
+  },
+  {
     "name": "USB Rescue",
-    "category": "Troubleshooting",
+    "category": "Interactive Guide App",
     "platform": "Windows / macOS / Linux",
     "stack": [
       "JavaScript",
       "Markdown"
     ],
-    "status": "Interactive guide",
-    "description": "USB diagnosis plus a dedicated English/Hindi write-protection wizard, illustrated repair guide and coverage audit.",
+    "status": "Interactive App",
+    "description": "English & Hindi interactive troubleshooting app showing how to diagnose 22 USB problems and safely resolve write-protection.",
     "href": "/usb-rescue/",
-    "action": "Start diagnosis",
+    "action": "Open USB Rescue",
     "secondary": {
       "label": "Write-protection guide",
       "href": "/guides/usb-write-protection/"
     }
   },
   {
-    "name": "NSE Research Engine",
-    "category": "Data & research",
-    "platform": "Python 3.11+",
-    "stack": [
-      "Python",
-      "Streamlit"
-    ],
-    "status": "Research tool",
-    "description": "Peer-relative scoring with risk gates and a documented offline demo. Outputs require manual research.",
-    "href": "https://github.com/yogakhatri/nse_screener",
-    "action": "View repository"
-  },
-  {
     "name": "Upstox OAuth Utility",
-    "category": "Automation",
+    "category": "Broker API Automation",
     "platform": "Python / Chrome",
     "stack": [
       "Python",
       "Selenium",
-      "OAuth 2.0"
+      "Upstox API"
     ],
-    "status": "Documentation needs review",
-    "description": "Browser-assisted authorization-code exchange for the Upstox API. The repository README still contains setup placeholders; review the source before use.",
+    "status": "Open Source Utility",
+    "description": "Browser-assisted OAuth authorization-code exchange for the Upstox broker API. Review repository setup before running.",
     "href": "https://github.com/yogakhatri/upstox-token-generator",
     "action": "View source"
   }

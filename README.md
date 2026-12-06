@@ -31,11 +31,11 @@ Open `http://localhost:4173`. `npm run dev` builds once and starts the preview; 
 
 ## Portfolio presentation
 
-The homepage has four sections: hero, selected work, About/expertise and contact. Primary navigation is Work, About and Contact; Guides and Open Source remain in the footer and project directory. Existing page URLs and legacy home anchors are preserved.
+The homepage has three focused sections: a compact hero with an interactive 7-capability solution explorer, an AI-speed + human-supervision trust and process section, and an inline project brief builder. Primary navigation is Solutions, Work, About and Contact; Guides and Open Source remain discoverable in the footer, home quick-links, and Work directory. Existing page URLs and legacy home anchors are preserved.
 
-Dark mode is the default for a new visitor. The theme control cycles through system, light and dark, preserving an explicit preference. Design and spacing tokens live in `assets/style.css`; no external font or animation library is loaded. Project cards show up to three technologies; case studies retain the full technical content.
+Dark mode is the default for a new visitor. The theme control cycles through system, light and dark, preserving an explicit preference. Design and spacing tokens live in `assets/style.css`; no external font or animation library is loaded. Project cards show up to three technologies; case studies include desktop/mobile or companion views, technical decisions, and explicit security/supervision notes.
 
-Update contact details in `content/site.json`. Set `resume` to a verified public URL to expose résumé links on Home and About; leave it `null` otherwise. No portrait or availability claim is assumed.
+Update contact details, optional Google Search Console `googleVerification`, optional `web3formsKey`, and optional `bookingUrl` in `content/site.json`. Set `resume` to a verified public URL to expose résumé links on About; leave it `null` otherwise.
 
 The redesign audit and current measurements are in `docs/redesign-audit.md` and `docs/redesign-validation.md`. Historical checks in `docs/validation.md` predate the redesign.
 

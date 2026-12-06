@@ -1,14 +1,14 @@
 [
   {
+    "name": "TravelMore (Earlier 2026 Build)",
+    "kind": "Migrated to TravelWithYK",
+    "summary": "Earlier Next.js trip discovery and route planner at travelmore.net.in prior to evolving into travelwithyk.com.",
+    "href": "https://www.travelmore.net.in/"
+  },
+  {
     "name": "Jai Sundha Mata Tour & Travels",
     "kind": "Earlier client work",
     "summary": "A travel business website with service discovery and responsive navigation.",
     "href": "https://ssme.vercel.app/"
-  },
-  {
-    "name": "Learn Alphabets",
-    "kind": "Earlier learning tool",
-    "summary": "An alphabet learning experience with visual associations and audio-assisted practice.",
-    "href": "https://learn-by-play.vercel.app/learn-alphabets.html"
   }
 ]

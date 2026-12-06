@@ -7,9 +7,9 @@ const phase = process.argv[2] || 'after';
 assert.match(phase, /^[a-z0-9-]+$/, 'Use a simple capture label');
 const destination = path.resolve(__dirname, '../artifacts/redesign', phase);
 const base = process.env.BASE_URL || 'http://127.0.0.1:4173';
-const routes = ['/', '/projects/', '/about/', '/contact/', '/guides/', '/tools/',
-  '/projects/applianceadda/', '/projects/travelmore/', '/projects/expenseflow/',
-  '/projects/nse-research/', '/projects/usb-rescue/', '/guides/usb-troubleshooting/'];
+const routes = ['/', '/services/', '/services/workflow-automation/', '/projects/', '/about/', '/contact/', '/guides/', '/tools/',
+  '/projects/inboxfoundry/', '/projects/travelmore-trips/', '/projects/shoonya-analyst/', '/projects/expenseflow/',
+  '/projects/applianceadda/', '/projects/travelwithyk/', '/projects/nse-research/', '/projects/usb-rescue/', '/guides/usb-troubleshooting/'];
 const sizes = [[360, 800], [390, 844], [768, 1024], [1440, 900], [1920, 1080]];
 (async () => {
   await fs.mkdir(destination, { recursive: true });
@@ -24,8 +24,10 @@ const sizes = [[360, 800], [390, 844], [768, 1024], [1440, 900], [1920, 1080]];
       for (const route of routes) {
         const response = await page.goto(base + route);
         assert.equal(response.status(), 200, route);
-        await page.locator('img').evaluateAll(images => images.forEach(image => image.loading = 'eager'));
-        await page.waitForFunction(() => [...document.images].every(image => image.complete));
+        await page.locator('img').evaluateAll(async images => {
+          images.forEach(image => { image.loading = 'eager'; });
+          await Promise.all(images.map(image => image.decode().catch(() => {})));
+        });
         const result = await page.evaluate(() => ({
           width: innerWidth, scrollWidth: document.documentElement.scrollWidth,
           height: document.documentElement.scrollHeight,

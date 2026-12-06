@@ -1,50 +1,104 @@
 {
   "name": "Yogesh Khatri",
+  "alternateName": "yogakhatri",
   "url": "https://yogakhatri.github.io",
-  "email": "thebotnet@duck.com",
+  "email": "khatriyoga@gmail.com",
   "github": "https://github.com/yogakhatri",
   "linkedin": "https://www.linkedin.com/in/yogakhatri",
-  "headline": "I build reliable web products and practical software.",
-  "description": "I design and develop web applications, APIs, automation tools and data-driven systems — from concept to deployment.",
+  "role": "Independent Software & Automation Engineer",
+  "availability": "Available for select client projects",
+  "location": "Global Remote · US / UK / EU / APAC / India",
+  "regions": "India · Working remotely with US, UK, EU, APAC & Indian clients",
+  "headline": "Custom software, extensions & web platforms — shipped end-to-end.",
+  "description": "Chrome extensions, SEO sites, responsive business websites, custom CMS platforms, broker API trading apps, optional-AI web apps, and native iOS utilities.",
+  "googleVerification": "",
+  "web3formsKey": "",
+  "bookingUrl": "",
+  "trustSignals": [
+    {
+      "kicker": "01 / AI SPEED + HUMAN SUPERVISION",
+      "label": "Built Fast, Supervised Line-by-Line",
+      "detail": "I use AI-assisted tooling to ship faster, while personally supervising architecture, edge cases, security checks, and final QA."
+    },
+    {
+      "kicker": "02 / SECURITY & PRIVACY BY DESIGN",
+      "label": "Verified Guardrails on Every App",
+      "detail": "Local-first browser extensions, offline iOS processing, server-side input validation, and hard trading risk limits—zero shortcuts."
+    },
+    {
+      "kicker": "03 / INTERNATIONAL TIMEZONE OVERLAP",
+      "label": "US, UK, EU & APAC Remote Overlap",
+      "detail": "Based in IST (UTC+5:30) with 4–5 hours daily live overlap for UK/EU mornings and overnight sprint progress for US teams."
+    },
+    {
+      "kicker": "04 / COMPLETE HANDOVER",
+      "label": "100% Source Code & IP Ownership",
+      "detail": "Delivered cleanly in your Git repository, deployed to your Vercel, Cloudflare, or cloud account with clear documentation."
+    }
+  ],
+  "processSteps": [
+    {
+      "step": "01",
+      "title": "Clarify requirements",
+      "text": "Send a short brief or API spec in plain English. We align on user goals, security boundaries, and realistic milestones."
+    },
+    {
+      "step": "02",
+      "title": "Build under supervision",
+      "text": "Rapid AI-accelerated execution combined with strict human code review, safety validation, and iterative live previews."
+    },
+    {
+      "step": "03",
+      "title": "Verify & hand over",
+      "text": "Automated checks, deployment on your own infrastructure, documentation, and full repository ownership."
+    }
+  ],
   "skills": [
     {
-      "title": "Frontend",
+      "title": "Web & Static Sites",
       "items": [
+        "Next.js",
+        "Astro",
         "Angular",
         "TypeScript",
-        "JavaScript",
-        "Astro"
+        "Responsive SEO UI"
       ]
     },
     {
-      "title": "Backend",
+      "title": "Backend, CMS & APIs",
       "items": [
         "Node.js",
         "NestJS",
         "Express",
-        "Go"
+        "Go",
+        "Python"
       ]
     },
     {
-      "title": "Databases",
+      "title": "Extensions, Trading & AI",
       "items": [
-        "MongoDB",
-        "SQLite"
+        "Chrome / Browser Extensions",
+        "Broker APIs (Shoonya, Upstox & Global)",
+        "Optional Supervised AI (Ollama / LLMs)",
+        "Price & Data Pipelines"
       ]
     },
     {
-      "title": "Automation",
+      "title": "Mobile & Databases",
       "items": [
-        "Python",
-        "API integrations"
+        "Native iOS (Swift / SwiftUI / PDFKit)",
+        "SQLite",
+        "Cloudflare D1",
+        "MongoDB"
       ]
     },
     {
-      "title": "Deployment",
+      "title": "Cloud & Security",
       "items": [
-        "Docker",
+        "Cloudflare Workers",
         "Vercel",
-        "Cloudflare"
+        "GitHub Actions",
+        "Docker"
       ]
     }
   ],

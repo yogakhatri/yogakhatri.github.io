@@ -27,7 +27,8 @@ export function parseGuide(source, filename = 'guide') {
   if (meta.image && !meta.imageAlt) throw new Error(`${filename}: image requires descriptive imageAlt`);
   if (meta.action) { safeUrl(meta.action.href); if (!meta.action.label) throw new Error(`${filename}: action label required`); }
   const rendered = renderMarkdown(match[2]);
-  return { ...meta, ...rendered, minutes: Math.max(1, Math.ceil(match[2].split(/\s+/).length / 200)) };
+  const words = match[2].trim().split(/\s+/).filter(Boolean).length;
+  return { ...meta, ...rendered, words, minutes: Math.max(1, Math.ceil(words / 200)) };
 }
 
 export function renderMarkdown(source) {

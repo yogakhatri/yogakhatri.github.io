@@ -1,6 +1,7 @@
 ---
 {
   "slug": "usb-write-protection",
+  "seoTitle": "Fix a Write-Protected USB Drive Safely",
   "title": "Fix a write-protected USB: checks, commands and repair limits",
   "description": "A staged write-protection guide for Windows, macOS and Linux, with original screenshots, backup checks and a controller-specific repair case.",
   "platform": "Windows · macOS · Linux",

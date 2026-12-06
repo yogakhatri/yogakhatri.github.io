@@ -1,6 +1,7 @@
 ---
 {
   "slug": "usb-troubleshooting",
+  "seoTitle": "How to Fix USB & Pendrive Problems",
   "title": "How to fix USB and pendrive problems",
   "description": "Identify your USB symptoms, protect your files and follow the right troubleshooting path on Windows, macOS or Linux.",
   "platform": "Windows · macOS · Linux · Phone / TV",

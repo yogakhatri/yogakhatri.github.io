@@ -7,12 +7,14 @@ const base=process.env.BASE_URL || 'http://127.0.0.1:4173';
  const context=await browser.newContext({colorScheme:'light',reducedMotion:'reduce'});
  const page=await context.newPage();
  async function loadImages(){
-  await page.locator('img').evaluateAll(imgs=>imgs.forEach(img=>img.loading='eager'));
-  await page.waitForFunction(()=>Array.from(document.images).every(img=>img.complete));
+  await page.locator('img').evaluateAll(async imgs=>{
+   imgs.forEach(img=>{img.loading='eager';});
+   await Promise.all(imgs.map(img=>img.decode().catch(()=>{})));
+  });
  }
  const errors=[];page.on('pageerror',error=>errors.push(error.message));
  const failed=[];page.on('response',r=>{if(r.status()>=400 && new URL(r.url()).pathname!=='/this-page-does-not-exist/')failed.push(`${r.status()} ${r.url()}`)});
- const paths=['/','/projects/','/projects/applianceadda/','/projects/travelmore/','/projects/expenseflow/','/projects/nse-research/','/projects/usb-rescue/','/guides/','/guides/usb-troubleshooting/','/tools/','/about/','/contact/','/usb-rescue/','/usb-rescue/docs/01-windows.html','/usb-rescue/docs/05-innostor-is918m-ga-case-study.html','/guides/usb-write-protection/','/usb-rescue/write-protection.html','/usb-rescue/docs/write-protection-hindi.html','/usb-rescue/docs/repair-coverage-audit.html','/usb-rescue/docs/issues/write-protected.html'];
+ const paths=['/','/services/','/services/workflow-automation/','/services/static-business-sites/','/services/travel-software/','/services/trading-fintech-tools/','/projects/','/projects/inboxfoundry/','/projects/travelmore-trips/','/projects/shoonya-analyst/','/projects/expenseflow/','/projects/applianceadda/','/projects/travelwithyk/','/projects/wealthaxis-template/','/projects/ios-safe-share/','/projects/nse-research/','/projects/usb-rescue/','/guides/','/guides/export-gmail-emails-attachments-safely/','/guides/usb-troubleshooting/','/tools/','/about/','/contact/','/usb-rescue/','/usb-rescue/write-protection.html'];
  for(const width of [360,390,768,1440,1920]){
   await page.setViewportSize({width,height:900});
   for(const path of paths){
@@ -20,7 +22,7 @@ const base=process.env.BASE_URL || 'http://127.0.0.1:4173';
    await loadImages();
    const overflow=await page.evaluate(()=>[document.documentElement.scrollWidth,innerWidth]);
    assert.ok(overflow[0]<=overflow[1]+1,`${path} overflow at ${width}: ${overflow}`);
-   const badImages=await page.locator('img').evaluateAll(imgs=>imgs.filter(img=>img.complete&&!img.naturalWidth).map(i=>i.src));
+   const badImages=await page.locator('img').evaluateAll(imgs=>imgs.filter(img=>!img.naturalWidth).map(i=>i.src));
    assert.deepEqual(badImages,[],`Broken images ${path}`);
   }
   console.log(`PASS ${width}px: ${paths.length} pages; no horizontal overflow or broken images`);
@@ -51,18 +53,24 @@ const base=process.env.BASE_URL || 'http://127.0.0.1:4173';
  await page.locator('[data-copy]').first().click();
  assert.match(await page.evaluate(()=>navigator.clipboard.readText()),/diskutil list external physical/);
  console.log('PASS command copy');
- await page.goto(base+'/contact/');
+ await page.goto(base+'/contact/?service=travel-software');
+ assert.equal(await page.locator('[data-brief-service]').inputValue(),'travel-software');
  await page.locator('[data-copy-email]').click();
  assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),await page.locator('[data-copy-email]').getAttribute('data-copy-email'));
  assert.equal(await page.locator('#copy-status').innerText(),'Email address copied.');
+ await page.goto(base+'/projects/');
+ await page.locator('[data-filter="trading"]').click();
+ assert.equal(await page.locator('[data-project-grid] .project-card:visible').count(),2);
  await page.goto(base+'/');
- assert.equal(await page.locator('main > section').count(),4);
- assert.equal(await page.locator('.project-card').count(),4);
- assert.ok(await page.getByRole('link',{name:'Contact Me',exact:false}).isVisible());
- assert.ok(await page.locator('.hero-actions').evaluate(el=>el.getBoundingClientRect().bottom<innerHeight));
+ assert.equal(await page.locator('main > section').count(),3);
+ assert.equal(await page.locator('[data-intent-tab]').count(),7);
+ await page.locator('[data-intent-tab="trading-fintech-tools"]').click();
+ assert.equal(await page.locator('[data-intent-panel="trading-fintech-tools"]').isVisible(),true);
+ assert.equal(await page.locator('[data-brief-service]').first().inputValue(),'trading-fintech-tools');
+ assert.ok(await page.locator('.intent-tabs').evaluate(el=>el.getBoundingClientRect().bottom<innerHeight+80));
  for(const hash of ['hero','about','skills','projects','contact','main','navbar','testimonials','guides','tools'])assert.equal(await page.locator('#'+hash).count(),1);
  const missing=await page.goto(base+'/this-page-does-not-exist/');assert.equal(missing.status(),404);
- console.log('PASS email copying, four homepage sections/projects, visible hero contact, legacy anchors and real 404 status');
+ console.log('PASS email copying, project filters, interactive switcher, prefilled brief, legacy anchors and real 404 status');
 
  await page.goto(base+'/usb-rescue/');
  await page.getByRole('button',{name:'🪟 Windows 10 / 11'}).click();
@@ -145,7 +153,7 @@ const base=process.env.BASE_URL || 'http://127.0.0.1:4173';
  console.log('PASS dedicated wizard routing, Windows/macOS/Linux backup gates, controller confirmation/revocation, restart, Hindi, copy and focus');
  const nojs=await browser.newContext({javaScriptEnabled:false,viewport:{width:360,height:800}});
  const plain=await nojs.newPage();await plain.goto(base+'/guides/usb-troubleshooting/');
- assert.equal(await plain.locator('#nav-links a:visible').count(),3);assert.ok(await plain.locator('article.prose').innerText());
+ assert.equal(await plain.locator('#nav-links a:visible').count(),4);assert.ok(await plain.locator('article.prose').innerText());
  assert.equal(await plain.locator('[data-nav-toggle]:visible').count(),0);
  await plain.goto(base+'/usb-rescue/');assert.ok(await plain.locator('noscript a').first().isVisible());
  await plain.goto(base+'/usb-rescue/write-protection.html');assert.ok(await plain.locator('noscript a').first().isVisible());

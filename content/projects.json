@@ -1,267 +1,576 @@
 [
   {
-    "slug": "applianceadda",
-    "name": "ApplianceAdda",
-    "kind": "Independent product",
+    "slug": "inboxfoundry",
+    "name": "InboxFoundry",
+    "kind": "Chrome extension",
+    "category": "automation",
     "featured": true,
-    "eyebrow": "Product engineering / Data quality",
-    "summary": "An appliance research platform that turns scattered specifications into useful buying decisions.",
+    "portrait": false,
+    "eyebrow": "Chrome Extension / Local-first Gmail exporter",
+    "summary": "A Chrome extension (zero AI, zero servers) that lets you export an entire Google/Gmail view or targeted emails and attachments locally after review.",
+    "seoDescription": "Chrome extension to export an entire Gmail view or filtered emails and attachments locally in your browser—with zero AI, zero accounts, and zero servers.",
+    "outcome": "Replaces tedious manual downloading and risky third-party cloud OAuth apps with a 100% local two-step Search → Review & Save Chrome workflow.",
+    "security": "Zero AI, zero backend servers, zero analytics, and zero external API keys. Captured mail remains strictly inside local browser storage until reviewed, saved, and cleared, with explicit upfront consent on Gmail read-status behavior.",
+    "guideSlug": "export-gmail-emails-attachments-safely",
+    "os": "Chrome, Edge, Brave (Browser Extension)",
+    "schemaCategory": "UtilitiesApplication",
     "stack": [
-      "Astro",
-      "TypeScript",
-      "Data pipelines"
+      "Chrome Extension",
+      "JavaScript",
+      "Local Storage"
     ],
-    "image": "/images/applianceadda.webp",
-    "imageAlt": "ApplianceAdda home page showing appliance search and category discovery.",
-    "imageNote": "Live product screenshot, captured October 2026.",
-    "live": "https://applianceadda.in/",
-    "evidence": [
-      {
-        "label": "Explore the live catalogue",
-        "url": "https://applianceadda.in/"
-      },
-      {
-        "label": "Read the scoring methodology",
-        "url": "https://applianceadda.in/methodology"
-      }
-    ],
-    "problem": "Appliance research involves inconsistent specifications, confusing model variants and retailer information that changes over time. A product listing alone does not tell someone whether an appliance fits their needs.",
-    "approach": "Separate product identity, catalogue visibility and recommendation eligibility. Organize browsing around practical requirements, then use evidence quality and category-specific rules to decide which products can be ranked.",
+    "image": "/images/inboxfoundry-desktop.png",
+    "imageSmall": "/images/inboxfoundry-desktop-600.png",
+    "imageAlt": "InboxFoundry desktop Chrome extension interface showing live export counters, zero-server privacy notice, full-view export, and search filters.",
+    "imageNote": "InboxFoundry v0.1.0 desktop Chrome extension view — runs locally inside your browser with zero AI or servers.",
+    "imageWidth": 819,
+    "imageHeight": 681,
+    "secondaryImage": "/images/inboxfoundry.png",
+    "secondaryImageAlt": "InboxFoundry compact panel layout showing consent checklist, two-step workflow, and From/To/Subject filters.",
+    "secondaryImageNote": "Compact side-panel extension layout for narrower browser windows.",
+    "secondaryImageWidth": 429,
+    "secondaryImageHeight": 924,
+    "problem": "Exporting an entire Gmail view or specific client threads and attachments normally forces tedious manual downloading or granting broad Google account access to third-party cloud servers.",
+    "approach": "Build a clean Chrome extension using zero AI and zero external servers: it works directly inside your active Gmail tab, lets you save everything in the current Gmail view (All Mail, Sent, or any label) or apply filters, and separates Search from Review & Save.",
     "decisions": [
       {
-        "title": "Eligibility before ranking",
-        "text": "A high score cannot compensate for a missing mandatory requirement. Product fit and evidence quality are evaluated before recommendation placement."
+        "title": "Zero AI & zero-server privacy",
+        "text": "InboxFoundry uses no AI models, no backend server, no account, and no analytics. Every conversation and attachment stays on your own computer."
       },
       {
-        "title": "Publish static pages",
-        "text": "Astro produces pages at build time. Product data preparation stays separate from browsing, keeping the public interface lightweight."
+        "title": "Full account view or filtered export",
+        "text": "Supports one-click capture of everything visible in your Gmail view (Attachments, Emails, or Both) as well as granular From, To, Subject, and scope filters."
       },
       {
-        "title": "Keep uncertainty visible",
-        "text": "Missing or conflicting specifications remain explicit. Retailer availability and price freshness influence what can be recommended."
+        "title": "Explicit operational transparency",
+        "text": "Before the first export, users confirm clear operational notices—including that Gmail marks opened threads as read—while live counters track opened, matched, unreadable, and saved files."
       }
     ],
     "results": [
-      "17 appliance categories are visible in the public catalogue.",
-      "Visitors can search models, compare products and explore requirement-based pages.",
-      "The published methodology explains evidence handling and ranking rules."
+      "Exports attachments only, email conversations only, or both in a single resumable Chrome session.",
+      "Live status telemetry across opened, matched, unmatched, unreadable, saved files, and file errors.",
+      "Zero external OAuth servers or cloud data retention."
     ],
-    "limitations": "Product evidence and retailer information need ongoing review. Catalogue size is not a measure of recommendation accuracy; no traffic or conversion claims are made here.",
-    "lesson": "Treat visibility, eligibility and confidence as separate decisions. Clear data rules make a comparison product easier to explain and maintain.",
-    "imageWidth": 1200,
-    "imageHeight": 750,
-    "imageSmall": "/images/applianceadda-600.webp"
+    "limitations": "Version 0.1.0 runs inside the active desktop Chrome/Gmail tab rather than unattended background execution; opening threads updates Gmail read state.",
+    "lesson": "For Google account data, a deterministic Chrome extension with zero AI and zero servers earns immediate trust.",
+    "evidence": []
   },
   {
-    "slug": "travelmore",
-    "name": "TravelMore",
-    "kind": "Client product",
+    "slug": "travelmore-trips",
+    "name": "TravelMore Trips CMS",
+    "kind": "Management system (CMS)",
+    "category": "travel",
     "featured": true,
-    "eyebrow": "Web product / Travel planning",
-    "summary": "A travel discovery and trip-planning experience built around routes, dates and practical choices.",
+    "eyebrow": "Travel & CMS / End-to-end trip management",
+    "summary": "An end-to-end travel content and operations management system (CMS) built to manage trips, customer receivables, hotel and cab vendor payables, and confirmed profit.",
+    "seoDescription": "End-to-end travel agency Content & Operations Management System (CMS) for trips, customer receivables, hotel/cab vendor payables, and mobile cashflow.",
+    "outcome": "Replaces scattered spreadsheets with an end-to-end management system already running in production—ready to adapt into custom CMS platforms for other businesses.",
+    "security": "Protected behind mandatory agency login (/login), strict separation between customer receivables and vendor payables, and edge-isolated execution on Cloudflare Workers.",
+    "guideSlug": "travel-agency-website-and-operations-crm",
+    "os": "Web, Cloudflare Workers",
+    "schemaCategory": "BusinessApplication",
     "stack": [
-      "Next.js",
+      "Cloudflare Workers",
       "TypeScript",
-      "Responsive UX"
+      "Custom CMS"
     ],
-    "image": "/images/travelmore.webp",
-    "imageAlt": "TravelMore live website showing its India trip planner and destination discovery.",
-    "imageNote": "Live product screenshot, captured October 2026.",
-    "live": "https://www.travelmore.net.in/",
-    "evidence": [
-      {
-        "label": "Explore the live product",
-        "url": "https://www.travelmore.net.in/"
-      }
-    ],
-    "problem": "Travellers need to understand destinations and realistic routes before starting an enquiry. A catalogue of packages alone leaves the important planning decisions unresolved.",
-    "approach": "Connect destination discovery with route ideas and a planner that collects dates and travellers. Make human assistance available after the visitor has useful trip context.",
+    "image": "/images/travelmore-trips.jpg",
+    "imageSmall": "/images/travelmore-trips-600.jpg",
+    "imageAlt": "TravelMore Trips CMS desktop dashboard showing upcoming trips, customer receivables, supplier payables, profit metrics, and weekly cashflow chart.",
+    "imageNote": "Desktop view of TravelMore Trips CMS deployed on Cloudflare Workers (demonstration trip data shown).",
+    "imageWidth": 1024,
+    "imageHeight": 813,
+    "secondaryImage": "/images/travelmore-trips-mobile.png",
+    "secondaryImageAlt": "TravelMore Trips CMS mobile responsive dashboard with bottom navigation for Home, Trips, New Trip, Payments, and Library.",
+    "secondaryImageNote": "Mobile view with thumb-friendly bottom navigation for checking trips and payments on the go.",
+    "secondaryImageWidth": 330,
+    "secondaryImageHeight": 717,
+    "live": "https://travelmore-trips.khatriyoga.workers.dev",
+    "liveLabel": "Live CMS (agency login)",
+    "problem": "Managing a trip end-to-end across customer deposits, partial installments, hotel confirmations, cab schedules, and supplier payouts quickly breaks down in spreadsheets and generic CRMs.",
+    "approach": "Build a complete end-to-end Content & Operations Management System (CMS) pairing a reusable catalog (places, sightseeing, hotels, cab providers) with live trip financial tracking on both desktop and mobile.",
     "decisions": [
       {
-        "title": "Use structured travel content",
-        "text": "Destination hubs, route ideas and guides give visitors several ways into the planning journey. Shared content models support consistent page layouts."
+        "title": "End-to-end trip & cashflow visibility",
+        "text": "The dashboard puts urgent collection tasks, 'Customers owe you' vs 'You owe hotels & cabs', confirmed profit, and an 8-week payment chart front and center."
       },
       {
-        "title": "Collect context before enquiry",
-        "text": "Planning choices feed a prepared enquiry. This reduces the amount of trip context visitors must repeat when asking for help."
+        "title": "Reusable structured CMS library",
+        "text": "Maintains structured catalogs of 118+ places, 309+ sightseeing items, 56+ hotels, and cab providers so staff assemble itineraries quickly."
       },
       {
-        "title": "Design around mobile browsing",
-        "text": "Responsive layouts, clear navigation and readable itinerary details support research across devices."
+        "title": "Desktop + mobile operational parity",
+        "text": "Field coordinators use a dedicated mobile navigation bar (Home, Trips, New, Payments, Library) synced to the same Cloudflare Workers backend."
       }
     ],
     "results": [
-      "Eight destination hubs are linked from the live website.",
-      "Visitors can explore route ideas and plan around dates and travellers.",
-      "Published guides support discovery beyond the homepage."
+      "Complete trip lifecycle tracking across inquiries, itineraries, collections, and vendor payouts.",
+      "Already built and deployed on Cloudflare Workers; adaptable into bespoke CMS tools for any service industry.",
+      "Dedicated desktop and mobile interfaces verified across screens."
     ],
-    "limitations": "Routes are planning ideas that require confirmation for actual travel. Booking conversion and business revenue are not independently measured in this case study.",
-    "lesson": "A useful enquiry starts before the contact form. Content structure and planning context are part of the product experience.",
-    "imageWidth": 1200,
-    "imageHeight": 750,
-    "imageSmall": "/images/travelmore-600.webp"
+    "limitations": "Built for authenticated agency staff; the live deployment requires agency sign-in, while full desktop and mobile screens are pictured above.",
+    "lesson": "Custom management systems succeed when designed around exact operational entities—customer receivables vs supplier payables—rather than forcing teams into rigid generic tools.",
+    "evidence": [
+      {
+        "label": "Open live CMS (agency login)",
+        "url": "https://travelmore-trips.khatriyoga.workers.dev"
+      }
+    ]
+  },
+  {
+    "slug": "shoonya-analyst",
+    "name": "Shoonya Analyst",
+    "kind": "Trading & broker API app",
+    "category": "trading",
+    "featured": true,
+    "eyebrow": "Broker APIs / Risk-first trading desk",
+    "summary": "An intraday trading application built around the Shoonya broker API—mirroring how custom apps can be built around Shoonya, Upstox, and free or paid broker APIs.",
+    "seoDescription": "Intraday trading application built on Shoonya broker API with live watchlists, VWAP charting, strict daily loss limits, and explicit Paper vs Live lock.",
+    "outcome": "Shows how broker APIs (free or paid) turn your exact trading rules into a fast, disciplined workstation with enforceable capital safeguards.",
+    "security": "Hard-coded capital limits (per-trade risk, daily and monthly loss limits, margin caps, sector limits, consecutive-loss auto-pause), exchange calendar validation, and an explicit Paper vs Live lock preventing accidental real orders.",
+    "os": "Python, Web",
+    "schemaCategory": "FinanceApplication",
+    "stack": [
+      "Python",
+      "Shoonya & Upstox APIs",
+      "Risk Engine"
+    ],
+    "image": "/images/shoonya-analyst.jpg",
+    "imageSmall": "/images/shoonya-analyst-600.jpg",
+    "imageAlt": "Shoonya Analyst desktop intraday trading desk displaying 20-stock watchlist, candlestick chart with VWAP, swing levels, and paper trade controls.",
+    "imageNote": "Desktop Shoonya Analyst Desk streaming live watchlist and intraday levels in Paper mode.",
+    "imageWidth": 1024,
+    "imageHeight": 785,
+    "secondaryImage": "/images/shoonya-settings.jpg",
+    "secondaryImageAlt": "Shoonya Analyst risk and engine configuration screen showing loss limits, margin caps, sector limits, and REAL ORDERS LOCKED indicator.",
+    "secondaryImageNote": "Engine settings screen enforcing position sizing, daily loss limits, and locked live-order safeguards.",
+    "secondaryImageWidth": 1024,
+    "secondaryImageHeight": 788,
+    "problem": "Traders with clear strategies struggle with fragmented broker terminals, manual position sizing, and missing guardrails—while off-the-shelf bots lack custom broker API control.",
+    "approach": "Build a tailored trading desk directly on the Shoonya broker API (alongside experience across Upstox and other free or paid broker APIs) combining real-time charts, scanners, and strict automated risk controls.",
+    "decisions": [
+      {
+        "title": "Built around your broker's API",
+        "text": "Supports free broker APIs like Shoonya and Upstox as well as paid broker/data APIs (respecting each plan's rate and feed scope) to implement the exact workflow you describe."
+      },
+      {
+        "title": "Hard risk gates above order routing",
+        "text": "Every setup passes per-trade risk, daily/monthly loss caps, max open slots, sector concentration, leverage limits, and consecutive-loss pauses."
+      },
+      {
+        "title": "Explicit Paper vs Live isolation",
+        "text": "Displays PAPER mode and 'REAL ORDERS LOCKED' prominently so live WebSocket feeds can be tested safely with zero unintended real executions."
+      }
+    ],
+    "results": [
+      "Streams 20-stock intraday watchlists with benchmark context and 1m–1D technical charts.",
+      "Dedicated Desk, Scanner, Day P&L, Orders, Log, and Settings risk controls.",
+      "Proven integration architecture adaptable to Indian and international broker APIs."
+    ],
+    "limitations": "Engineering workstation built for user-defined rules; not financial advice, and paid broker APIs depend on the user's chosen API tier limits.",
+    "lesson": "The highest-value part of any broker API application is making risk limits, OAuth session health, and paper/live separation impossible to bypass.",
+    "evidence": []
   },
   {
     "slug": "expenseflow",
     "name": "ExpenseFlow",
-    "kind": "Independent product",
+    "kind": "Web app (optional AI)",
+    "category": "ai-finance",
     "featured": true,
-    "eyebrow": "Personal finance / Local-first software",
-    "summary": "A lightweight expense tracker with review-before-save input, SQLite persistence and optional local AI.",
+    "portrait": false,
+    "eyebrow": "Finance web app / Simple core + optional AI",
+    "summary": "A clean desktop and mobile expense management web app—simple and deterministic out of the box, with the option to introduce AI parsing under human review.",
+    "seoDescription": "Simple desktop and mobile expense tracker in Go, SQLite & Cloudflare D1—works fast without AI, with optional LLM input guarded by editable review.",
+    "outcome": "Proves how everyday finance web apps stay reliable without AI while cleanly supporting optional AI assistance when users want faster entry.",
+    "security": "Core ledger operates deterministically with zero AI dependency and strict server-side input checks on Go + SQLite or Cloudflare Workers + D1; optional AI produces an editable draft preview only and never writes unreviewed data.",
+    "guideSlug": "ai-expense-tracking-human-review",
+    "os": "Web, Go, Docker, Cloudflare Workers",
+    "schemaCategory": "FinanceApplication",
     "stack": [
       "Go",
-      "SQLite",
-      "Docker"
+      "SQLite / Cloudflare D1",
+      "Optional Ollama AI"
     ],
-    "image": "/images/expenseflow.webp",
-    "imageAlt": "ExpenseFlow add expense screen rendered from the actual application with an empty demonstration setup.",
-    "imageNote": "Actual application UI with an empty demonstration setup. No personal financial data.",
+    "image": "/images/expenseflow-desktop.png",
+    "imageSmall": "/images/expenseflow-desktop-600.png",
+    "imageAlt": "ExpenseFlow desktop dashboard showing Free to Spend, Spent This Month, Saved So Far, Income Received, 6-month Income vs Spending chart, Monthly Plan, and Spending by Category.",
+    "imageNote": "ExpenseFlow desktop view — clean expense analytics, budgets, and optional AI entry.",
+    "imageWidth": 1024,
+    "imageHeight": 667,
+    "secondaryImage": "/images/expenseflow-overview.png",
+    "secondaryImageAlt": "ExpenseFlow mobile PWA Overview showing responsive cards, cashflow chart, and bottom quick-add navigation.",
+    "secondaryImageNote": "Responsive mobile PWA view sharing the exact same Go/Cloudflare backend.",
+    "secondaryImageWidth": 327,
+    "secondaryImageHeight": 717,
+    "repo": "https://github.com/yogakhatri/expenseflow",
+    "problem": "Users want a straightforward, fast web app to manage expenses and budgets—without bloated features or risky AI automation silently miscategorizing transactions.",
+    "approach": "Build a clean, simple expense application first (manual add, budgets, recurring items, category charts, CSV import/export) on Go + SQLite and Cloudflare D1, while offering an optional AI parsing mode guarded by preview-before-save.",
+    "decisions": [
+      {
+        "title": "Works completely without AI—AI is optional",
+        "text": "Every budget, transaction, and chart works instantaneously via deterministic inputs; users or teams can optionally enable AI parsing (local Ollama or API) only when desired."
+      },
+      {
+        "title": "Human review before database write",
+        "text": "When AI mode is enabled, parsed amounts, dates, and categories open in an editable preview and pass server-side validation before saving."
+      },
+      {
+        "title": "Desktop + mobile parity on local or cloud",
+        "text": "Runs identically on self-hosted Go + SQLite (Docker) or Cloudflare Workers + D1 across both desktop sidebars and mobile PWA screens."
+      }
+    ],
+    "results": [
+      "Full desktop and mobile expense management, monthly free-to-spend tracking, and category breakdowns.",
+      "Optional AI entry layer cleanly separated from core financial validation.",
+      "Public open-source GitHub repository with documented deployment."
+    ],
+    "limitations": "Self-hosted SQLite and Cloudflare D1 deployments operate independently without automatic two-way sync.",
+    "lesson": "Software is far stronger when AI is an optional supervised layer on top of a reliable core web app rather than a fragile dependency.",
     "evidence": [
       {
         "label": "Explore the public repository",
         "url": "https://github.com/yogakhatri/expenseflow"
       }
+    ]
+  },
+  {
+    "slug": "applianceadda",
+    "name": "ApplianceAdda",
+    "kind": "Web & SEO comparison platform",
+    "category": "web",
+    "featured": true,
+    "eyebrow": "SEO web platform / Price-drop & spec engine",
+    "summary": "A live price-drop tracker and appliance research website across ACs, Refrigerators, Washing Machines, and TVs—saving price history and publishing check timestamps.",
+    "seoDescription": "Live Astro & TypeScript price-drop tracking and appliance comparison site for ACs, Fridges, Washing Machines & TVs with verified price history.",
+    "outcome": "Demonstrates how decoupled price-history pipelines and static Astro SEO pages build organic search authority and high consumer trust.",
+    "security": "Static Astro edge deployment completely isolated from upstream scraping/ingestion pipelines—zero runtime SQL exposure, zero user tracking accounts, and transparent check timestamps on every price claim.",
+    "os": "Web",
+    "schemaCategory": "WebApplication",
+    "stack": [
+      "Astro",
+      "TypeScript",
+      "SEO & Price Pipelines"
     ],
-    "problem": "Personal finance tools can make recording a small expense feel like too much work. Adding AI also creates a risk of saving incorrect interpretations without review.",
-    "approach": "Keep the core flow explicit: input, parse, preview, review and save. Provide deterministic quick input by default, with optional structured extraction through Ollama.",
+    "image": "/images/applianceadda.webp",
+    "imageSmall": "/images/applianceadda-600.webp",
+    "imageAlt": "ApplianceAdda homepage showing real appliance price-drop search, category discovery, and model research.",
+    "imageNote": "Live ApplianceAdda production website (applianceadda.in).",
+    "imageWidth": 1200,
+    "imageHeight": 750,
+    "live": "https://applianceadda.in/",
+    "problem": "Shoppers buying big home appliances face fake 'discount' banners, inconsistent manufacturer specs, and opaque affiliate listicles with no proof of historical pricing.",
+    "approach": "Track real retailer prices across ACs, Fridges, Washing Machines, and TVs, store historical snapshots with check timestamps, enforce category eligibility before scoring, and serve ultra-fast static Astro pages.",
     "decisions": [
       {
-        "title": "Require review before save",
-        "text": "Parsing produces an editable preview. AI never writes transactions directly; server-side validation checks the proposed fields."
+        "title": "Saved price history & verification timestamps",
+        "text": "Shows real price drops backed by historical price logs and explicit 'last checked' timestamps rather than inflated MRP percentages."
       },
       {
-        "title": "Use a small local stack",
-        "text": "The local application uses Go and SQLite, with Docker as a documented setup path. Database migrations and backups protect upgrades."
+        "title": "Eligibility before ranking",
+        "text": "A dedicated Research & Ranking Methodology page explains how product identity, missing specs, and recency determine category eligibility prior to scoring."
       },
       {
-        "title": "Share the PWA interface",
-        "text": "Local and Cloudflare Worker/D1 modes use the same web interface. Cloud mode has server-enforced single-user authentication."
+        "title": "Static Astro SEO performance",
+        "text": "Pre-rendered pages deliver near-instant mobile speed and clean semantic markup tailored for Google organic discovery."
       }
     ],
     "results": [
-      "The inspected implementation includes expense entry, budgets, transaction filters and CSV workflows.",
-      "AI is optional; ordinary entry works without an LLM.",
-      "Local and cloud setup and upgrade procedures are documented."
+      "Live production website tracking ACs, Refrigerators, Washing Machines, and TVs with Price Drops & Compare routes.",
+      "Public Research & Ranking Methodology documenting scoring versions and verification rules.",
+      "Sub-second static Astro delivery ready for organic search."
     ],
-    "limitations": "Local and cloud deployments use independent databases; automatic two-way synchronization is not implemented. A public demo URL has not been verified.",
-    "lesson": "AI is most useful as an optional input assistant. Explicit preview, validation and predictable storage remain the core of the application.",
-    "imageWidth": 1200,
-    "imageHeight": 750,
-    "imageSmall": "/images/expenseflow-600.webp",
-    "repo": "https://github.com/yogakhatri/expenseflow"
+    "limitations": "Retailer listings and prices reflect the timestamped pipeline checks rather than continuous real-time checkout feeds.",
+    "lesson": "Showing historical evidence and check timestamps beats generic ratings—both users and search engines reward verifiable transparency.",
+    "evidence": [
+      {
+        "label": "Explore live ApplianceAdda",
+        "url": "https://applianceadda.in/"
+      },
+      {
+        "label": "Read ranking methodology",
+        "url": "https://applianceadda.in/methodology/"
+      }
+    ]
+  },
+  {
+    "slug": "ios-safe-share",
+    "name": "SafeShare (iOS)",
+    "kind": "Native iOS application",
+    "category": "ios",
+    "featured": true,
+    "portrait": true,
+    "eyebrow": "Custom iOS app / Offline photo & PDF privacy",
+    "summary": "A native Swift iPhone app built to hide private details from photos, images, and PDFs—working 100% offline with zero cloud uploads and no account.",
+    "seoDescription": "Native Swift iOS app (SafeShare) to hide private details in photos and PDFs completely offline—no cloud upload, no account, and page-by-page review.",
+    "outcome": "Shows how custom native iOS utilities combine Apple frameworks (PDFKit, CoreGraphics, ImageIO) with clear human review before sharing.",
+    "security": "100% offline on-device execution—no cloud upload, no account, and zero third-party network SDKs. Flattens redacted output via PDFKit/CoreGraphics, strips EXIF/GPS/author metadata via ImageIO, leaves originals untouched, and mandates page-by-page review with an explicit detection warning.",
+    "os": "iOS",
+    "schemaCategory": "UtilitiesApplication",
+    "ogImage": "/images/safeshare-og.png",
+    "stack": [
+      "Swift & SwiftUI",
+      "PDFKit & CoreGraphics",
+      "ImageIO (Offline)"
+    ],
+    "image": "/images/safeshare-ios.jpg",
+    "imageAlt": "SafeShare iPhone app screen showing Protect a Photo, Protect a PDF, Protect an Image File, Works offline, No cloud upload, No account, and How it works review steps.",
+    "imageNote": "Actual SafeShare iOS interface — Works offline, No cloud upload, No account.",
+    "imageWidth": 470,
+    "imageHeight": 1024,
+    "secondaryImage": "/images/ios-safe-share.svg",
+    "secondaryImageAlt": "SafeShare on-device redaction architecture showing local import, PDFKit/CoreGraphics flattening, EXIF/GPS stripping, and clean Share Sheet export.",
+    "secondaryImageNote": "On-device processing pipeline using native Apple frameworks only.",
+    "secondaryImageWidth": 1200,
+    "secondaryImageHeight": 750,
+    "problem": "Sharing ID cards, invoices, or screenshots often leaks recoverable PDF text layers or hidden photo EXIF/GPS metadata, while cloud redaction apps force uploading sensitive files to external servers.",
+    "approach": "Build a focused native iOS app in Swift using only Apple on-device frameworks (`PDFKit`, `CoreGraphics`, `ImageIO`) with a clear three-step workflow: Scan & cover → Review every page → Save a new copy.",
+    "decisions": [
+      {
+        "title": "Works offline · No cloud upload · No account",
+        "text": "Every photo, image file, and PDF is processed locally on the iPhone with zero network requests and zero backend servers."
+      },
+      {
+        "title": "Human review built into the UI",
+        "text": "An explicit safety notice warns that automated detection can miss private details, guiding users to zoom and review every page before saving or sharing."
+      },
+      {
+        "title": "Non-destructive export & metadata strip",
+        "text": "Strips hidden EXIF, GPS, and document metadata, burns in permanent redactions, and exports a brand-new copy via Files or Share while keeping originals intact."
+      }
+    ],
+    "results": [
+      "Supports Photos, PDFs from Files, and image files in one focused native iPhone app.",
+      "Clear privacy guarantees and visual review safeguards built directly into the home screen.",
+      "Demonstrates end-to-end native Swift capability for custom client iOS requirements."
+    ],
+    "limitations": "Built as a standalone offline iPhone utility; users are prompted to visually inspect every redacted page before sharing.",
+    "lesson": "Safety-critical mobile apps earn user confidence through offline execution and honest reminders to verify output before sharing.",
+    "evidence": []
+  },
+  {
+    "slug": "travelwithyk",
+    "name": "TravelWithYK (formerly TravelMore)",
+    "kind": "Web & SEO travel platform",
+    "category": "travel",
+    "featured": false,
+    "eyebrow": "Travel SEO / Private India tour platform",
+    "summary": "A custom Next.js & TypeScript tour platform (travelwithyk.com) for private India tours with 4★ & 5★ hotels—combining regional SEO hubs with instant WhatsApp quotes.",
+    "seoDescription": "Custom Next.js travel website (travelwithyk.com) for private India tours with 4★ & 5★ hotels, regional SEO pages, and 1-step WhatsApp quote capture.",
+    "outcome": "Converts destination search traffic across Rajasthan, Kashmir, Kerala, Himachal, Uttarakhand, and Gujarat into qualified WhatsApp quote leads.",
+    "security": "Hardened Next.js static/SSR architecture with minimal quote-form input validation, zero risky credential storage, and transparent 'Before you book' expectations.",
+    "guideSlug": "travel-agency-website-and-operations-crm",
+    "os": "Web",
+    "schemaCategory": "TravelApplication",
+    "stack": [
+      "Next.js",
+      "TypeScript",
+      "SEO & Conversion UX"
+    ],
+    "image": "/images/travelwithyk.jpg",
+    "imageSmall": "/images/travelwithyk-600.jpg",
+    "imageAlt": "TravelWithYK homepage featuring Private India Tours with 4★ & 5★ Hotels and an inline Get Your Free Quote form for Rajasthan, Kashmir, Kerala, and multi-region India tours.",
+    "imageNote": "Live TravelWithYK website (travelwithyk.com) — evolved from the earlier TravelMore build.",
+    "imageWidth": 1024,
+    "imageHeight": 640,
+    "live": "https://travelwithyk.com/",
+    "problem": "Tour shoppers comparing multi-day private India itineraries abandon long multi-page contact forms when hotel quality, regional routes, and response expectations aren't clear upfront.",
+    "approach": "Migrate and refine `travelmore.net.in` into `travelwithyk.com` with dedicated regional SEO landing pages, clear 4★ & 5★ private tour positioning, and an above-the-fold WhatsApp quote card.",
+    "decisions": [
+      {
+        "title": "Above-the-fold WhatsApp quote capture",
+        "text": "Travelers tap a destination button (Rajasthan, Kashmir, Kerala, Himachal, Uttarakhand, Gujarat, South India, or Not sure yet) and submit just their name and WhatsApp number."
+      },
+      {
+        "title": "Dedicated destination & package SEO",
+        "text": "Structured landing routes for regional hubs, family tours, honeymoons, and group trips target specific search intent cleanly."
+      },
+      {
+        "title": "Clear 'Before you book' expectations",
+        "text": "Explains exact team involvement (private cab, day-by-day plan, 4★/5★ hotels) and quote turnaround upfront to build buyer trust."
+      }
+    ],
+    "results": [
+      "Live production Next.js website cleanly evolved from travelmore.net.in to travelwithyk.com.",
+      "Dedicated regional destination hubs, family/honeymoon routes, and mobile-ready quote flow.",
+      "Pairs directly with internal agency workflows like TravelMore Trips CMS."
+    ],
+    "limitations": "Custom itineraries require operator confirmation on seasonal hotel availability and dates.",
+    "lesson": "Replacing multi-step questionnaires with destination buttons + WhatsApp capture dramatically reduces inquiry friction.",
+    "evidence": [
+      {
+        "label": "Visit live TravelWithYK",
+        "url": "https://travelwithyk.com/"
+      },
+      {
+        "label": "View earlier TravelMore domain",
+        "url": "https://www.travelmore.net.in/"
+      }
+    ]
+  },
+  {
+    "slug": "wealthaxis-template",
+    "name": "WealthAxis Financial Website",
+    "kind": "Responsive static website",
+    "category": "web",
+    "featured": false,
+    "eyebrow": "Static business web / Responsive & API-ready",
+    "summary": "A clean, responsive static business website built for financial advisors—easily tailored and extended with custom APIs to fit any client's requirements.",
+    "seoDescription": "Fast responsive static financial website on Cloudflare Workers with service pages, calculators, and disclosures—ready for custom API integrations.",
+    "outcome": "Gives advisory and B2B firms an instant, credible static web presence free of heavy CMS overhead, extensible with APIs whenever needed.",
+    "security": "Pure static HTML/CSS/JS deployed on Cloudflare Workers—eliminating database or CMS plugin vulnerabilities while featuring prominent regulatory and risk disclosures.",
+    "os": "Web, Cloudflare Workers",
+    "schemaCategory": "FinanceApplication",
+    "stack": [
+      "HTML / CSS / JS",
+      "Cloudflare Workers",
+      "API-Ready Static"
+    ],
+    "image": "/images/wealthaxis.jpg",
+    "imageSmall": "/images/wealthaxis-600.jpg",
+    "imageAlt": "WealthAxis Financial Advisory responsive static website displaying clean corporate navigation, hero positioning, and track record sections.",
+    "imageNote": "Live WealthAxis responsive static business website on Cloudflare Workers.",
+    "imageWidth": 1024,
+    "imageHeight": 640,
+    "live": "https://financial-website.khatriyoga.workers.dev/",
+    "problem": "Service businesses and financial advisors need websites that look authoritative, load instantly on mobile, and build credibility—without bloated WordPress themes or security headaches.",
+    "approach": "Craft a crisp, responsive static website on Cloudflare Workers with dedicated service pages, interactive planning calculators, and structured disclosure routes, ready to wire custom APIs as requirements grow.",
+    "decisions": [
+      {
+        "title": "Clean visual credibility first",
+        "text": "Structured navigation, track-record metrics, and dedicated disclosure/risk sections project calm institutional confidence."
+      },
+      {
+        "title": "Static speed + API extensibility",
+        "text": "Zero database queries on page load keep mobile rendering instant while cleanly supporting API endpoints for lead capture, CRMs, or custom calculators."
+      },
+      {
+        "title": "Modular multi-route structure",
+        "text": "Organized across 7 advisory verticals, About, Calculators, Disclosure, and Contact pages adaptable to any firm globally."
+      }
+    ],
+    "results": [
+      "Full responsive multi-page static website live on Cloudflare Workers.",
+      "Clean template ready to connect external APIs, forms, or CRM workflows on demand.",
+      "Verified mobile and desktop responsiveness with zero bloat."
+    ],
+    "limitations": "Showcases a static advisory brand template (WealthAxis) demonstrating layout, disclosures, and edge hosting.",
+    "lesson": "For client trust, clean typography, mobile polish, and fast static delivery outperform heavy animations every time.",
+    "evidence": [
+      {
+        "label": "Open live static website",
+        "url": "https://financial-website.khatriyoga.workers.dev/"
+      }
+    ]
   },
   {
     "slug": "nse-research",
     "name": "NSE Research Engine",
-    "kind": "Research prototype",
-    "featured": true,
-    "eyebrow": "Python / Transparent scoring",
-    "summary": "A research pipeline for NSE equities with peer-relative scoring, risk gates and explicit data-quality checks.",
+    "kind": "Quantitative screener",
+    "category": "trading",
+    "featured": false,
+    "eyebrow": "Python / Peer-relative equity research",
+    "summary": "A Python and Streamlit research pipeline for NSE equities with peer-relative fundamental scoring, risk gates, and strict data-completeness verification.",
+    "outcome": "Prevents misleading stock rankings by rejecting incomplete inputs and keeping sector peer comparisons explicit.",
+    "security": "Runs offline with reproducible fixtures and automated tests; strict data-readiness gates allow empty shortlists rather than fabricating rankings on missing balance-sheet records.",
+    "os": "Python, Windows, macOS, Linux",
+    "schemaCategory": "FinanceApplication",
     "stack": [
       "Python",
-      "Streamlit"
+      "Streamlit",
+      "Data Quality"
     ],
     "image": "/images/nse-research.webp",
+    "imageSmall": "/images/nse-research-600.webp",
     "imageAlt": "NSE Research Engine Streamlit research table with filters, scores and risk gates using the bundled offline sample.",
-    "imageNote": "Actual Streamlit interface using the bundled 20-stock offline fixture, captured October 2026. Sample data, not current market research.",
+    "imageNote": "Streamlit interface running the bundled 20-stock offline sample fixture.",
+    "imageWidth": 1200,
+    "imageHeight": 750,
     "repo": "https://github.com/yogakhatri/nse_screener",
-    "evidence": [
-      {
-        "label": "Read the source and methodology",
-        "url": "https://github.com/yogakhatri/nse_screener"
-      }
-    ],
-    "problem": "A stock ranking can look precise while hiding missing data and weak comparisons. Research needs explainable screening rules and a way to reject incomplete inputs.",
-    "approach": "Normalize inputs, compare companies with peers and apply scoring cards, risk caps and profile filters. Export shortlists and supporting records for manual research.",
+    "problem": "Automated stock screeners often mask missing balance-sheet fields or compare banks against manufacturing firms using one blunt formula.",
+    "approach": "Normalize inputs, score companies relative to sector peers (handling banks/financials separately), enforce explicit risk gates, and export verifiable CSV/JSON shortlists.",
     "decisions": [
       {
         "title": "Compare within peer groups",
-        "text": "Fundamental metrics are evaluated relative to related companies. Sector-specific templates account for differences in banks and other financial businesses."
+        "text": "Sector-specific scoring templates separate banking/financial metrics from general corporates."
       },
       {
-        "title": "Allow an empty shortlist",
-        "text": "Risk gates and data readiness can reject all candidates. Missing evidence is not replaced with a confident recommendation."
+        "title": "Reject incomplete inputs explicitly",
+        "text": "Missing financial evidence triggers data-readiness flags and allows empty shortlists instead of guessed numbers."
       },
       {
-        "title": "Provide an offline demo",
-        "text": "A documented fixture-based workflow allows contributors to inspect the pipeline without fetching live market data."
+        "title": "Reproducible offline demo",
+        "text": "Bundled offline fixture lets reviewers inspect scoring behavior and tests without live feeds."
       }
     ],
     "results": [
-      "The public repository documents scoring, profiles and CSV/JSON outputs.",
-      "A Streamlit dashboard provides a review interface.",
-      "Tests and an offline fixture workflow are included in the repository."
+      "Open-source Python repository with scoring templates, risk profiles, and CSV/JSON exports.",
+      "Interactive Streamlit review interface plus automated test coverage."
     ],
-    "limitations": "Research shortlists require independent due diligence. Data completeness limits output usefulness; the project does not establish profitability or predict returns.",
-    "lesson": "Explainability includes knowing when to withhold a result. Data readiness is a first-class part of a ranking system.",
-    "imageWidth": 1200,
-    "imageHeight": 750,
-    "imageSmall": "/images/nse-research-600.webp"
+    "limitations": "Research tool for manual due diligence only; makes no return predictions or investment advice.",
+    "lesson": "Data-completeness checks are just as critical as scoring formulas in analytical financial software.",
+    "evidence": [
+      {
+        "label": "Read source & methodology",
+        "url": "https://github.com/yogakhatri/nse_screener"
+      }
+    ]
   },
   {
     "slug": "usb-rescue",
     "name": "USB Rescue",
-    "kind": "Open-source guide",
+    "kind": "Interactive troubleshooting app",
+    "category": "automation",
     "featured": false,
-    "eyebrow": "Interactive guides / Safer troubleshooting",
-    "summary": "An English/Hindi troubleshooting guide that helps people identify USB problems before attempting a repair.",
+    "eyebrow": "Interactive web tool / USB repair guide",
+    "summary": "An interactive English & Hindi application that walks users step by step through diagnosing and fixing 22 USB and write-protection problems safely.",
+    "outcome": "Helps non-technical users identify exact USB symptoms and back up files before running risky formatting or controller steps.",
+    "security": "Pure static application with zero backend, zero disk-access permissions, mandatory unbacked-file stop gates, and explicit hardware controller/Flash ID checks—with zero bundled proprietary executables.",
+    "guideSlug": "usb-troubleshooting",
+    "os": "Web, Windows, macOS, Linux",
+    "schemaCategory": "UtilitiesApplication",
     "stack": [
       "JavaScript",
       "HTML / CSS",
       "Markdown"
     ],
     "image": "/images/usb-rescue.webp",
-    "imageAlt": "USB Rescue interactive troubleshooting website.",
-    "imageNote": "Homepage preview supplied with USB Rescue write-protection v2.",
+    "imageSmall": "/images/usb-rescue-600.webp",
+    "imageAlt": "USB Rescue interactive troubleshooting application interface.",
+    "imageNote": "USB Rescue interactive troubleshooting web app preview.",
+    "imageWidth": 1200,
+    "imageHeight": 1693,
     "live": "/usb-rescue/",
-    "evidence": [
-      {
-        "label": "Follow the write-protection guide",
-        "url": "/guides/usb-write-protection/"
-      },
-      {
-        "label": "Review repair evidence and coverage",
-        "url": "/usb-rescue/docs/repair-coverage-audit.html"
-      },
-      {
-        "label": "Open the complete documentation",
-        "url": "/usb-rescue/README.html"
-      },
-      {
-        "label": "Read the MIT license",
-        "url": "/usb-rescue/LICENSE"
-      }
-    ],
-    "problem": "People often try formatting a USB drive before identifying the problem or protecting the files. Technical terminology makes it difficult to choose an appropriate first step.",
-    "approach": "Start with observable symptoms, platform and backup status. Offer an unknown-problem path, explain safe checks and reserve destructive repair for appropriately gated stages.",
+    "problem": "People routinely format failing USB drives before checking symptoms or backups, permanently wiping recoverable files.",
+    "approach": "Build a clean, bilingual interactive decision wizard across Windows, macOS, and Linux that checks backup status first and guides users safely step by step.",
     "decisions": [
       {
-        "title": "Guide through observations",
-        "text": "Plain-language questions route users to one of 22 symptom paths. Unknown answers lead to inspection help rather than a guessed diagnosis."
+        "title": "Observation-first wizard",
+        "text": "Plain-language questions cover 22 USB issues plus an 'I am not sure' diagnostic branch."
       },
       {
-        "title": "Gate changes on backup status",
-        "text": "The wizard blocks risky progression when important files are not backed up. Risk labels distinguish inspection, changes, erasure and controller recovery."
+        "title": "Mandatory backup safety gates",
+        "text": "Destructive steps lock immediately when important files are unbacked or hardware identifiers don't match."
       },
       {
-        "title": "Run entirely in the browser",
-        "text": "The interface provides instructions, not device access. English/Hindi guidance and static documentation work without accounts or a backend."
-      },
-      {
-        "title": "Separate evidence from suggested fixes",
-        "text": "The coverage audit distinguishes observed symptoms, attempted methods and the owner-reported outcome. Six supplied screenshots illustrate the case without claiming that the final repair settings were captured."
+        "title": "Bilingual & zero-backend",
+        "text": "Instant English/Hindi switching plus accessible no-JavaScript guides run completely statically."
       }
     ],
     "results": [
-      "22 symptom guides, general diagnosis and a dedicated English/Hindi write-protection wizard are included.",
-      "Documentation covers Windows, macOS, Linux and phone/TV compatibility.",
-      "Read-only diagnostic scripts and a hardware-specific Innostor case study are available.",
-      "The expanded write-protection walkthrough includes six repair screenshots, Hindi instructions and a coverage audit."
+      "22 symptom walkthroughs, dedicated English/Hindi write-protection wizard, and coverage audit.",
+      "Automated smoke and accessibility tests covering every safety gate."
     ],
-    "limitations": "The wizard cannot confirm a hardware diagnosis or guarantee recovery. The Innostor example is one owner-reported outcome with no durability study. Proprietary recovery binaries are not distributed.",
-    "lesson": "A troubleshooting tool should make uncertainty and stopping conditions as clear as the next action.",
-    "imageWidth": 1200,
-    "imageHeight": 1693,
-    "imageSmall": "/images/usb-rescue-600.webp"
+    "limitations": "Informational guidance only; runs purely in the browser and cannot inspect physical hardware directly.",
+    "lesson": "Clear stopping conditions and plain-language safety gates make technical diagnostic tools safe for everyday users.",
+    "evidence": [
+      {
+        "label": "Open USB Rescue app",
+        "url": "/usb-rescue/"
+      },
+      {
+        "label": "Read write-protection guide",
+        "url": "/guides/usb-write-protection/"
+      }
+    ]
   }
 ]
